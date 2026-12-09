@@ -7,6 +7,87 @@
 <html lang="en-CA">
 <head>
 <meta name="robots" content="noindex,nofollow">
+<!--laptopfit--><style id="laptopfit">
+/* laptop fit 2026-12-09 (laptopfit.py). One cascade layer, declared first on the page: every rule here is !important and
+   so beats every other !important. A rule without !important in this block does nothing. */
+@layer laptopfit{
+:root{--lf-sec:clamp(52px,6vw,72px);--lf-head:clamp(24px,3vw,36px)}
+
+/* 1. one spacing rule */
+html body section.sec,html body section.faq,html body section.howp,html body section.v2-sec,html body section.lw-sec,
+html body.bf section.bf-w,html body.bf section.bf-g{padding-top:var(--lf-sec)!important;padding-bottom:var(--lf-sec)!important}
+html body.bf main section.bf-w + .bf-w,html body.bf main section.bf-g + .bf-g{padding-top:0!important}
+html body .sec-head{margin-bottom:var(--lf-head)!important}
+/* Home: a white section that follows a white section shares the gap above it */
+html body:not(.bf) #estimate:has(+ #pricing){padding-bottom:var(--lf-sec)!important}
+html body:not(.bf) #estimate + #pricing,html body:not(.bf) section#take.sec,html body:not(.bf) section#faq.faq{padding-top:0!important}
+html body:not(.bf) section#request.sec.reqs,html body:not(.bf) #request + #how.howp,html body:not(.bf) section#more.lw-sec{padding-top:0!important}
+html body.bf main section#take.bf-w.sec{padding-top:var(--lf-sec)!important;padding-bottom:var(--lf-sec)!important}
+html body.bf main #ready + section#take.bf-w.sec{padding-top:0!important}
+
+/* 2. price cards, four across (Home): tighter inside, shorter bin photo, so the row fits under the header on a laptop */
+@media (min-width:1120px){
+  .plans.four:not(.bincards) .plan{padding:18px!important;gap:12px!important}
+  .plans.four:not(.bincards) .plan>img{height:104px!important;width:100%!important;object-fit:contain!important}
+  .plans.four:not(.bincards) .plan .checks{padding-top:12px!important;gap:4px!important}
+  .plans.four:not(.bincards) .plan .zone{margin-top:6px!important;line-height:1.35!important}
+}
+/* Home estimator: the two halves fit under the header */
+@media (min-width:960px){
+  #estimate .est>.est-l,#estimate .est>.est-r{padding:32px!important}
+  #estimate .est>.est-r{gap:20px!important}
+}
+
+/* 3. bin size cards (Bin rental, Barrie, Dirt and concrete): tighter inside on every computer screen */
+@media (min-width:1120px){
+  .plans.bincards .plan{padding:18px!important;gap:12px!important}
+  .plans.bincards .plan .checks{padding-top:12px!important;gap:4px!important}
+}
+/* ...and on a laptop (a short screen) the bin photo moves up beside the name, so every fact stays and the row fits */
+@media (min-width:1120px) and (max-height:900px){
+  .plans.bincards .plan{display:grid!important;grid-template-columns:minmax(0,1fr) 108px!important;grid-template-rows:auto auto 1fr auto auto!important;column-gap:10px!important;align-items:start!important}
+  .plans.bincards .plan>*{grid-column:1/-1!important}
+  .plans.bincards .plan>.plan-k{grid-column:1!important;grid-row:1!important;align-self:center!important}
+  .plans.bincards .plan>img{grid-column:2!important;grid-row:1!important;width:108px!important;height:auto!important;margin:0!important;align-self:center!important}
+  .plans.two.bincards .plan{grid-template-columns:minmax(0,1fr) 170px!important}
+  .plans.two.bincards .plan>img{width:170px!important}
+  .plans.bincards .plan>.btn{margin-top:0!important;align-self:end!important}
+  .plans.four.bincards .plan{padding:16px!important;row-gap:10px!important}
+  .plans.four.bincards .plan .checks li{font-size:.875rem!important}
+  .plans.bincards .plan .plan-amt small{display:inline!important;margin:0 0 0 6px!important}
+  .plans.bincards .plan .fits,.plans.bincards .plan .plan-sub,.plans.bincards .plan .deal-line{margin-top:6px!important}
+}
+/* 4. calculators (Dirt and concrete, Roofing) on a laptop: the answer panel goes wide, with the bin picture beside the
+      numbers instead of above them, so what you type and what you get are on screen together */
+@media (min-width:1120px) and (max-height:1000px){
+  form.dc{grid-template-columns:minmax(0,5fr) minmax(0,9fr)!important;column-gap:32px!important}
+  form.dc .dc-r{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;column-gap:24px!important;align-content:start!important;padding:22px 24px!important}
+  form.dc .dc-r>*{grid-column:2!important}
+  form.dc .dc-r>.dc-viz{grid-column:1!important;grid-row:1/span 12!important;margin:0!important;align-self:center!important}
+  form.dc .dc-r>.dc-btns,form.dc .dc-r>.dc-jeff{grid-column:1/-1!important}
+}
+/* 5. more blocks that were taller than a laptop screen */
+@media (min-width:1120px) and (max-height:900px){
+  #estimate .est>.est-l,#estimate .est>.est-r{padding:28px!important}
+  /* Bin rental, "bins to scale": shorter photo */
+  .fxs .fxs-photo img{height:270px!important;width:100%!important;object-fit:contain!important}
+  .fxs .fxs-photo{height:270px!important;aspect-ratio:auto!important;min-height:0!important}
+  #estimate .est>.est-r{gap:14px!important}
+  .v2-board .v2-row>summary>img{height:50px!important;width:auto!important}
+  .fxs .fxs-info{padding-bottom:20px!important}
+  .fxs .fxs-l{padding-top:28px!important;padding-bottom:28px!important}
+  /* Bin rental version 2: the price board at the top */
+  .v2-hero .v2-hero-in{padding-top:28px!important;padding-bottom:40px!important}
+  .v2-board .v2-row>summary{padding-top:3px!important;padding-bottom:3px!important}
+  .v2-board .v2-row-b{padding-bottom:14px!important;row-gap:12px!important}
+  .v2-board .v2-board-cap{padding-top:14px!important;padding-bottom:10px!important}
+  .v2-board .v2-board-grp{padding-top:8px!important;padding-bottom:8px!important}
+  .v2-board .v2-board-foot{padding-top:10px!important;padding-bottom:10px!important}
+}
+.lf-note{display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;margin:20px auto 0!important;font-size:.9375rem!important;color:var(--muted,#5b645f)!important;text-align:center!important}
+.lf-note svg{width:18px!important;height:18px!important;flex:none!important;color:#17803a!important}
+}
+</style><!--/laptopfit-->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Junk Removal &amp; Bin Rental Guides for Barrie | Jeff's Junk</title>
