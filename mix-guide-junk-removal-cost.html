@@ -2441,16 +2441,19 @@ body.bf section.r9-plan>.wrap,body.bf section.r9-road>.wrap{background:#23282d;c
 /* fx05 3: hand drawn marker underline, one per page */
 .fx-ul{position:relative;display:inline-block}
 .fx-ul>.fx-ul-s{position:absolute;left:-3%;width:106%;max-width:none;bottom:-.3em;height:.42em;overflow:visible;pointer-events:none}   /* max-width:none: the page's svg{max-width:100%} squeezed it to 100% and it sat off to the left (Jake, 2026-12-09: "center the line") */
-.fx-ul path{fill:none;stroke:#2fb255;stroke-width:5;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:0}
-.fx-ul.fx-wait path{stroke-dashoffset:1}
-.fx-ul.fx-go path{animation:fxdraw .9s cubic-bezier(.2,.7,.2,1) both}
-@keyframes fxdraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-@media (prefers-reduced-motion:reduce){.fx-ul.fx-wait path{stroke-dashoffset:0}.fx-ul.fx-go path{animation:none}}
+.fx-ul path{fill:none;stroke:#2fb255;stroke-width:5;stroke-linecap:round;vector-effect:non-scaling-stroke}
+/* the line is uncovered left to right (2026-12-09). It used to be drawn as one dash as long as the line, and Chrome cut that
+   dash short on the right whenever the line was stretched wide: "by the load" looked off centre and long lines looked cut off */
+.fx-ul>.fx-ul-s{clip-path:inset(-80% -4% -80% -4%)}
+.fx-ul.fx-wait>.fx-ul-s{clip-path:inset(-80% 104% -80% -4%)}
+.fx-ul.fx-go>.fx-ul-s{animation:fxdraw .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes fxdraw{from{clip-path:inset(-80% 104% -80% -4%)}to{clip-path:inset(-80% -4% -80% -4%)}}
+@media (prefers-reduced-motion:reduce){.fx-ul.fx-wait>.fx-ul-s{clip-path:none}.fx-ul.fx-go>.fx-ul-s{animation:none}}
 
 /* fx05 5: reading bar on guides */
 .fx-read{position:fixed;left:0;top:0;z-index:10001;height:4px;width:100%;background:#2fb255;transform-origin:0 50%;transform:scaleX(0);pointer-events:none;border-radius:0 3px 3px 0}
 </style>
-<style id="z1">/* Zone 1 in a yellow highlighter mark (2026-12-09) */mark.z1{color:#15191c;font-weight:700;white-space:nowrap;padding:.08em .3em;margin:0 -.14em;border-radius:.35em .6em .45em .7em;background:linear-gradient(100deg,rgba(255,221,64,.2) 0%,rgba(255,221,64,.9) 5%,rgba(255,221,64,.72) 52%,rgba(255,221,64,.9) 95%,rgba(255,221,64,.25) 100%);-webkit-box-decoration-break:clone;box-decoration-break:clone}.pill-k mark.z1{background:none;padding:0;margin:0;font-weight:inherit;color:inherit}.sec-head .z1-sub{margin:12px 0 0;font-size:1.0625rem;line-height:1.55;color:var(--ink-2,#2b3238);max-width:46em}.sec-head.center .z1-sub{margin-left:auto;margin-right:auto}.z1-under{margin:28px auto 0;max-width:62em;text-align:center;font-size:1.0625rem;line-height:1.55;color:var(--ink-2,#2b3238)}</style></head>
+<style id="z1">/* Zone 1 in a yellow highlighter mark (2026-12-09) */mark.z1{color:#15191c;font-weight:700;white-space:nowrap;padding:.08em .3em;margin:0 -.14em;border-radius:.35em .6em .45em .7em;background:linear-gradient(100deg,rgba(255,221,64,.2) 0%,rgba(255,221,64,.9) 5%,rgba(255,221,64,.72) 52%,rgba(255,221,64,.9) 95%,rgba(255,221,64,.25) 100%);-webkit-box-decoration-break:clone;box-decoration-break:clone}.pill-k mark.z1{background:none;padding:0;margin:0;font-weight:inherit;color:inherit}.sec-head .z1-sub{margin:12px 0 0;font-size:1.0625rem;line-height:1.55;color:var(--ink-2,#2b3238);max-width:46em}.sec-head.center .z1-sub{margin-left:auto;margin-right:auto}@media (min-width:1000px){.sec-head:has(>.z1-sub):not(#z1-x){max-width:none}.sec-head>.z1-sub{max-width:none;font-size:1rem}}.z1-under{margin:28px auto 0;max-width:62em;text-align:center;font-size:1.0625rem;line-height:1.55;color:var(--ink-2,#2b3238)}</style></head>
 <body class="bf"><div class="fx-read" aria-hidden="true"></div><div class="mk-bar">This is the mockup we&rsquo;re going with. <a href="mix-grog-art.html">See the Grog art</a></div>
 
 <!-- icon sprite -->
