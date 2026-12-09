@@ -2658,7 +2658,7 @@ fieldset.v2-f{border:0;margin:0;padding:0;min-width:0}
 /* the floating little guy stays, but on phones his speech bubble sat on top of the Book and Call buttons of an open row */
 @media (max-width:768px){.jjg .jjg-b{display:none}.jjg .jjg-guys img.wide{height:62px}}
 </style>
-</head>
+<style id="z1">/* Zone 1 in a yellow highlighter mark (2026-12-09) */mark.z1{color:#15191c;font-weight:700;white-space:nowrap;padding:.08em .3em;margin:0 -.14em;border-radius:.35em .6em .45em .7em;background:linear-gradient(100deg,rgba(255,221,64,.2) 0%,rgba(255,221,64,.9) 5%,rgba(255,221,64,.72) 52%,rgba(255,221,64,.9) 95%,rgba(255,221,64,.25) 100%);-webkit-box-decoration-break:clone;box-decoration-break:clone}.pill-k mark.z1{background:none;padding:0;margin:0;font-weight:inherit;color:inherit}.sec-head .z1-sub{margin:12px 0 0;font-size:1.0625rem;line-height:1.55;color:var(--ink-2,#2b3238);max-width:46em}.sec-head.center .z1-sub{margin-left:auto;margin-right:auto}</style></head>
 <body class="bf"><div class="mk-bar">Version 2 of the Bin rental page: the price board. <a href="mix-bin-rental.html">See the current page</a> &middot; <a href="mix-grog-art.html">See the Grog art</a></div>
 
 <!-- icon sprite -->
@@ -2885,7 +2885,7 @@ fieldset.v2-f{border:0;margin:0;padding:0;min-width:0}
       </details>
 
       <script>if(matchMedia('(max-width:979px)').matches)document.querySelector('.v2-row[open]').open=false</script>
-      <p class="v2-board-foot">Prices are for Zone 1: Barrie and the towns around it. <a href="#every">Which towns?</a></p>
+      <p class="v2-board-foot">Prices are for <mark class="z1">Zone 1</mark>: Barrie and the towns around it. <a href="#every">Which towns?</a></p>
     </div>
 
     <div class="v2-hero-more">
@@ -2915,7 +2915,7 @@ fieldset.v2-f{border:0;margin:0;padding:0;min-width:0}
           <li><span class="v2-ck"><svg class="v2-ic"><use href="#v2i-check"/></svg></span><span><b>A deposit when you book.</b> It starts at $450 and depends on your location. We confirm it when we call.</span></li>
           <li><span class="v2-ck"><svg class="v2-ic"><use href="#v2i-check"/></svg></span><span><b>Pay how you like.</b> Visa, Mastercard, American Express, Visa Debit and e-Transfer.</span></li>
         </ul>
-        <p class="v2-zone"><b>Zone 1</b> is Barrie, Midhurst, Shanty Bay, Minesing, Thornton, Anten Mills, Hillsdale, Oro-Medonte, Angus, Elmvale and <a href="mix-area-innisfil.html">Innisfil</a>. Anywhere else, call for the price. We deliver across Simcoe County, including <a href="mix-area-orillia.html">Orillia</a>. <a href="mix-service-areas.html">See every town we serve</a>.</p>
+        <p class="v2-zone"><b><mark class="z1">Zone 1</mark></b> is Barrie, Midhurst, Shanty Bay, Minesing, Thornton, Anten Mills, Hillsdale, Oro-Medonte, Angus, Elmvale and <a href="mix-area-innisfil.html">Innisfil</a>. Anywhere else, call for the price. We deliver across Simcoe County, including <a href="mix-area-orillia.html">Orillia</a>. <a href="mix-service-areas.html">See every town we serve</a>.</p>
       </div>
     </div>
   </div>
@@ -3449,5 +3449,5 @@ u.forEach(function(x){var r=x.getBoundingClientRect();if(r.top<innerHeight&&r.bo
     this.innerHTML='<div class="v2-done"><span class="v2-ok"><svg class="v2-ic"><use href="#v2i-check"/></svg></span><h3>That’s the form filled in.</h3><p>This is the mockup, so nothing was sent. On the real site your request goes to hello@jeffsjunk.ca, the same as the form does today.</p><a class="v2-btn v2-btn-line" href="mix-bin-rental-v2.html#request" onclick="location.reload()">Fill it in again</a></div>'});
 })();
 </script>
-</body>
+<script id="z1js">(function(){var RX=/\bZone\s1(?!\d)(?:\sprices?\b|\sonly\b)?/i;function bad(n){for(var p=n.parentNode;p&&p.nodeType===1;p=p.parentNode){var t=p.nodeName;if(t==="MARK"||t==="SCRIPT"||t==="STYLE"||t==="TEXTAREA"||t==="SELECT"||t==="TITLE"||p.namespaceURI==="http://www.w3.org/2000/svg")return true}return false}function one(t){while(t&&t.parentNode&&!bad(t)){var m=RX.exec(t.nodeValue);if(!m)return;var x=t.splitText(m.index),r=x.splitText(m[0].length),k=document.createElement("mark");k.className="z1";x.parentNode.replaceChild(k,x);k.appendChild(x);t=r}}function mark(n){if(!n)return;if(n.nodeType===3)return one(n);if(n.nodeType!==1)return;var w=document.createTreeWalker(n,4),a=[],x;while(x=w.nextNode())if(RX.test(x.nodeValue))a.push(x);a.forEach(one)}mark(document.body);new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==="characterData")mark(m.target);else for(var i=0;i<m.addedNodes.length;i++)mark(m.addedNodes[i])})}).observe(document.body,{childList:true,subtree:true,characterData:true})})();</script></body>
 </html>
