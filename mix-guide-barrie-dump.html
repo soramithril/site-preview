@@ -20,10 +20,29 @@ html body.bf main section.bf-w + .bf-w,html body.bf main section.bf-g + .bf-g{pa
 html body .sec-head{margin-bottom:var(--lf-head)!important}
 /* Home: a white section that follows a white section shares the gap above it */
 html body:not(.bf) #estimate:has(+ #pricing){padding-bottom:var(--lf-sec)!important}
-html body:not(.bf) #estimate + #pricing,html body:not(.bf) section#take.sec,html body:not(.bf) section#faq.faq{padding-top:0!important}
+html body:not(.bf) #estimate + #pricing,html body:not(.bf) section#take.sec,html body:not(.bf) #reviews + .fc > section#faq.faq{padding-top:0!important}
 html body:not(.bf) section#request.sec.reqs,html body:not(.bf) #request + #how.howp,html body:not(.bf) section#more.lw-sec{padding-top:0!important}
 html body.bf main section#take.bf-w.sec{padding-top:var(--lf-sec)!important;padding-bottom:var(--lf-sec)!important}
 html body.bf main #ready + section#take.bf-w.sec{padding-top:0!important}
+/* every page, measured 2026-12-09 (Jake: "fix the white spacing like we did the home page on every page"). Same colour
+   in a row shares one gap: Junk removal's "How junk pickup works" under "Can you take my ___?" (white on white; the FAQ
+   there follows the green jobs band, so it keeps its own 72px: the FAQ rule above is now for Home's reviews only), a
+   guide's FAQ under the guide (white on white), and Bin rental v2's "Yes, we take" under its "Before you book". */
+html body:not(.bf) .fd + section#how.howp{padding-top:0!important}
+html body.bf main > section.sec:has(> .wrap > .prose) + .fc > section#faq.faq{padding-top:0!important}
+html body .v2-page:has(> section#ready:last-child) + .fd > section#take{padding-top:0!important}
+/* margins left at a section's edge, added on top of the 72px */
+html body #take .lists > :last-child{margin-bottom:0!important}               /* "Yes, we take": the last chip list (28px) */
+html body .prose > :last-child{margin-bottom:0!important}                     /* a guide's last line (16 to 33px) */
+html body section .town-line:last-child{margin-bottom:0!important}            /* Hot tub: the town line closing the FAQ (17px) */
+html body section.sec > .wrap > .k-strip:first-child{margin-top:0!important}  /* Commercial: the bins strip opening its section (44px) */
+html body #story .story > img.cimg{margin-top:0!important}                    /* About: the first photo was pulled 32px up into the space */
+html body .v2-sec-h > :first-child{margin-top:0!important}                    /* Bin rental v2: a label's margin pushed its section's top down 10 to 16px */
+/* phones: a guide table's last column holds sentences (and Jeff's question boxes), not a short price, so it may wrap. It was
+   kept on one line, and three guides (dump, can't go in a bin, junk or bin) scrolled sideways on phones (found 2026-12-09) */
+html body .prose .ptable td:last-child,html body .prose .ptable .ph{white-space:normal!important}
+/* phones: Furniture donation's slip ("to you, or anyone you name" on one line) was 17px wider than the page column */
+@media (max-width:600px){html body .k-slip li b{white-space:normal!important;text-align:right!important}}
 
 /* 2. price cards, four across (Home): tighter inside, shorter bin photo, so the row fits under the header on a laptop */
 @media (min-width:1120px){
@@ -34,8 +53,8 @@ html body.bf main #ready + section#take.bf-w.sec{padding-top:0!important}
 }
 /* Home estimator: the two halves fit under the header */
 @media (min-width:960px){
-  #estimate .est>.est-l,#estimate .est>.est-r{padding:32px!important}
-  #estimate .est>.est-r{gap:20px!important}
+  #estimate:not(.jr-one) .est>.est-l,#estimate:not(.jr-one) .est>.est-r{padding:32px!important}
+  #estimate:not(.jr-one) .est>.est-r{gap:20px!important}
 }
 
 /* 3. bin size cards (Bin rental, Barrie, Dirt and concrete): tighter inside on every computer screen */
@@ -68,11 +87,11 @@ html body.bf main #ready + section#take.bf-w.sec{padding-top:0!important}
 }
 /* 5. more blocks that were taller than a laptop screen */
 @media (min-width:1120px) and (max-height:900px){
-  #estimate .est>.est-l,#estimate .est>.est-r{padding:28px!important}
+  #estimate:not(.jr-one) .est>.est-l,#estimate:not(.jr-one) .est>.est-r{padding:28px!important}
   /* Bin rental, "bins to scale": shorter photo */
   .fxs .fxs-photo img{height:270px!important;width:100%!important;object-fit:contain!important}
   .fxs .fxs-photo{height:270px!important;aspect-ratio:auto!important;min-height:0!important}
-  #estimate .est>.est-r{gap:14px!important}
+  #estimate:not(.jr-one) .est>.est-r{gap:14px!important}
   .v2-board .v2-row>summary>img{height:50px!important;width:auto!important}
   .fxs .fxs-info{padding-bottom:20px!important}
   .fxs .fxs-l{padding-top:28px!important;padding-bottom:28px!important}
@@ -87,8 +106,8 @@ html body.bf main #ready + section#take.bf-w.sec{padding-top:0!important}
 /* Home estimator, Bin rental tab, on any short screen where it is two halves (laptops, an iPad on its side): smaller
    pictures, so the 2 by 2 bin buttons and the price side fit too (the buttons still fill the half) */
 @media (min-width:920px) and (max-height:900px){
-  #estimate .est>.est-l,#estimate .est>.est-r{padding:28px!important}
-  #estimate .est>.est-r{gap:14px!important}
+  #estimate:not(.jr-one) .est>.est-l,#estimate:not(.jr-one) .est>.est-r{padding:28px!important}
+  #estimate:not(.jr-one) .est>.est-r{gap:14px!important}
   #estimate .est-bin-img{max-height:150px!important}
   #estimate #paneBin .bins img{max-height:76px!important}
 }
@@ -1592,6 +1611,9 @@ html.jj-hide-new .jjnew-sec,html.jj-hide-new .jjnew-card{outline:0}
 
 /* ===== round Oct 19: shared bits ===== */
 .r9 .r9-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+/* Junk removal jobs: "Find out more about ..." is white on a white panel, so give it a dark edge to read as a button (2026-12-09) */
+.r9-jobs .r9s-panel .btn-outline{box-shadow:inset 0 0 0 1.5px var(--ink-2);white-space:normal;text-wrap:balance;text-align:center;line-height:1.3;height:auto;min-height:52px;padding-top:12px;padding-bottom:12px}   /* wraps on phones instead of running off the panel */
+.r9-jobs .r9s-panel .btn-outline:hover{box-shadow:inset 0 0 0 1.5px var(--green-ink);color:var(--green-ink)}
 .r9 .r9-btns.center{justify-content:center}
 .r9 .r9-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px;margin:36px 0 0;text-align:center;font-weight:600}
 .r9 h3{letter-spacing:-.02em}
@@ -2391,52 +2413,6 @@ body.bf section.r9-plan>.wrap,body.bf section.r9-road>.wrap{background:#23282d;c
 /* fx05 5: reading bar on guides */
 .fx-read{position:fixed;left:0;top:0;z-index:10001;height:4px;width:100%;background:#2fb255;transform-origin:0 50%;transform:scaleX(0);pointer-events:none;border-radius:0 3px 3px 0}
 </style>
-<style id="notes">
-/* ---------- review notes (mock-up tool) ---------- */
-.nt-btn{position:fixed;left:0;top:calc(50% + 78px);z-index:140;display:none;align-items:center;gap:8px;padding:12px 14px 12px 12px;border:0;border-radius:0 14px 14px 0;
-  background:#f2b705;color:#15191c;font:700 .8125rem/1 var(--sans);cursor:pointer;box-shadow:0 0 0 2px #fff,0 10px 26px -10px rgba(0,0,0,.5);writing-mode:vertical-rl}
-.nt-btn b{writing-mode:horizontal-tb;display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#15191c;color:#fff;font-size:.6875rem}
-.nt-btn b:empty{display:none}
-@media (min-width:900px){.nt-btn{display:inline-flex}.mv-btn{top:calc(50% - 60px)}}
-body.nt-on{cursor:crosshair}
-body.nt-on a,body.nt-on button,body.nt-on input{cursor:crosshair}
-.nt-bar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:100000;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;max-width:calc(100vw - 20px);padding:8px 10px 8px 16px;border-radius:999px;
-  background:#15191c;color:#fff;font:500 .875rem/1.2 var(--sans);box-shadow:0 14px 34px -12px rgba(0,0,0,.6);cursor:default}
-.nt-bar b{color:#f2b705}
-.nt-bar input{width:120px;height:34px;border:0;border-radius:999px;padding:0 12px;font:500 .875rem/1 var(--sans);background:#2b3138;color:#fff;cursor:text!important}
-.nt-bar input::placeholder{color:#9aa3aa}
-.nt-bar button{border:0;border-radius:999px;height:34px;padding:0 14px;font:600 .8125rem/1 var(--sans);cursor:pointer!important;background:#2b3138;color:#fff}
-.nt-bar button.go{background:#f2b705;color:#15191c}
-.nt-pin{position:absolute;z-index:99990;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50% 50% 50% 4px;background:#f2b705;color:#15191c;border:2px solid #15191c;display:none;place-items:center;
-  font:800 .8125rem/1 var(--sans);cursor:pointer!important;box-shadow:0 6px 14px -4px rgba(0,0,0,.55)}
-body.nt-on .nt-pin{display:grid}
-.nt-pop{position:absolute;z-index:100001;width:min(320px,calc(100vw - 24px));padding:14px;border-radius:16px;background:#fff;color:#15191c;box-shadow:0 24px 50px -16px rgba(0,0,0,.55),0 0 0 1px rgba(21,25,28,.12);cursor:default;font-family:var(--sans)}
-.nt-pop small{display:block;margin-bottom:8px;color:#59616a;font-size:.75rem;line-height:1.35}
-.nt-pop textarea{display:block;width:100%;min-height:92px;box-sizing:border-box;border:1.5px solid #d2d8d4;border-radius:10px;padding:10px;font:400 .9375rem/1.4 var(--sans);resize:vertical;cursor:text!important}
-.nt-pop textarea:focus{outline:0;border-color:#15191c}
-.nt-pop .row{display:flex;gap:8px;margin-top:10px}
-.nt-pop button{border:0;border-radius:999px;height:36px;padding:0 16px;font:600 .8125rem/1 var(--sans);cursor:pointer!important;background:#eef1ef;color:#15191c}
-.nt-pop button.go{background:#15191c;color:#fff}
-.nt-pop button.del{margin-left:auto;color:#b42318;background:#fdeceb}
-.nt-list{position:fixed;inset:0;z-index:100002;display:grid;place-items:center;padding:16px;background:rgba(21,25,28,.6);cursor:default}
-.nt-card{width:min(680px,100%);max-height:calc(100vh - 32px);overflow:auto;border-radius:20px;background:#fff;color:#15191c;padding:22px;font-family:var(--sans)}
-.nt-card h2{font-size:1.375rem;margin:0 0 4px}
-.nt-card p.sub{margin:0 0 14px;color:#59616a;font-size:.875rem}
-.nt-card h3{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:#59616a;margin:18px 0 6px}
-.nt-card ol{margin:0;padding:0;list-style:none;display:grid;gap:8px}
-.nt-card li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start;padding:10px 12px;border:1px solid #e3e7e4;border-radius:12px}
-.nt-card li i{font-style:normal;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#f2b705;font-weight:800;font-size:.75rem}
-.nt-card li span{font-size:.9375rem;line-height:1.4;white-space:pre-wrap}
-.nt-card li span em{display:block;font-style:normal;font-size:.75rem;color:#59616a;margin-bottom:2px;font-family:var(--sans)!important;color:#59616a!important;font-size:.75rem!important}
-.nt-card li a{font-size:.8125rem;color:#17803a;white-space:nowrap}
-.nt-card .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.nt-card .row button{border:0;border-radius:999px;height:40px;padding:0 18px;font:600 .875rem/1 var(--sans);cursor:pointer;background:#eef1ef;color:#15191c}
-.nt-card .row button.go{background:#15191c;color:#fff}
-.nt-card .row button.del{margin-left:auto;background:#fdeceb;color:#b42318}
-
-.nt-btn{display:inline-flex!important;top:calc(50% - 170px)!important}
-@media (max-width:899px){.nt-btn{padding:10px 9px;font-size:.75rem}.nt-bar{top:auto;bottom:84px}}
-</style>
 </head>
 <body class="bf"><div class="fx-read" aria-hidden="true"></div><div class="mk-bar">This is the mockup we&rsquo;re going with. <a href="mix-grog-art.html">See the Grog art</a></div>
 
@@ -2523,7 +2499,7 @@ body.nt-on .nt-pin{display:grid}
       </ul>
     </nav>
     <div class="head-cta">
-      <div class="head-contact"><a class="head-phone" href="tel:+17053337767" aria-label="Call 705.333.7767" title="Call 705.333.7767"><span class="ico"><svg aria-hidden="true"><use href="#i-phone"/></svg></span></a></div>
+      <div class="head-contact"><a class="head-phone" href="tel:+17053337767" aria-label="Call 705-333-7767" title="Call 705-333-7767"><span class="ico"><svg aria-hidden="true"><use href="#i-phone"/></svg></span></a></div>
       <a class="btn btn-dark btn-sm head-get" href="mix-favourites.html#estimate">Get a price</a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
     </div>
@@ -2542,12 +2518,12 @@ body.nt-on .nt-pin{display:grid}
 </header>
 
 <main id="main">
-<section class="pagehead"><div class="wrap"><h1>Barrie dump: hours, fees and <span class="accent">what they take</span>.</h1><p class="byline">By Jeff, owner · <span class="ph">[date]</span></p><div class="need block" role="note" style="margin-top:18px"><b>Draft</b><span>Waiting for Jeff to read it. Not linked from the site yet.</span></div></div></section><section class="sec"><div class="wrap"><div class="prose"><p class="short">The Barrie Landfill Site is at 272 Ferndale Drive North, open Tuesday to Saturday, 8:30 am to 3:30 pm, for Barrie residents only, with photo ID. You pay by weight at the scale, and some things are free, like scrap metal, electronics and up to 10 tires.</p><img class="gimg placeholder" src="assets/wp-content/uploads/placeholder-the-landfill-gate-on-ferndale-drive.webp" width="800" height="500" alt="Placeholder: replace with the landfill gate on Ferndale Drive" loading="lazy"><h2>2026 fees at the scale</h2><table class="ptable"><thead><tr><th>What you bring</th><th>Fee (2026)</th></tr></thead><tbody><tr><td>Household garbage</td><td>$10 for the first 100 kg, then $176 a tonne</td></tr><tr><td>Mattress, box spring or futon mattress</td><td>$20 each</td></tr><tr><td>Fridge, freezer, air conditioner or dehumidifier</td><td>$15 each</td></tr><tr><td>Yard waste, plastic bags removed</td><td>First 100 kg free, then $60 a tonne</td></tr><tr><td>A load not sorted into the right piles</td><td>$314 a tonne</td></tr><tr><td>Scrap metal, electronics, tires (up to 10), cardboard and recycling, textiles, bicycles, household hazardous waste</td><td>Free</td></tr></tbody></table><p>Carpet, drywall, pressure treated wood, shingles, concrete and bagged insulation have their own fees on the City&rsquo;s rate sheet. Fees change each January.</p><h2>What they won&rsquo;t take</h2><ul><li>Asbestos</li><li>Insulation that isn&rsquo;t bagged</li><li>Soil (topsoil or clean fill)</li></ul><h2>Hours and holidays</h2><ul><li>Waste &amp; Recycling Depot: Tuesday to Saturday, 8:30 am to 3:30 pm.</li><li>Household Hazardous Waste Facility: Saturdays, 8:30 am to 3:30 pm.</li><li>The Recycling Depot at the bottom of the hill opens about April to late November.</li><li>Closed Christmas Day, Boxing Day, New Year&rsquo;s Day, Good Friday, Canada Day and September 30. Closes at noon on Christmas Eve and New Year&rsquo;s Eve.</li></ul><h2>Not a Barrie resident?</h2><p>The Barrie landfill is for Barrie residents only. Innisfil uses the County of Simcoe drop offs; Orillia has its own site on Kitchener Street. See our <a href="mix-area-innisfil.html">Innisfil</a> and <a href="mix-area-orillia.html">Orillia</a> pages.</p><h2>The curb won&rsquo;t take it either</h2><p>The City doesn&rsquo;t collect furniture, appliances or renovation waste at the curb. Extra garbage bags need a City tag.</p><h2>When it&rsquo;s cheaper to call us</h2><p>If you have a truck or a trailer and a small load, the dump is cheaper. Call us when there&rsquo;s no truck, the load is big or heavy, or you&rsquo;d rather not sort it at the scale: an unsorted load costs almost twice the garbage rate. <a href="mix-junk-removal.html">Junk removal</a> or a <a href="mix-bin-rental.html">bin rental</a>.</p><div class="need block rv" role="note"><b>In Jeff&rsquo;s words</b><span>One line from Jeff on what people get charged for most at the scale.</span></div><p class="src">From the City of Barrie&rsquo;s <a href="https://www.barrie.ca/services-payments/garbage-recycling-organics/landfill-site" target="_blank" rel="noopener">landfill page</a> and <a href="https://www.barrie.ca/Landfill-Rate-Sheet.pdf" target="_blank" rel="noopener">2026 rate sheet</a>, checked October 2026. Check them before you go.</p><h2>Rather not haul it yourself?</h2><p>Text us a photo of the load and we&rsquo;ll give you a free quote.</p><p class="guide-cta"><a class="btn btn-primary" href="tel:+17053337767">Call 705.333.7767</a> <a class="btn btn-outline" href="mix-bin-rental.html#request">Book a bin</a> <a class="btn btn-outline" href="sms:+17053337767">Text us a photo</a></p></div></div></section>
+<section class="pagehead"><div class="wrap"><h1>Barrie dump: hours, fees and <span class="accent">what they take</span>.</h1><p class="byline">By Jeff, owner · <span class="ph">[date]</span></p><div class="need block" role="note" style="margin-top:18px"><b>Draft</b><span>Waiting for Jeff to read it. Not linked from the site yet.</span></div></div></section><section class="sec"><div class="wrap"><div class="prose"><p class="short">The Barrie Landfill Site is at 272 Ferndale Drive North, open Tuesday to Saturday, 8:30 am to 3:30 pm, for Barrie residents only, with photo ID. You pay by weight at the scale, and some things are free, like scrap metal, electronics and up to 10 tires.</p><img class="gimg placeholder" src="assets/wp-content/uploads/placeholder-the-landfill-gate-on-ferndale-drive.webp" width="800" height="500" alt="Placeholder: replace with the landfill gate on Ferndale Drive" loading="lazy"><h2>2026 fees at the scale</h2><table class="ptable"><thead><tr><th>What you bring</th><th>Fee (2026)</th></tr></thead><tbody><tr><td>Household garbage</td><td>$10 for the first 100 kg, then $176 a tonne</td></tr><tr><td>Mattress, box spring or futon mattress</td><td>$20 each</td></tr><tr><td>Fridge, freezer, air conditioner or dehumidifier</td><td>$15 each</td></tr><tr><td>Yard waste, plastic bags removed</td><td>First 100 kg free, then $60 a tonne</td></tr><tr><td>A load not sorted into the right piles</td><td>$314 a tonne</td></tr><tr><td>Scrap metal, electronics, tires (up to 10), cardboard and recycling, textiles, bicycles, household hazardous waste</td><td>Free</td></tr></tbody></table><p>Carpet, drywall, pressure treated wood, shingles, concrete and bagged insulation have their own fees on the City&rsquo;s rate sheet. Fees change each January.</p><h2>What they won&rsquo;t take</h2><ul><li>Asbestos</li><li>Insulation that isn&rsquo;t bagged</li><li>Soil (topsoil or clean fill)</li></ul><h2>Hours and holidays</h2><ul><li>Waste &amp; Recycling Depot: Tuesday to Saturday, 8:30 am to 3:30 pm.</li><li>Household Hazardous Waste Facility: Saturdays, 8:30 am to 3:30 pm.</li><li>The Recycling Depot at the bottom of the hill opens about April to late November.</li><li>Closed Christmas Day, Boxing Day, New Year&rsquo;s Day, Good Friday, Canada Day and September 30. Closes at noon on Christmas Eve and New Year&rsquo;s Eve.</li></ul><h2>Not a Barrie resident?</h2><p>The Barrie landfill is for Barrie residents only. Innisfil uses the County of Simcoe drop offs; Orillia has its own site on Kitchener Street. See our <a href="mix-area-innisfil.html">Innisfil</a> and <a href="mix-area-orillia.html">Orillia</a> pages.</p><h2>The curb won&rsquo;t take it either</h2><p>The City doesn&rsquo;t collect furniture, appliances or renovation waste at the curb. Extra garbage bags need a City tag.</p><h2>When it&rsquo;s cheaper to call us</h2><p>If you have a truck or a trailer and a small load, the dump is cheaper. Call us when there&rsquo;s no truck, the load is big or heavy, or you&rsquo;d rather not sort it at the scale: an unsorted load costs almost twice the garbage rate. <a href="mix-junk-removal.html">Junk removal</a> or a <a href="mix-bin-rental.html">bin rental</a>.</p><div class="need block rv" role="note"><b>In Jeff&rsquo;s words</b><span>One line from Jeff on what people get charged for most at the scale.</span></div><p class="src">From the City of Barrie&rsquo;s <a href="https://www.barrie.ca/services-payments/garbage-recycling-organics/landfill-site" target="_blank" rel="noopener">landfill page</a> and <a href="https://www.barrie.ca/Landfill-Rate-Sheet.pdf" target="_blank" rel="noopener">2026 rate sheet</a>, checked October 2026. Check them before you go.</p><h2>Rather not haul it yourself?</h2><p>Text us a photo of the load and we&rsquo;ll give you a free quote.</p><p class="guide-cta"><a class="btn btn-primary" href="tel:+17053337767">Call 705-333-7767</a> <a class="btn btn-outline" href="mix-bin-rental.html#request">Book a bin</a> <a class="btn btn-outline" href="sms:+17053337767">Text us a photo</a></p></div></div></section>
 
-<div class="fc"><section class="faq" id="faq" aria-labelledby="faq-h"><div class="wrap faq-grid"><div class="faq-side rv"><h2 class="h2" id="faq-h">Questions, <em class="soft">answered</em>.</h2><div class="card"><p><strong style="color:var(--ink)">Still wondering?</strong> We&rsquo;d rather you ask than guess. Call during business hours or text us anytime.</p><a class="btn btn-call" href="tel:+17053337767"><span class="bub"><svg class="i"><use href="#ci-phone"/></svg></span>705.333.7767</a></div></div><div class="faq-list rv d1"><details class="qa"><summary>What are the Barrie dump hours?<span class="pm"><svg class="i"><use href="#ci-plus"/></svg></span></summary><div class="a"><p>Tuesday to Saturday, 8:30 am to 3:30 pm. Closed Sunday and Monday.</p></div></details><details class="qa"><summary>Is the Barrie dump open on Saturday?<span class="pm"><svg class="i"><use href="#ci-plus"/></svg></span></summary><div class="a"><p>Yes, 8:30 am to 3:30 pm, and Saturday is also the day for household hazardous waste.</p></div></details><details class="qa"><summary>Is the Barrie dump open on Sunday?<span class="pm"><svg class="i"><use href="#ci-plus"/></svg></span></summary><div class="a"><p>No. It's open Tuesday to Saturday.</p></div></details><details class="qa"><summary>Where is the Barrie dump?<span class="pm"><svg class="i"><use href="#ci-plus"/></svg></span></summary><div class="a"><p>The Barrie Landfill Site is at 272 Ferndale Drive North.</p></div></details><details class="qa"><summary>How much does the Barrie dump cost?<span class="pm"><svg class="i"><use href="#ci-plus"/></svg></span></summary><div class="a"><p>You pay by weight. In 2026, household garbage is $10 for the first 100 kg, then $176 a tonne.</p></div></details><details class="qa"><summary>How much is it to take a mattress to the Barrie dump?<span class="pm"><svg class="i"><use href="#ci-plus"/></svg></span></summary><div class="a"><p>$20 each for a mattress, box spring or futon mattress (2026).</p></div></details><details class="qa"><summary>What's free at the Barrie landfill?<span class="pm"><svg class="i"><use href="#ci-plus"/></svg></span></summary><div class="a"><p>Scrap metal, electronics, tires (up to 10), cardboard and recycling, textiles, bicycles and household hazardous waste.</p></div></details><details class="qa"><summary>Can I use the Barrie dump if I don't live in Barrie?<span class="pm"><svg class="i"><use href="#ci-plus"/></svg></span></summary><div class="a"><p>No. It's for Barrie residents only, with photo ID. County towns use County of Simcoe drop offs; Orillia has its own site.</p></div></details><details class="qa"><summary>Does the Barrie landfill take hazardous waste?<span class="pm"><svg class="i"><use href="#ci-plus"/></svg></span></summary><div class="a"><p>Yes, free for residents, on Saturdays at the Household Hazardous Waste Facility.</p></div></details><details class="qa"><summary>Can I get compost at the Barrie landfill?<span class="pm"><svg class="i"><use href="#ci-plus"/></svg></span></summary><div class="a"><p>Yes. Compost and mulch made from Barrie's yard waste is sold to residents: $5 for a small load, $10 for a large one.</p></div></details><details class="qa"><summary>What's the Barrie landfill phone number?<span class="pm"><svg class="i"><use href="#ci-plus"/></svg></span></summary><div class="a"><p>The Barrie Environmental Centre is 705-739-4219.</p></div></details><details class="qa"><summary>Is it cheaper to go to the dump or hire junk removal?<span class="pm"><svg class="i"><use href="#ci-plus"/></svg></span></summary><div class="a"><p>For a small load in your own truck, the dump. For a big, heavy or unsorted load, or no truck, call us: junk removal starts at $125.</p></div></details></div><div class="k-end"><p class="k-ask"><b>Still not sure?</b> Call us, send a photo, or book a bin. The quote is free.</p><div class="lb-btns k-btns"><a class="btn btn-primary" href="tel:+17053337767"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call 705.333.7767</a><a class="btn btn-outline" href="mix-bin-rental.html#request">Book a bin</a><a class="btn btn-outline lb-tp-phone" href="sms:+17053337767"><svg aria-hidden="true"><use href="#i-msg"/></svg>Text photos for a free quote</a><a class="btn btn-outline lb-tp-desk" href="mailto:hello@jeffsjunk.ca?subject=Photos%20for%20a%20quote&amp;body=What%20needs%20to%20go%3A%20%0D%0ATown%3A%20%0D%0APhone%20number%3A%20%0D%0A%0D%0A%28Attach%20photos%20to%20this%20email.%29%0D%0A"><svg aria-hidden="true"><use href="#i-mail"/></svg>Email photos for a free quote</a></div></div></div></section></div></main>
+<div class="fc"><section class="faq" id="faq" aria-labelledby="faq-h"><div class="wrap faq-grid"><div class="faq-side rv"><h2 class="h2" id="faq-h">Questions, <em class="soft">answered</em>.</h2><div class="card"><p><strong style="color:var(--ink)">Still wondering?</strong> We&rsquo;d rather you ask than guess. Call during business hours or text us anytime.</p><a class="btn btn-call" href="tel:+17053337767"><span class="bub"><svg class="i"><use href="#ci-phone"/></svg></span>705-333-7767</a></div></div><div class="faq-list rv d1"><details class="qa"><summary>What are the Barrie dump hours?<span class="pm"><svg class="i"><use href="#ci-plus"/></svg></span></summary><div class="a"><p>Tuesday to Saturday, 8:30 am to 3:30 pm. Closed Sunday and Monday.</p></div></details><details class="qa"><summary>Is the Barrie dump open on Saturday?<span class="pm"><svg class="i"><use href="#ci-plus"/></svg></span></summary><div class="a"><p>Yes, 8:30 am to 3:30 pm, and Saturday is also the day for household hazardous waste.</p></div></details><details class="qa"><summary>Is the Barrie dump open on Sunday?<span class="pm"><svg class="i"><use href="#ci-plus"/></svg></span></summary><div class="a"><p>No. It's open Tuesday to Saturday.</p></div></details><details class="qa"><summary>Where is the Barrie dump?<span class="pm"><svg class="i"><use href="#ci-plus"/></svg></span></summary><div class="a"><p>The Barrie Landfill Site is at 272 Ferndale Drive North.</p></div></details><details class="qa"><summary>How much does the Barrie dump cost?<span class="pm"><svg class="i"><use href="#ci-plus"/></svg></span></summary><div class="a"><p>You pay by weight. In 2026, household garbage is $10 for the first 100 kg, then $176 a tonne.</p></div></details><details class="qa"><summary>How much is it to take a mattress to the Barrie dump?<span class="pm"><svg class="i"><use href="#ci-plus"/></svg></span></summary><div class="a"><p>$20 each for a mattress, box spring or futon mattress (2026).</p></div></details><details class="qa"><summary>What's free at the Barrie landfill?<span class="pm"><svg class="i"><use href="#ci-plus"/></svg></span></summary><div class="a"><p>Scrap metal, electronics, tires (up to 10), cardboard and recycling, textiles, bicycles and household hazardous waste.</p></div></details><details class="qa"><summary>Can I use the Barrie dump if I don't live in Barrie?<span class="pm"><svg class="i"><use href="#ci-plus"/></svg></span></summary><div class="a"><p>No. It's for Barrie residents only, with photo ID. County towns use County of Simcoe drop offs; Orillia has its own site.</p></div></details><details class="qa"><summary>Does the Barrie landfill take hazardous waste?<span class="pm"><svg class="i"><use href="#ci-plus"/></svg></span></summary><div class="a"><p>Yes, free for residents, on Saturdays at the Household Hazardous Waste Facility.</p></div></details><details class="qa"><summary>Can I get compost at the Barrie landfill?<span class="pm"><svg class="i"><use href="#ci-plus"/></svg></span></summary><div class="a"><p>Yes. Compost and mulch made from Barrie's yard waste is sold to residents: $5 for a small load, $10 for a large one.</p></div></details><details class="qa"><summary>What's the Barrie landfill phone number?<span class="pm"><svg class="i"><use href="#ci-plus"/></svg></span></summary><div class="a"><p>The Barrie Environmental Centre is 705-739-4219.</p></div></details><details class="qa"><summary>Is it cheaper to go to the dump or hire junk removal?<span class="pm"><svg class="i"><use href="#ci-plus"/></svg></span></summary><div class="a"><p>For a small load in your own truck, the dump. For a big, heavy or unsorted load, or no truck, call us: junk removal starts at $125.</p></div></details></div><div class="k-end"><p class="k-ask"><b>Still not sure?</b> Call us, send a photo, or book a bin. The quote is free.</p><div class="lb-btns k-btns"><a class="btn btn-primary" href="tel:+17053337767"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call 705-333-7767</a><a class="btn btn-outline" href="mix-bin-rental.html#request">Book a bin</a><a class="btn btn-outline lb-tp-phone" href="sms:+17053337767"><svg aria-hidden="true"><use href="#i-msg"/></svg>Text photos for a free quote</a><a class="btn btn-outline lb-tp-desk" href="mailto:hello@jeffsjunk.ca?subject=Photos%20for%20a%20quote&amp;body=What%20needs%20to%20go%3A%20%0D%0ATown%3A%20%0D%0APhone%20number%3A%20%0D%0A%0D%0A%28Attach%20photos%20to%20this%20email.%29%0D%0A"><svg aria-hidden="true"><use href="#i-mail"/></svg>Email photos for a free quote</a></div></div></div></section></div></main>
 
 <!-- ============ FOOTER ============ -->
-<footer class="fB"><div class="fB-call" id="contact"><div class="wrap"><div><p class="k">Free quotes in every location</p><h2>Ready when <span class="accent fx-ul">you are<svg class="fx-ul-s" viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 13C40 7 90 5 130 7s52 3 66 1"/></svg></span>.</h2></div><div class="btns"><a class="fbtn green" href="tel:+17053337767"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call 705.333.7767</a><a class="fbtn line" href="mailto:hello@jeffsjunk.ca">hello@jeffsjunk.ca</a></div></div></div><div class="wrap"><div class="fB-cols"><div class="brand"><a href="#top" aria-label="Jeff's Junk home"><img src="assets/wp-content/uploads/jeffs-junk-logo-stacked.webp" width="900" height="557" loading="lazy" alt="Jeff's Junk. Bin rentals, junk removals. We haul it all."></a><span class="soc"><a href="https://www.instagram.com/jeffsjunkbarrie/" target="_blank" rel="noopener" aria-label="Jeff's Junk on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></a><a href="https://www.facebook.com/jeffsjunkbarrie" target="_blank" rel="noopener" aria-label="Jeff's Junk on Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5H16l.4-3h-2.9V8.600c0-.9.3-1.400 1.500-1.400h1.500V4.500c-.3 0-1.200-.1-2.200-.1-2.200 0-3.700 1.300-3.700 3.800v2.300H8.100v3h2.500V21z"/></svg></a><a href="https://www.youtube.com/channel/UCwiP1hzxeR97RsRcsH4xiOw" target="_blank" rel="noopener" aria-label="Jeff's Junk on YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.800a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.800-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.600.4-4.800.4-4.800s0-3.200-.4-4.800zM10 15V9l5.200 3z"/></svg></a></span><a class="hash" href="https://www.instagram.com/jeffsjunkbarrie/" target="_blank" rel="noopener">#ShowUsYourJunk</a></div><div><h3>Services</h3><ul><li><a href="mix-junk-removal.html">Junk removal</a></li><li><a href="mix-bin-rental.html">Bin rentals</a></li><li><a href="mix-dirt-concrete-bins.html">Dirt &amp; concrete bins</a></li><li><a href="mix-demolition.html">Demolition</a></li><li><a href="mix-furniture-bank.html">Furniture donation</a></li><li><a href="mix-commercial.html">Commercial</a></li><li><a href="mix-contractors.html">Contractors</a></li></ul></div><div><h3>Popular jobs</h3><ul><li><a href="mix-furniture-removal.html">Furniture removal</a></li><li><a href="mix-appliance-removal.html">Appliance removal</a></li><li><a href="mix-estate-cleanouts.html">Estate clean outs</a></li><li><a href="mix-hot-tub-removal.html">Hot tub removal</a></li><li><a href="mix-shed-removal.html">Shed removal</a></li></ul></div><div><h3>Company</h3><ul><li><a href="mix-about.html">About us</a></li><li><a href="mix-reviews.html">Reviews</a></li><li><a href="mix-guides.html">Tips &amp; guides</a></li><li><a href="mix-service-areas.html">Service areas</a></li><li><a href="mix-contact.html">Contact us</a></li></ul></div><div class="fhours"><h3>Hours</h3><dl class="hrs2"><dt>Mon to Fri</dt><dd>8am to 7pm</dd><dt>Saturday</dt><dd>8am to 12pm</dd><dt>Sun and holidays</dt><dd>Closed</dd></dl><img class="pay" src="assets/wp-content/uploads/visaMCamex.png" width="145" height="24" alt="We accept Visa, Mastercard and American Express" loading="lazy"><p class="pay-more">Visa Debit and e-Transfer too</p></div></div><div class="fB-bar"><span>© 2026 Jeff's Junk. Licensed by the Ministry of Environment, WSIB.</span><span>92 Davidson Street, Unit 2, Barrie, ON L4M 3R8</span><span>Proudly serving our community since 1992</span></div></div></footer>
+<footer class="fB"><div class="fB-call" id="contact"><div class="wrap"><div><p class="k">Free quotes in every location</p><h2>Ready when <span class="accent fx-ul">you are<svg class="fx-ul-s" viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 13C40 7 90 5 130 7s52 3 66 1"/></svg></span>.</h2></div><div class="btns"><a class="fbtn green" href="tel:+17053337767"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call 705-333-7767</a><a class="fbtn line" href="mailto:hello@jeffsjunk.ca">hello@jeffsjunk.ca</a></div></div></div><div class="wrap"><div class="fB-cols"><div class="brand"><a href="#top" aria-label="Jeff's Junk home"><img src="assets/wp-content/uploads/jeffs-junk-logo-stacked.webp" width="900" height="557" loading="lazy" alt="Jeff's Junk. Bin rentals, junk removals. We haul it all."></a><span class="soc"><a href="https://www.instagram.com/jeffsjunkbarrie/" target="_blank" rel="noopener" aria-label="Jeff's Junk on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></a><a href="https://www.facebook.com/jeffsjunkbarrie" target="_blank" rel="noopener" aria-label="Jeff's Junk on Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5H16l.4-3h-2.9V8.600c0-.9.3-1.400 1.500-1.400h1.500V4.500c-.3 0-1.200-.1-2.200-.1-2.200 0-3.700 1.300-3.700 3.800v2.300H8.100v3h2.500V21z"/></svg></a><a href="https://www.youtube.com/channel/UCwiP1hzxeR97RsRcsH4xiOw" target="_blank" rel="noopener" aria-label="Jeff's Junk on YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.800a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.800-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.600.4-4.800.4-4.800s0-3.200-.4-4.800zM10 15V9l5.200 3z"/></svg></a></span><a class="hash" href="https://www.instagram.com/jeffsjunkbarrie/" target="_blank" rel="noopener">#ShowUsYourJunk</a></div><div><h3>Services</h3><ul><li><a href="mix-junk-removal.html">Junk removal</a></li><li><a href="mix-bin-rental.html">Bin rentals</a></li><li><a href="mix-dirt-concrete-bins.html">Dirt &amp; concrete bins</a></li><li><a href="mix-demolition.html">Demolition</a></li><li><a href="mix-furniture-bank.html">Furniture donation</a></li><li><a href="mix-commercial.html">Commercial</a></li><li><a href="mix-contractors.html">Contractors</a></li></ul></div><div><h3>Popular jobs</h3><ul><li><a href="mix-furniture-removal.html">Furniture removal</a></li><li><a href="mix-appliance-removal.html">Appliance removal</a></li><li><a href="mix-estate-cleanouts.html">Estate clean outs</a></li><li><a href="mix-hot-tub-removal.html">Hot tub removal</a></li><li><a href="mix-shed-removal.html">Shed removal</a></li></ul></div><div><h3>Company</h3><ul><li><a href="mix-about.html">About us</a></li><li><a href="mix-reviews.html">Reviews</a></li><li><a href="mix-guides.html">Tips &amp; guides</a></li><li><a href="mix-service-areas.html">Service areas</a></li><li><a href="mix-contact.html">Contact us</a></li></ul></div><div class="fhours"><h3>Hours</h3><dl class="hrs2"><dt>Mon to Fri</dt><dd>8am to 7pm</dd><dt>Saturday</dt><dd>8am to 12pm</dd><dt>Sun and holidays</dt><dd>Closed</dd></dl><img class="pay" src="assets/wp-content/uploads/visaMCamex.png" width="145" height="24" alt="We accept Visa, Mastercard and American Express" loading="lazy"><p class="pay-more">Visa Debit and e-Transfer too</p></div></div><div class="fB-bar"><span>© 2026 Jeff's Junk. Licensed by the Ministry of Environment, WSIB.</span><span>92 Davidson Street, Unit 2, Barrie, ON L4M 3R8</span><span>Proudly serving our community since 1992</span></div></div></footer>
 
 <!-- phones: sticky call bar (charcoal, never green) -->
 <style>
@@ -2578,11 +2554,11 @@ body.nt-on .nt-pin{display:grid}
 <div class="jj-call">
   <div class="jj-call-desktop">
     <a href="mailto:hello@jeffsjunk.ca?subject=Quote%20request&amp;body=Hi%20Jeff%27s%20Junk!%20I%27d%20like%20a%20quote%20for%3A%20" title="hello@jeffsjunk.ca"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#2fb255" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Email us</span></a>
-    <a href="tel:7053337767"><svg viewBox="0 0 512 512" aria-hidden="true" fill="#2fb255"><path d="M164.9 24.6c-7.7-18.6-28-28.5-47.4-23.2l-88 24C12.1 30.2 0 46 0 64C0 311.4 200.6 512 448 512c18 0 33.8-12.1 38.6-29.5l24-88c5.3-19.4-4.6-39.7-23.2-47.4l-96-40c-16.3-6.8-35.2-2.1-46.3 11.6L304.7 368C234.3 334.7 177.3 277.7 144 207.3L193.3 167c13.7-11.2 18.4-30 11.6-46.3l-40-96z"/></svg><span>Call 705.333.7767</span></a>
+    <a href="tel:7053337767"><svg viewBox="0 0 512 512" aria-hidden="true" fill="#2fb255"><path d="M164.9 24.6c-7.7-18.6-28-28.5-47.4-23.2l-88 24C12.1 30.2 0 46 0 64C0 311.4 200.6 512 448 512c18 0 33.8-12.1 38.6-29.5l24-88c5.3-19.4-4.6-39.7-23.2-47.4l-96-40c-16.3-6.8-35.2-2.1-46.3 11.6L304.7 368C234.3 334.7 177.3 277.7 144 207.3L193.3 167c13.7-11.2 18.4-30 11.6-46.3l-40-96z"/></svg><span>Call 705-333-7767</span></a>
   </div>
   <div class="jj-call-phone">
     <a class="jj-call-text" href="sms:+17053337767?&amp;body=Hi%20Jeff%27s%20Junk!%20I%27d%20like%20a%20quote%20for%3A%20"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#2fb255" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg><span>Text us</span></a>
-    <a class="jj-call-call" href="tel:7053337767"><svg viewBox="0 0 512 512" aria-hidden="true" fill="#2fb255"><path d="M164.9 24.6c-7.7-18.6-28-28.5-47.4-23.2l-88 24C12.1 30.2 0 46 0 64C0 311.4 200.6 512 448 512c18 0 33.8-12.1 38.6-29.5l24-88c5.3-19.4-4.6-39.7-23.2-47.4l-96-40c-16.3-6.8-35.2-2.1-46.3 11.6L304.7 368C234.3 334.7 177.3 277.7 144 207.3L193.3 167c13.7-11.2 18.4-30 11.6-46.3l-40-96z"/></svg><span>Call<span class="jj-call-num"> 705.333.7767</span></span></a>
+    <a class="jj-call-call" href="tel:7053337767"><svg viewBox="0 0 512 512" aria-hidden="true" fill="#2fb255"><path d="M164.9 24.6c-7.7-18.6-28-28.5-47.4-23.2l-88 24C12.1 30.2 0 46 0 64C0 311.4 200.6 512 448 512c18 0 33.8-12.1 38.6-29.5l24-88c5.3-19.4-4.6-39.7-23.2-47.4l-96-40c-16.3-6.8-35.2-2.1-46.3 11.6L304.7 368C234.3 334.7 177.3 277.7 144 207.3L193.3 167c13.7-11.2 18.4-30 11.6-46.3l-40-96z"/></svg><span>Call<span class="jj-call-num"> 705-333-7767</span></span></a>
   </div>
 </div>
 
@@ -2739,115 +2715,5 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInter
 u.forEach(function(x){var r=x.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)return;x.classList.add('fx-wait');io.observe(x)});})();(function(){var bar=document.querySelector('.fx-read'),art=document.querySelector('main .prose')||document.querySelector('main');if(!bar||!art)return;var q=0;
 function f(){q=0;var r=art.getBoundingClientRect(),tot=r.height-innerHeight*.6,p=tot>0?Math.min(1,Math.max(0,-r.top/tot)):0;bar.style.transform='scaleX('+p.toFixed(4)+')'}
 addEventListener('scroll',function(){if(!q){q=1;requestAnimationFrame(f)}},{passive:true});addEventListener('resize',f);f();})();</script>
-<script>
-(function () {
-  var KEY = 'jjNotes', WHO = 'jjNotesWho', PAGE = location.pathname.split('/').pop() || 'index.html';
-  var TITLE = /favourites|index/.test(PAGE) ? 'Home' : (document.title || PAGE).replace(/ · Jeff.*$/, '');
-  function load() { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return []; } }
-  function save(a) { try { localStorage.setItem(KEY, JSON.stringify(a)); } catch (e) {} }
-  function who() { try { return localStorage.getItem(WHO) || ''; } catch (e) { return ''; } }
-  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  var notes = load(), on = false, bar, pop;
-
-  var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'nt-btn';
-  document.body.appendChild(btn);
-  function badge() { btn.innerHTML = (on ? 'Notes on' : 'Add notes') + '<b>' + (notes.length || '') + '</b>'; }
-
-  /* where on the page a note sits: the section it is in, plus how far across and down that section */
-  function blocks() { return [].slice.call(document.querySelectorAll('main > section, main > div > section, header.site-head, footer')); }
-  function keyOf(el) { return el.id ? '#' + el.id : el.tagName.toLowerCase() + ':' + blocks().indexOf(el); }
-  function byKey(k) { if (k.charAt(0) === '#') return document.getElementById(k.slice(1)); var i = +k.split(':')[1]; return blocks()[i] || null; }
-  function label(el) { var h = el.querySelector('h1,h2,h3'); return h ? h.textContent.replace(/\s+/g, ' ').trim().slice(0, 70) : (el.tagName === 'FOOTER' ? 'Footer' : el.tagName === 'HEADER' ? 'Menu bar' : 'Top of page'); }
-
-  function pins() {
-    [].forEach.call(document.querySelectorAll('.nt-pin'), function (p) { p.remove(); });
-    notes.forEach(function (n, i) {
-      if (n.page !== PAGE) return;
-      var el = byKey(n.sec); if (!el) return;
-      var r = el.getBoundingClientRect(), p = document.createElement('button');
-      p.type = 'button'; p.className = 'nt-pin'; p.textContent = i + 1; p.title = n.text;
-      p.style.left = (r.left + window.scrollX + r.width * n.x) + 'px'; p.style.top = (r.top + window.scrollY + r.height * n.y) + 'px';
-      p.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); compose(n, e.pageX, e.pageY); });
-      document.body.appendChild(p);
-    });
-    badge();
-  }
-  function closePop() { if (pop) { pop.remove(); pop = null; } }
-  function compose(n, x, y) {
-    closePop();
-    var isNew = !n.id;
-    pop = document.createElement('div'); pop.className = 'nt-pop';
-    pop.innerHTML = '<small>' + esc(TITLE) + ' › ' + esc(n.where) + '</small><textarea placeholder="What should change here? Add, remove, reword…"></textarea>' +
-      '<div class="row"><button type="button" class="go">Save note</button><button type="button" class="no">Cancel</button>' + (isNew ? '' : '<button type="button" class="del">Delete</button>') + '</div>';
-    document.body.appendChild(pop);
-    var w = pop.offsetWidth; pop.style.left = Math.max(12, Math.min(x - 20, window.scrollX + document.documentElement.clientWidth - w - 12)) + 'px'; pop.style.top = (y + 18) + 'px';
-    var ta = pop.querySelector('textarea'); ta.value = n.text || ''; ta.focus();
-    pop.addEventListener('click', function (e) { e.stopPropagation(); });
-    pop.querySelector('.no').addEventListener('click', closePop);
-    pop.querySelector('.go').addEventListener('click', function () {
-      var t = ta.value.trim(); if (!t) { ta.focus(); return; }
-      n.text = t; n.who = who(); n.at = new Date().toISOString();
-      if (isNew) { n.id = Date.now() + '-' + Math.round(Math.random() * 1e6); notes.push(n); }
-      save(notes); closePop(); pins();
-    });
-    if (!isNew) pop.querySelector('.del').addEventListener('click', function () { notes = notes.filter(function (m) { return m.id !== n.id; }); save(notes); closePop(); pins(); });
-  }
-  function onClick(e) {
-    if (!on || e.target.closest('.nt-bar,.nt-pop,.nt-list,.nt-btn,.nt-pin,.mv-btn,.mv')) return;
-    e.preventDefault(); e.stopPropagation();
-    var el = e.target.closest('main > section, main > div > section, header.site-head, footer') || blocks()[0]; if (!el) return;
-    var r = el.getBoundingClientRect();
-    compose({ page: PAGE, title: TITLE, sec: keyOf(el), where: label(el), x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height, view: window.innerWidth < 700 ? 'phone' : 'desktop' }, e.pageX, e.pageY);
-  }
-  function text() {
-    var out = 'Website notes' + (who() ? ' from ' + who() : '') + '\n', last = '';
-    notes.forEach(function (n, i) { if (n.title !== last) { out += '\n' + n.title.toUpperCase() + '\n'; last = n.title; } out += (i + 1) + '. [' + n.where + (n.view === 'phone' ? ', phone view' : '') + '] ' + n.text + '\n'; });
-    return out;
-  }
-  function list() {
-    var ov = document.createElement('div'); ov.className = 'nt-list';
-    var html = '<div class="nt-card"><h2>All notes (' + notes.length + ')</h2><p class="sub">Saved in this browser. Send them when you are done.</p>', last = '';
-    if (!notes.length) html += '<p class="sub">No notes yet. Close this, then click anything on a page to leave one.</p>';
-    notes.forEach(function (n, i) {
-      if (n.title !== last) { html += (last ? '</ol>' : '') + '<h3>' + esc(n.title) + '</h3><ol>'; last = n.title; }
-      html += '<li><i>' + (i + 1) + '</i><span><em>' + esc(n.where) + (n.view === 'phone' ? ' · phone view' : '') + '</em>' + esc(n.text) + '</span><a href="' + esc(n.page) + '#nt=' + n.id + '">Go to it</a></li>';
-    });
-    html += (last ? '</ol>' : '') + '<div class="row"><button type="button" class="go" data-a="mail">Email my notes</button><button type="button" data-a="copy">Copy all</button><button type="button" data-a="file">Download</button>' +
-      '<button type="button" data-a="close">Close</button>' + (notes.length ? '<button type="button" class="del" data-a="clear">Delete all</button>' : '') + '</div></div>';
-    ov.innerHTML = html; document.body.appendChild(ov);
-    ov.addEventListener('click', function (e) {
-      e.stopPropagation();
-      var a = e.target.getAttribute && e.target.getAttribute('data-a');
-      if (e.target === ov || a === 'close') { ov.remove(); return; }
-      if (a === 'copy') { (navigator.clipboard ? navigator.clipboard.writeText(text()) : Promise.reject()).then(function () { e.target.textContent = 'Copied'; }, function () { window.prompt('Copy the notes:', text()); }); }
-      if (a === 'mail') { location.href = 'mailto:?subject=' + encodeURIComponent("Jeff's Junk website notes" + (who() ? ' from ' + who() : '')) + '&body=' + encodeURIComponent(text()); }
-      if (a === 'file') { var l = document.createElement('a'); l.href = URL.createObjectURL(new Blob([text()], { type: 'text/plain' })); l.download = 'website-notes.txt'; l.click(); }
-      if (a === 'clear' && window.confirm('Delete every note? This cannot be undone.')) { notes = []; save(notes); ov.remove(); pins(); }
-    });
-  }
-  function set(v) {
-    on = v; document.body.classList.toggle('nt-on', on); closePop();
-    if (on && !bar) {
-      bar = document.createElement('div'); bar.className = 'nt-bar';
-      bar.innerHTML = '<span><b>Notes on.</b> Click anything to leave a note.</span><input type="text" placeholder="Your name" aria-label="Your name" maxlength="40"><button type="button" data-a="list">All notes</button><button type="button" class="go" data-a="done">Done</button>';
-      document.body.appendChild(bar);
-      var inp = bar.querySelector('input'); inp.value = who();
-      inp.addEventListener('input', function () { try { localStorage.setItem(WHO, inp.value.trim()); } catch (e) {} });
-      bar.addEventListener('click', function (e) { e.stopPropagation(); var a = e.target.getAttribute('data-a'); if (a === 'list') list(); if (a === 'done') set(false); });
-    }
-    if (bar) bar.style.display = on ? '' : 'none';
-    try { sessionStorage.setItem('jjNotesOn', on ? '1' : ''); } catch (e) {}
-    pins();
-  }
-  btn.addEventListener('click', function (e) { e.stopPropagation(); set(!on); });
-  document.addEventListener('click', onClick, true);
-  window.addEventListener('resize', pins); window.addEventListener('load', pins);
-  var keep = ''; try { keep = sessionStorage.getItem('jjNotesOn'); } catch (e) {}
-  set(keep === '1' || /#nt=/.test(location.hash));
-  var m = /#nt=([\w-]+)/.exec(location.hash);
-  if (m) setTimeout(function () { var n = notes.filter(function (x) { return x.id === m[1]; })[0], el = n && byKey(n.sec); if (el) { var r = el.getBoundingClientRect(); window.scrollTo(0, r.top + window.scrollY + r.height * n.y - window.innerHeight / 2); } }, 400);
-})();
-</script>
-<!--v2site--><style>.v2s{position:fixed;left:10px;bottom:84px;z-index:9000;display:flex;align-items:center;gap:2px;padding:4px;border-radius:99px;background:#23282d;font:700 12px/1 system-ui,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.25)}.v2s a{color:#fff;text-decoration:none;padding:8px 10px;border-radius:99px;white-space:nowrap}.v2s a[aria-current]{background:#fff;color:#23282d}.v2s a:hover{background:#000}.v2s a[aria-current]:hover{background:#fff}.v2s .lb{display:none}.v2s a.pk{background:#f2b705;color:#23282d;margin-left:4px}.v2s a.pk:hover{background:#ffd23f}@media (min-width:900px){.v2s{bottom:20px;left:20px}.v2s .lb{display:inline}}@media print{.v2s{display:none}}</style><nav class="v2s" aria-label="Switch mockup"><a href="mix-guide-barrie-dump.html" title="The current mockup" aria-current="page">Current</a><a href="v2/board/mix-guide-barrie-dump.html" title="Version 2: The board">1<span class="lb"> The board</span></a><a href="v2/truck/mix-guide-barrie-dump.html" title="Version 2: Fill the truck">2<span class="lb"> Fill the truck</span></a><a href="v2/tiles/mix-guide-barrie-dump.html" title="Version 2: Big type and tiles">3<span class="lb"> Big type and tiles</span></a><a class="pk" href="pick/index.html#guide-barrie-dump" title="Pick your favourite version of each section">&#9733;<span class="lb"> Pick favourites</span></a></nav><!--/v2site-->
 </body>
 </html>

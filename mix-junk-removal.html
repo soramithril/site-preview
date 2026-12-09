@@ -20,10 +20,29 @@ html body.bf main section.bf-w + .bf-w,html body.bf main section.bf-g + .bf-g{pa
 html body .sec-head{margin-bottom:var(--lf-head)!important}
 /* Home: a white section that follows a white section shares the gap above it */
 html body:not(.bf) #estimate:has(+ #pricing){padding-bottom:var(--lf-sec)!important}
-html body:not(.bf) #estimate + #pricing,html body:not(.bf) section#take.sec,html body:not(.bf) section#faq.faq{padding-top:0!important}
+html body:not(.bf) #estimate + #pricing,html body:not(.bf) section#take.sec,html body:not(.bf) #reviews + .fc > section#faq.faq{padding-top:0!important}
 html body:not(.bf) section#request.sec.reqs,html body:not(.bf) #request + #how.howp,html body:not(.bf) section#more.lw-sec{padding-top:0!important}
 html body.bf main section#take.bf-w.sec{padding-top:var(--lf-sec)!important;padding-bottom:var(--lf-sec)!important}
 html body.bf main #ready + section#take.bf-w.sec{padding-top:0!important}
+/* every page, measured 2026-12-09 (Jake: "fix the white spacing like we did the home page on every page"). Same colour
+   in a row shares one gap: Junk removal's "How junk pickup works" under "Can you take my ___?" (white on white; the FAQ
+   there follows the green jobs band, so it keeps its own 72px: the FAQ rule above is now for Home's reviews only), a
+   guide's FAQ under the guide (white on white), and Bin rental v2's "Yes, we take" under its "Before you book". */
+html body:not(.bf) .fd + section#how.howp{padding-top:0!important}
+html body.bf main > section.sec:has(> .wrap > .prose) + .fc > section#faq.faq{padding-top:0!important}
+html body .v2-page:has(> section#ready:last-child) + .fd > section#take{padding-top:0!important}
+/* margins left at a section's edge, added on top of the 72px */
+html body #take .lists > :last-child{margin-bottom:0!important}               /* "Yes, we take": the last chip list (28px) */
+html body .prose > :last-child{margin-bottom:0!important}                     /* a guide's last line (16 to 33px) */
+html body section .town-line:last-child{margin-bottom:0!important}            /* Hot tub: the town line closing the FAQ (17px) */
+html body section.sec > .wrap > .k-strip:first-child{margin-top:0!important}  /* Commercial: the bins strip opening its section (44px) */
+html body #story .story > img.cimg{margin-top:0!important}                    /* About: the first photo was pulled 32px up into the space */
+html body .v2-sec-h > :first-child{margin-top:0!important}                    /* Bin rental v2: a label's margin pushed its section's top down 10 to 16px */
+/* phones: a guide table's last column holds sentences (and Jeff's question boxes), not a short price, so it may wrap. It was
+   kept on one line, and three guides (dump, can't go in a bin, junk or bin) scrolled sideways on phones (found 2026-12-09) */
+html body .prose .ptable td:last-child,html body .prose .ptable .ph{white-space:normal!important}
+/* phones: Furniture donation's slip ("to you, or anyone you name" on one line) was 17px wider than the page column */
+@media (max-width:600px){html body .k-slip li b{white-space:normal!important;text-align:right!important}}
 
 /* 2. price cards, four across (Home): tighter inside, shorter bin photo, so the row fits under the header on a laptop */
 @media (min-width:1120px){
@@ -34,8 +53,8 @@ html body.bf main #ready + section#take.bf-w.sec{padding-top:0!important}
 }
 /* Home estimator: the two halves fit under the header */
 @media (min-width:960px){
-  #estimate .est>.est-l,#estimate .est>.est-r{padding:32px!important}
-  #estimate .est>.est-r{gap:20px!important}
+  #estimate:not(.jr-one) .est>.est-l,#estimate:not(.jr-one) .est>.est-r{padding:32px!important}
+  #estimate:not(.jr-one) .est>.est-r{gap:20px!important}
 }
 
 /* 3. bin size cards (Bin rental, Barrie, Dirt and concrete): tighter inside on every computer screen */
@@ -68,11 +87,11 @@ html body.bf main #ready + section#take.bf-w.sec{padding-top:0!important}
 }
 /* 5. more blocks that were taller than a laptop screen */
 @media (min-width:1120px) and (max-height:900px){
-  #estimate .est>.est-l,#estimate .est>.est-r{padding:28px!important}
+  #estimate:not(.jr-one) .est>.est-l,#estimate:not(.jr-one) .est>.est-r{padding:28px!important}
   /* Bin rental, "bins to scale": shorter photo */
   .fxs .fxs-photo img{height:270px!important;width:100%!important;object-fit:contain!important}
   .fxs .fxs-photo{height:270px!important;aspect-ratio:auto!important;min-height:0!important}
-  #estimate .est>.est-r{gap:14px!important}
+  #estimate:not(.jr-one) .est>.est-r{gap:14px!important}
   .v2-board .v2-row>summary>img{height:50px!important;width:auto!important}
   .fxs .fxs-info{padding-bottom:20px!important}
   .fxs .fxs-l{padding-top:28px!important;padding-bottom:28px!important}
@@ -87,8 +106,8 @@ html body.bf main #ready + section#take.bf-w.sec{padding-top:0!important}
 /* Home estimator, Bin rental tab, on any short screen where it is two halves (laptops, an iPad on its side): smaller
    pictures, so the 2 by 2 bin buttons and the price side fit too (the buttons still fill the half) */
 @media (min-width:920px) and (max-height:900px){
-  #estimate .est>.est-l,#estimate .est>.est-r{padding:28px!important}
-  #estimate .est>.est-r{gap:14px!important}
+  #estimate:not(.jr-one) .est>.est-l,#estimate:not(.jr-one) .est>.est-r{padding:28px!important}
+  #estimate:not(.jr-one) .est>.est-r{gap:14px!important}
   #estimate .est-bin-img{max-height:150px!important}
   #estimate #paneBin .bins img{max-height:76px!important}
 }
@@ -99,7 +118,7 @@ html body.bf main #ready + section#take.bf-w.sec{padding-top:0!important}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Junk Removal in Barrie: Prices &amp; Free Quotes | Jeff's Junk</title>
-<meta name="description" content="Junk removal in Barrie and Simcoe County. Our crew lifts, loads and hauls away furniture, appliances and clear-outs. See prices by the load. Call or text 705.333.7767.">
+<meta name="description" content="Junk removal in Barrie and Simcoe County. Our crew lifts, loads and hauls away furniture, appliances and clear-outs. See prices by the load. Call or text 705-333-7767.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -1592,6 +1611,9 @@ html.jj-hide-new .jjnew-sec,html.jj-hide-new .jjnew-card{outline:0}
 
 /* ===== round Oct 19: shared bits ===== */
 .r9 .r9-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+/* Junk removal jobs: "Find out more about ..." is white on a white panel, so give it a dark edge to read as a button (2026-12-09) */
+.r9-jobs .r9s-panel .btn-outline{box-shadow:inset 0 0 0 1.5px var(--ink-2);white-space:normal;text-wrap:balance;text-align:center;line-height:1.3;height:auto;min-height:52px;padding-top:12px;padding-bottom:12px}   /* wraps on phones instead of running off the panel */
+.r9-jobs .r9s-panel .btn-outline:hover{box-shadow:inset 0 0 0 1.5px var(--green-ink);color:var(--green-ink)}
 .r9 .r9-btns.center{justify-content:center}
 .r9 .r9-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px;margin:36px 0 0;text-align:center;font-weight:600}
 .r9 h3{letter-spacing:-.02em}
@@ -2201,7 +2223,24 @@ html.jj-hide-new .jjnew-sec,html.jj-hide-new .jjnew-card{outline:0}
   #estimate .ticks.priced button b{font-size:.9375rem!important}
 }
 </style>
-<style id="jjguy">
+<style id="jr-one">
+#estimate.jr-one .est-l{display:none}
+#estimate.jr-one .est-r{border-top:0;grid-template-columns:minmax(0,1fr);grid-template-areas:"slide" "price" "act" "pic"}
+#estimate.jr-one .est-r>div.jr-one-r,#estimate.jr-one .est-r>div.jr-one-l{display:contents}
+#estimate.jr-one #paneJunk{grid-area:slide}
+#estimate.jr-one .jr-one-l>div:first-child{grid-area:price}
+#estimate.jr-one .jr-one-l>div:last-child{grid-area:act}
+#estimate.jr-one .bin-tag{margin-bottom:10px}
+#estimate.jr-one #priceSub{min-height:3em;min-height:2lh}   /* "A few items. Our minimum charge." is one line: keep two, so nothing jumps */
+#estimate.jr-one .est-guide{display:inline-flex;justify-self:center;justify-content:center;gap:8px;margin:12px auto 0;padding:0;border:0;background:none;font-size:.875rem}
+@media (min-width:900px){
+  #estimate.jr-one .est-r{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);grid-template-areas:none;column-gap:56px;row-gap:0;align-items:start}
+  #estimate.jr-one .est-r>div.jr-one-r,#estimate.jr-one .est-r>div.jr-one-l{display:flex;flex-direction:column;gap:24px;min-width:0}
+  #estimate.jr-one .est-r>div.jr-one-l{grid-area:1/1}
+  #estimate.jr-one .est-r>div.jr-one-r{grid-area:1/2}
+}
+@media (min-width:900px) and (max-height:900px){#estimate.jr-one .est-r{padding:30px 44px 32px}}
+</style><style id="jjguy">
 /* the little guys (2026-11-02, moved 2026-11-03): bottom right, standing on top of the floating call buttons, "saying" call us.
    They rise from behind the buttons after 7 seconds, stay 10 seconds, then drop back down. Charcoal and white, never green fills. */
 .jjg{position:fixed;right:24px;bottom:76px;z-index:9998;display:flex;align-items:flex-end;gap:6px;pointer-events:none;
@@ -2243,52 +2282,6 @@ html.jj-hide-new .jjnew-sec,html.jj-hide-new .jjnew-card{outline:0}
 .fx-ul.fx-go path{animation:fxdraw .9s cubic-bezier(.2,.7,.2,1) both}
 @keyframes fxdraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @media (prefers-reduced-motion:reduce){.fx-ul.fx-wait path{stroke-dashoffset:0}.fx-ul.fx-go path{animation:none}}
-</style>
-<style id="notes">
-/* ---------- review notes (mock-up tool) ---------- */
-.nt-btn{position:fixed;left:0;top:calc(50% + 78px);z-index:140;display:none;align-items:center;gap:8px;padding:12px 14px 12px 12px;border:0;border-radius:0 14px 14px 0;
-  background:#f2b705;color:#15191c;font:700 .8125rem/1 var(--sans);cursor:pointer;box-shadow:0 0 0 2px #fff,0 10px 26px -10px rgba(0,0,0,.5);writing-mode:vertical-rl}
-.nt-btn b{writing-mode:horizontal-tb;display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#15191c;color:#fff;font-size:.6875rem}
-.nt-btn b:empty{display:none}
-@media (min-width:900px){.nt-btn{display:inline-flex}.mv-btn{top:calc(50% - 60px)}}
-body.nt-on{cursor:crosshair}
-body.nt-on a,body.nt-on button,body.nt-on input{cursor:crosshair}
-.nt-bar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:100000;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;max-width:calc(100vw - 20px);padding:8px 10px 8px 16px;border-radius:999px;
-  background:#15191c;color:#fff;font:500 .875rem/1.2 var(--sans);box-shadow:0 14px 34px -12px rgba(0,0,0,.6);cursor:default}
-.nt-bar b{color:#f2b705}
-.nt-bar input{width:120px;height:34px;border:0;border-radius:999px;padding:0 12px;font:500 .875rem/1 var(--sans);background:#2b3138;color:#fff;cursor:text!important}
-.nt-bar input::placeholder{color:#9aa3aa}
-.nt-bar button{border:0;border-radius:999px;height:34px;padding:0 14px;font:600 .8125rem/1 var(--sans);cursor:pointer!important;background:#2b3138;color:#fff}
-.nt-bar button.go{background:#f2b705;color:#15191c}
-.nt-pin{position:absolute;z-index:99990;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50% 50% 50% 4px;background:#f2b705;color:#15191c;border:2px solid #15191c;display:none;place-items:center;
-  font:800 .8125rem/1 var(--sans);cursor:pointer!important;box-shadow:0 6px 14px -4px rgba(0,0,0,.55)}
-body.nt-on .nt-pin{display:grid}
-.nt-pop{position:absolute;z-index:100001;width:min(320px,calc(100vw - 24px));padding:14px;border-radius:16px;background:#fff;color:#15191c;box-shadow:0 24px 50px -16px rgba(0,0,0,.55),0 0 0 1px rgba(21,25,28,.12);cursor:default;font-family:var(--sans)}
-.nt-pop small{display:block;margin-bottom:8px;color:#59616a;font-size:.75rem;line-height:1.35}
-.nt-pop textarea{display:block;width:100%;min-height:92px;box-sizing:border-box;border:1.5px solid #d2d8d4;border-radius:10px;padding:10px;font:400 .9375rem/1.4 var(--sans);resize:vertical;cursor:text!important}
-.nt-pop textarea:focus{outline:0;border-color:#15191c}
-.nt-pop .row{display:flex;gap:8px;margin-top:10px}
-.nt-pop button{border:0;border-radius:999px;height:36px;padding:0 16px;font:600 .8125rem/1 var(--sans);cursor:pointer!important;background:#eef1ef;color:#15191c}
-.nt-pop button.go{background:#15191c;color:#fff}
-.nt-pop button.del{margin-left:auto;color:#b42318;background:#fdeceb}
-.nt-list{position:fixed;inset:0;z-index:100002;display:grid;place-items:center;padding:16px;background:rgba(21,25,28,.6);cursor:default}
-.nt-card{width:min(680px,100%);max-height:calc(100vh - 32px);overflow:auto;border-radius:20px;background:#fff;color:#15191c;padding:22px;font-family:var(--sans)}
-.nt-card h2{font-size:1.375rem;margin:0 0 4px}
-.nt-card p.sub{margin:0 0 14px;color:#59616a;font-size:.875rem}
-.nt-card h3{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:#59616a;margin:18px 0 6px}
-.nt-card ol{margin:0;padding:0;list-style:none;display:grid;gap:8px}
-.nt-card li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start;padding:10px 12px;border:1px solid #e3e7e4;border-radius:12px}
-.nt-card li i{font-style:normal;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#f2b705;font-weight:800;font-size:.75rem}
-.nt-card li span{font-size:.9375rem;line-height:1.4;white-space:pre-wrap}
-.nt-card li span em{display:block;font-style:normal;font-size:.75rem;color:#59616a;margin-bottom:2px;font-family:var(--sans)!important;color:#59616a!important;font-size:.75rem!important}
-.nt-card li a{font-size:.8125rem;color:#17803a;white-space:nowrap}
-.nt-card .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.nt-card .row button{border:0;border-radius:999px;height:40px;padding:0 18px;font:600 .875rem/1 var(--sans);cursor:pointer;background:#eef1ef;color:#15191c}
-.nt-card .row button.go{background:#15191c;color:#fff}
-.nt-card .row button.del{margin-left:auto;background:#fdeceb;color:#b42318}
-
-.nt-btn{display:inline-flex!important;top:calc(50% - 170px)!important}
-@media (max-width:899px){.nt-btn{padding:10px 9px;font-size:.75rem}.nt-bar{top:auto;bottom:84px}}
 </style>
 </head>
 <body><div class="mk-bar">This is the mockup we&rsquo;re going with. <a href="mix-grog-art.html">See the Grog art</a></div>
@@ -2376,7 +2369,7 @@ body.nt-on .nt-pin{display:grid}
       </ul>
     </nav>
     <div class="head-cta">
-      <div class="head-contact"><a class="head-phone" href="tel:+17053337767" aria-label="Call 705.333.7767" title="Call 705.333.7767"><span class="ico"><svg aria-hidden="true"><use href="#i-phone"/></svg></span></a></div>
+      <div class="head-contact"><a class="head-phone" href="tel:+17053337767" aria-label="Call 705-333-7767" title="Call 705-333-7767"><span class="ico"><svg aria-hidden="true"><use href="#i-phone"/></svg></span></a></div>
       <a class="btn btn-dark btn-sm head-get" href="#estimate">Get a price</a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
     </div>
@@ -2395,11 +2388,11 @@ body.nt-on .nt-pin{display:grid}
 </header>
 
 <main id="main">
-<section class="pagehead" data-page="Junk removal"><div class="wrap"><div class="ph-grid has-pic has-vid"><div><h1>Junk removal in Barrie &amp; <span class="accent">Simcoe County</span>.</h1><p class="lede">You call us, we pick it up. Our crew does the sorting, lifting, carrying, loading, hauling and disposal. Most jobs are priced by the space your junk takes up in the bin, and the quote is free.</p><div class="hero-btns" data-track="hero"><a class="btn btn-primary" href="tel:+17053337767"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call 705.333.7767</a><a class="btn btn-outline btn-textpic tp-phone" href="sms:+17053337767"><svg aria-hidden="true"><use href="#i-msg"/></svg>Text a photo for a price</a><a class="btn btn-outline btn-textpic tp-desk" href="#request"><svg aria-hidden="true"><use href="#ci-camera"/></svg>Send photos for a price</a><a class="btn btn-outline" href="#pricing">See prices <svg class="arrow" width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></a><span class="jjnew" title="Added in the Oct 19 round">Just added</span></div><a class="ph-rating" href="https://www.google.com/search?q=Jeff%27s+Junk+Barrie#lrd=0x882abd31c9ba9d3b:0x908dc8a66b17b1c2,1,,,," target="_blank" rel="noopener"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span><b><span data-jj="rating">5.0</span></b> from <span data-jj="reviews">260</span> Google reviews</span><span class="sr-only"> (opens in a new tab)</span></a></div><div class="phvid" data-yt="dTFvH7SqVuU"><button type="button" class="yt-btn" data-yt="dTFvH7SqVuU" aria-label="Play video: Junk removal"><img src="https://i.ytimg.com/vi/dTFvH7SqVuU/hqdefault.jpg" alt="" onerror="this.remove()"><span class="yt-play"></span></button></div><script>(function(){var box=document.currentScript.previousElementSibling;if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce), (max-width: 767px)').matches)return;function go(){var b=box.querySelector('.yt-btn');if(!b)return;var id=box.dataset.yt,f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&mute=1&loop=1&playlist='+id+'&playsinline=1&rel=0&modestbranding=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title=b.getAttribute('aria-label');b.replaceWith(f);}if(document.readyState==='complete')setTimeout(go,300);else addEventListener('load',function(){setTimeout(go,300);});})();</script></div></div></section><span id="pricing" aria-hidden="true"></span><section class="sec jjnew-sec est-wide" id="estimate" aria-labelledby="est-h">
+<section class="pagehead" data-page="Junk removal"><div class="wrap"><div class="ph-grid has-pic has-vid"><div><h1>Junk removal in Barrie &amp; <span class="accent">Simcoe County</span>.</h1><p class="lede">You call us, we pick it up. Our crew does the sorting, lifting, carrying, loading, hauling and disposal. Most jobs are priced by the space your junk takes up in the bin, and the quote is free.</p><div class="hero-btns" data-track="hero"><a class="btn btn-primary" href="tel:+17053337767"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call 705-333-7767</a><a class="btn btn-outline btn-textpic tp-phone" href="sms:+17053337767"><svg aria-hidden="true"><use href="#i-msg"/></svg>Text a photo for a price</a><a class="btn btn-outline btn-textpic tp-desk" href="#request"><svg aria-hidden="true"><use href="#ci-camera"/></svg>Send photos for a price</a><a class="btn btn-outline" href="#pricing">See prices <svg class="arrow" width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></a><span class="jjnew" title="Added in the Oct 19 round">Just added</span></div><a class="ph-rating" href="https://www.google.com/search?q=Jeff%27s+Junk+Barrie#lrd=0x882abd31c9ba9d3b:0x908dc8a66b17b1c2,1,,,," target="_blank" rel="noopener"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span><b><span data-jj="rating">5.0</span></b> from <span data-jj="reviews">260</span> Google reviews</span><span class="sr-only"> (opens in a new tab)</span></a></div><div class="phvid" data-yt="dTFvH7SqVuU"><button type="button" class="yt-btn" data-yt="dTFvH7SqVuU" aria-label="Play video: Junk removal"><img src="https://i.ytimg.com/vi/dTFvH7SqVuU/hqdefault.jpg" alt="" onerror="this.remove()"><span class="yt-play"></span></button></div><script>(function(){var box=document.currentScript.previousElementSibling;if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce), (max-width: 767px)').matches)return;function go(){var b=box.querySelector('.yt-btn');if(!b)return;var id=box.dataset.yt,f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&mute=1&loop=1&playlist='+id+'&playsinline=1&rel=0&modestbranding=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title=b.getAttribute('aria-label');b.replaceWith(f);}if(document.readyState==='complete')setTimeout(go,300);else addEventListener('load',function(){setTimeout(go,300);});})();</script></div></div></section><span id="pricing" aria-hidden="true"></span><section class="sec jjnew-sec est-wide jr-one" id="estimate" aria-labelledby="est-h">
   <div class="wrap">
     <div class="sec-head center rv">
       <h2 id="est-h">Junk removal prices, <span class="accent fx-ul">by the load<svg class="fx-ul-s" viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 13C40 7 90 5 130 7s52 3 66 1"/></svg></span>.<span class="jjnew old" title="Added in the Oct 15 round">Just added</span></h2>
-      <p class="lede">Tap how much of our 20 yard bin your junk will fill. Some jobs are priced by labour instead, and the quote is always free.</p>
+      
     </div>
 
     <div class="est rv">
@@ -2409,7 +2402,12 @@ body.nt-on .nt-pin{display:grid}
           <button type="button" id="tabBin" aria-pressed="false" aria-controls="paneBin">Bin rental</button>
         </div>
 
-        <div id="paneJunk">
+        <div id="paneBin" hidden></div>
+      </div>
+
+      <div class="est-r">
+        <p class="sr-only" id="estLive" aria-live="polite"></p>
+        <div class="jr-one-r"><div id="paneJunk">
           <p class="bin-tag"><b>20 yard bin</b><span>About 10 pickup truck loads</span><span>Bigger than the 14 yard most companies use</span><span class="jjnew" title="Added in the Oct 19 round">Just added</span></p><label class="est-label" for="fill">How much of our 20 yard bin will it fill?</label>
           <input class="range" id="fill" type="range" min="0" max="4" step="1" value="1" aria-valuetext="¼ bin, $250">
           <div class="ticks priced" aria-label="Fill levels and prices" role="group">
@@ -2421,29 +2419,57 @@ body.nt-on .nt-pin{display:grid}
           </div>
           <a class="est-guide" href="mix-guide-junk-removal-cost.html"><span><b>What do typical jobs cost?</b><small>Our guide to junk removal prices in Barrie, and what changes the price.</small></span><i aria-hidden="true">&rarr;</i></a>
         </div>
-
-        <div id="paneBin" hidden></div>
-      </div>
-
-      <div class="est-r">
-        <p class="sr-only" id="estLive" aria-live="polite"></p>
-        <div>
+        <figure class="load" id="binVis" role="img" aria-label="Bin filled to a quarter" data-l="1" style="--f:.25"><div class="load-truck"><img loading="lazy" decoding="async" src="assets/wp-content/uploads/est/truck-side-jj.webp" width="800" height="380" alt=""><div class="fillbox"><span class="fill" id="binLvl"></span><span class="pin"></span></div></div><div class="piles"><img loading="lazy" decoding="async" src="assets/wp-content/uploads/est/pile-0.webp" width="455" height="284" alt=""><img loading="lazy" decoding="async" src="assets/wp-content/uploads/est/pile-1.webp" width="455" height="284" alt=""><img loading="lazy" decoding="async" src="assets/wp-content/uploads/est/pile-2.webp" width="455" height="284" alt=""><img loading="lazy" decoding="async" src="assets/wp-content/uploads/est/pile-3.webp" width="455" height="284" alt=""><img loading="lazy" decoding="async" src="assets/wp-content/uploads/est/pile-4.webp" width="455" height="284" alt=""></div></figure>
+        <img loading="lazy" decoding="async" class="est-bin-img" id="binImg" src="assets/wp-content/uploads/bins-2026/bin-14-yard.webp" width="700" height="401" alt="14 yard Jeff's Junk bin" hidden></div>
+        <div class="jr-one-l"><div>
           <p class="price-k" id="priceK">Junk removal · ¼ bin</p>
           <p class="price" id="price">$250</p>
           <p class="price-sub" id="priceSub">About 5 cubic yards, roughly 2 to 3 pickup truck loads, loaded by our crew.</p>
         </div>
-
-        <figure class="load" id="binVis" role="img" aria-label="Bin filled to a quarter" data-l="1" style="--f:.25"><div class="load-truck"><img loading="lazy" decoding="async" src="assets/wp-content/uploads/est/truck-side-jj.webp" width="800" height="380" alt=""><div class="fillbox"><span class="fill" id="binLvl"></span><span class="pin"></span></div></div><div class="piles"><img loading="lazy" decoding="async" src="assets/wp-content/uploads/est/pile-0.webp" width="455" height="284" alt=""><img loading="lazy" decoding="async" src="assets/wp-content/uploads/est/pile-1.webp" width="455" height="284" alt=""><img loading="lazy" decoding="async" src="assets/wp-content/uploads/est/pile-2.webp" width="455" height="284" alt=""><img loading="lazy" decoding="async" src="assets/wp-content/uploads/est/pile-3.webp" width="455" height="284" alt=""><img loading="lazy" decoding="async" src="assets/wp-content/uploads/est/pile-4.webp" width="455" height="284" alt=""></div></figure>
-        <img loading="lazy" decoding="async" class="est-bin-img" id="binImg" src="assets/wp-content/uploads/bins-2026/bin-14-yard.webp" width="700" height="401" alt="14 yard Jeff's Junk bin" hidden>
-
         <div style="display:grid;gap:var(--s2)">
-          <div class="est-actions jr-cta" data-track="estimator"><a class="btn btn-dark" href="tel:+17053337767"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call to confirm · 705.333.7767</a><a class="btn btn-outline jr-tp-phone" id="estText" href="sms:+17053337767?&amp;body=Hi%20Jeff%27s%20Junk%21%20I%27d%20like%20a%20junk%20removal%20quote.%20Your%20estimator%20says%20about%20a%20quarter%20bin%2C%20around%20%24250.%0AWhat%20needs%20to%20go%3A%20%0ATown%3A%20%0AI%27m%20attaching%20photos."><svg aria-hidden="true"><use href="#i-msg"/></svg>Text a photo</a><a class="btn btn-outline jr-tp-desk" href="#request"><svg aria-hidden="true"><use href="#ci-camera"/></svg>Send photos</a><span class="jjnew" title="Added in the Oct 19 round">Just added</span></div><p class="est-msg-note"><span class="jr-tp-phone-i">Your load and price are already in the text. Add your photos, change anything you like, and press send.</span><span class="jr-tp-desk-i">Add your photos in the short form below and we&rsquo;ll get back to you with a price.</span></p>
+          <div class="est-actions jr-cta" data-track="estimator"><a class="btn btn-dark" href="tel:+17053337767"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call to confirm · 705-333-7767</a><a class="btn btn-outline jr-tp-phone" id="estText" href="sms:+17053337767?&amp;body=Hi%20Jeff%27s%20Junk%21%20I%27d%20like%20a%20junk%20removal%20quote.%20Your%20estimator%20says%20about%20a%20quarter%20bin%2C%20around%20%24250.%0AWhat%20needs%20to%20go%3A%20%0ATown%3A%20%0AI%27m%20attaching%20photos."><svg aria-hidden="true"><use href="#i-msg"/></svg>Text a photo</a><a class="btn btn-outline jr-tp-desk" href="#request"><svg aria-hidden="true"><use href="#ci-camera"/></svg>Send photos</a><span class="jjnew" title="Added in the Oct 19 round">Just added</span></div><p class="est-msg-note"><span class="jr-tp-phone-i">Your load and price are already in the text. Add your photos, change anything you like, and press send.</span><span class="jr-tp-desk-i">Add your photos in the short form below and we&rsquo;ll get back to you with a price.</span></p>
           <a class="ph-rating est-rating" href="https://www.google.com/search?q=Jeff%27s+Junk+Barrie#lrd=0x882abd31c9ba9d3b:0x908dc8a66b17b1c2,1,,,," target="_blank" rel="noopener"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span><b><span data-jj="rating">5.0</span></b> from <span data-jj="reviews">260</span> Google reviews</span></a><p class="est-note" id="estNote"><b>A starting point, not a final price.</b> Heavy items, stairs and basements can add to it. We give you your price first, and quotes are always free.</p>
-        </div>
+        </div></div>
       </div>
     </div>
   </div>
-<div class="wrap"><p class="town-line">We work across Barrie, <a href="mix-area-orillia.html">Orillia</a>, <a href="mix-area-innisfil.html">Innisfil</a>, <a href="mix-service-areas.html#areas">Collingwood</a>, <a href="mix-service-areas.html#areas">Wasaga Beach</a>, <a href="mix-service-areas.html#areas">Midland</a>, <a href="mix-service-areas.html#areas">Alliston</a>, <a href="mix-service-areas.html#areas">Bradford</a> and <a href="mix-service-areas.html">40 more communities</a>.</p></div></section><script>window.jjEst=(function(){var M=['Minimum','¼ bin','½ bin','¾ bin','Full bin'],P=[125,250,475,725,950],W=['the minimum (a few items)','about a quarter bin','about half a bin','about three quarters of a bin','a full bin'];function enc(s){return encodeURIComponent(s);}return function(L,i){var t=document.getElementById('estText'),m=document.getElementById('estMail');var body="Hi Jeff's Junk! I'd like a junk removal quote. Your estimator says "+W[i]+", around $"+P[i]+".\nWhat needs to go: \nTown: \nI'm attaching photos.";if(t)t.href='sms:+17053337767?&body='+enc(body);if(m)m.href='mailto:hello@jeffsjunk.ca?subject='+enc('Junk removal quote: '+W[i]+', around $'+P[i])+'&body='+enc(body.replace("I'm attaching photos.",'Phone number: \n\n(Attach your photos to this email.)')).replace(/%0A/g,'%0D%0A');document.querySelectorAll('.ticks button').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.l===i);});if(window.jjEstState&&window.jjEstState.k!==M[i]&&navigator.vibrate)try{navigator.vibrate(8);}catch(x){}window.jjEstState={k:M[i],price:P[i]};};})();</script><section class="sec reqs jjnew-sec now" id="request" data-track="photo_form"><div class="wrap"><div class="req-grid"><div class="req-copy rv"><h2>Send photos for a <span class="accent">price</span>.<span class="jjnew" title="Added in the Oct 19 round">Just added</span></h2><p class="lede">Add a few photos and tell us what needs to go. We'll get back to you with a price during office hours.</p><ul class="checks"><li><svg aria-hidden="true"><use href="#i-check"/></svg>Quotes are free, even if we come out to look</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Photos help us price it without a visit</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Quicker on a phone? Text photos to 705.333.7767</li></ul><p class="req-call">Rather talk it through? <a href="tel:+17053337767">Call 705.333.7767</a></p></div><form class="req rv" action="#request" method="post"><div class="req-body"><div class="req-fields"><label class="fld"><span>Full name</span><input type="text" name="name" required autocomplete="name"></label><label class="fld"><span>Phone number</span><input type="tel" name="phone" required autocomplete="tel" inputmode="tel"></label><label class="fld"><span>Email <i>(optional)</i></span><input type="email" name="email" autocomplete="email"></label><label class="fld"><span>Town</span><input type="text" name="town" required autocomplete="address-level2"></label><div class="fld full fphotos"><span>Photos of the junk <i>(optional, up to 3)</i><span class="jjnew" title="Added in the Oct 19 round">Just added</span></span><label class="ph-drop"><input type="file" accept="image/*" multiple data-photos aria-label="Add photos"><span class="ph-ico" aria-hidden="true"><svg><use href="#i-plus"/></svg></span><span><b>Add photos</b><small>Take a picture or choose one from your phone or computer</small></span></label><ul class="ph-list" aria-label="Photos added"></ul><small class="ph-note" aria-live="polite" data-empty="Photos help us give you a price without a visit. Or text them to 705.333.7767.">Photos help us give you a price without a visit. Or text them to 705.333.7767.</small></div><label class="fld full"><span>What needs to go?</span><textarea name="message" rows="4" required placeholder="What it is and where it is. For example: a sofa bed in the basement, a mattress upstairs and about 10 bags in the garage."></textarea></label></div><label class="hpf" aria-hidden="true">Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label><div class="req-foot"><button class="btn btn-primary" type="submit">Send for a price</button><p>We answer during office hours: Monday to Friday 8 to 7, Saturday 8 to 12.</p></div></div><div class="req-done" role="status" hidden><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span><b>That's the form filled in.</b><span>This is the mockup, so nothing was sent. On the real site your request goes to hello@jeffsjunk.ca, the same as the form does today.</span><button type="button">Fill it in again</button></div></form></div></div><script>(function(){var f=document.currentScript.previousElementSibling.querySelector('form.req');if(!f)return;var body=f.querySelector('.req-body'),done=f.querySelector('.req-done');var MAX=3,pin=f.querySelector('[data-photos]');f._jjPhotos=[];if(pin){var drop=pin.parentNode,list=f.querySelector('.ph-list'),note=f.querySelector('.ph-note');var shrink=function(file){return new Promise(function(ok){var u=URL.createObjectURL(file),im=new Image();im.onload=function(){var s=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(function(b){ok(b||file);},'image/jpeg',.8);};im.onerror=function(){URL.revokeObjectURL(u);ok(file);};im.src=u;});};var draw=function(){list.innerHTML='';var kb=0;f._jjPhotos.forEach(function(p,i){kb+=p.size/1024;var li=document.createElement('li'),im=document.createElement('img'),x=document.createElement('button');im.src=p.url;im.alt='Photo '+(i+1);x.type='button';x.textContent='×';x.setAttribute('aria-label','Remove photo '+(i+1));x.onclick=function(){URL.revokeObjectURL(p.url);f._jjPhotos.splice(i,1);draw();};li.appendChild(im);li.appendChild(x);list.appendChild(li);});var n=f._jjPhotos.length;drop.classList.toggle('full-up',n>=MAX);note.innerHTML=n?'<b>'+n+(n>1?' photos':' photo')+' added</b> ('+(kb>1024?(kb/1024).toFixed(1)+' MB':Math.round(kb)+' KB')+')'+(n<MAX?'. You can add '+(MAX-n)+' more.':'.'):note.dataset.empty;};pin.addEventListener('change',function(){var fs=[].slice.call(pin.files,0,MAX-f._jjPhotos.length);pin.value='';Promise.all(fs.map(shrink)).then(function(bs){bs.forEach(function(b){f._jjPhotos.push({blob:b,size:b.size,url:URL.createObjectURL(b)});});draw();});});['dragenter','dragover'].forEach(function(t){drop.addEventListener(t,function(){drop.classList.add('over');});});['dragleave','drop'].forEach(function(t){drop.addEventListener(t,function(){drop.classList.remove('over');});});f._jjPhotosClear=function(){f._jjPhotos.forEach(function(p){URL.revokeObjectURL(p.url);});f._jjPhotos=[];draw();};}f.querySelectorAll('[data-show-if]').forEach(function(box){var p=box.dataset.showIf.split('='),inp=box.querySelector('input,textarea');function sync(){var on=(f.elements[p[0]]||{}).value===p[1];box.hidden=!on;if(inp)inp.required=on;}f.addEventListener('change',sync);sync();});f.addEventListener('submit',function(e){e.preventDefault();f.classList.add('tried');if(!f.checkValidity()){f.reportValidity();return;}var btn=f.querySelector('[type=submit]');function show(){btn.disabled=false;body.hidden=true;done.hidden=false;done.scrollIntoView({block:'center',behavior:'smooth'});}if(!window.jjSend){var n=f._jjPhotos.length,sp=done.querySelectorAll('span')[1];sp.dataset.base=sp.dataset.base||sp.textContent;sp.textContent=sp.dataset.base+(n?' Your '+(n>1?n+' photos':'photo')+' would go with it.':'');show();return;}btn.disabled=true;window.jjSend(f,done).then(show,function(){btn.disabled=false;var p=f.querySelector('.req-foot p');p.textContent='Sorry, that did not send. Please call 705.333.7767 or email hello@jeffsjunk.ca.';p.style.color='#c0392b';});});done.querySelector('button').addEventListener('click',function(){f.reset();if(f._jjPhotosClear)f._jjPhotosClear();f.classList.remove('tried');done.hidden=true;body.hidden=false;f.dispatchEvent(new Event('change'));});})();</script></section><section class="howp jrhow-a" id="how" aria-labelledby="how-h">
+<div class="wrap"><p class="town-line">We work across Barrie, <a href="mix-area-orillia.html">Orillia</a>, <a href="mix-area-innisfil.html">Innisfil</a>, <a href="mix-service-areas.html#areas">Collingwood</a>, <a href="mix-service-areas.html#areas">Wasaga Beach</a>, <a href="mix-service-areas.html#areas">Midland</a>, <a href="mix-service-areas.html#areas">Alliston</a>, <a href="mix-service-areas.html#areas">Bradford</a> and <a href="mix-service-areas.html">40 more communities</a>.</p></div></section><script>window.jjEst=(function(){var M=['Minimum','¼ bin','½ bin','¾ bin','Full bin'],P=[125,250,475,725,950],W=['the minimum (a few items)','about a quarter bin','about half a bin','about three quarters of a bin','a full bin'];function enc(s){return encodeURIComponent(s);}return function(L,i){var t=document.getElementById('estText'),m=document.getElementById('estMail');var body="Hi Jeff's Junk! I'd like a junk removal quote. Your estimator says "+W[i]+", around $"+P[i]+".\nWhat needs to go: \nTown: \nI'm attaching photos.";if(t)t.href='sms:+17053337767?&body='+enc(body);if(m)m.href='mailto:hello@jeffsjunk.ca?subject='+enc('Junk removal quote: '+W[i]+', around $'+P[i])+'&body='+enc(body.replace("I'm attaching photos.",'Phone number: \n\n(Attach your photos to this email.)')).replace(/%0A/g,'%0D%0A');document.querySelectorAll('.ticks button').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.l===i);});if(window.jjEstState&&window.jjEstState.k!==M[i]&&navigator.vibrate)try{navigator.vibrate(8);}catch(x){}window.jjEstState={k:M[i],price:P[i]};};})();</script><section class="sec reqs jjnew-sec now" id="request" data-track="photo_form"><div class="wrap"><div class="req-grid"><div class="req-copy rv"><h2>Send photos for a <span class="accent">price</span>.<span class="jjnew" title="Added in the Oct 19 round">Just added</span></h2><p class="lede">Add a few photos and tell us what needs to go. We'll get back to you with a price during office hours.</p><ul class="checks"><li><svg aria-hidden="true"><use href="#i-check"/></svg>Quotes are free, even if we come out to look</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Photos help us price it without a visit</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Quicker on a phone? Text photos to 705-333-7767</li></ul><p class="req-call">Rather talk it through? <a href="tel:+17053337767">Call 705-333-7767</a></p></div><form class="req rv" action="#request" method="post"><div class="req-body"><div class="req-fields"><label class="fld"><span>Full name</span><input type="text" name="name" required autocomplete="name"></label><label class="fld"><span>Phone number</span><input type="tel" name="phone" required autocomplete="tel" inputmode="tel"></label><label class="fld"><span>Email <i>(optional)</i></span><input type="email" name="email" autocomplete="email"></label><label class="fld"><span>Town</span><input type="text" name="town" required autocomplete="address-level2"></label><div class="fld full fphotos"><span>Photos of the junk <i>(optional, up to 3)</i><span class="jjnew" title="Added in the Oct 19 round">Just added</span></span><label class="ph-drop"><input type="file" accept="image/*" multiple data-photos aria-label="Add photos"><span class="ph-ico" aria-hidden="true"><svg><use href="#i-plus"/></svg></span><span><b>Add photos</b><small>Take a picture or choose one from your phone or computer</small></span></label><ul class="ph-list" aria-label="Photos added"></ul><small class="ph-note" aria-live="polite" data-empty="Photos help us give you a price without a visit. Or text them to 705-333-7767.">Photos help us give you a price without a visit. Or text them to 705-333-7767.</small></div><label class="fld full"><span>What needs to go?</span><textarea name="message" rows="4" required placeholder="What it is and where it is. For example: a sofa bed in the basement, a mattress upstairs and about 10 bags in the garage."></textarea></label></div><label class="hpf" aria-hidden="true">Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label><div class="req-foot"><button class="btn btn-primary" type="submit">Send for a price</button><p>We answer during office hours: Monday to Friday 8 to 7, Saturday 8 to 12.</p></div></div><div class="req-done" role="status" hidden><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span><b>That's the form filled in.</b><span>This is the mockup, so nothing was sent. On the real site your request goes to hello@jeffsjunk.ca, the same as the form does today.</span><button type="button">Fill it in again</button></div></form></div></div><script>(function(){var f=document.currentScript.previousElementSibling.querySelector('form.req');if(!f)return;var body=f.querySelector('.req-body'),done=f.querySelector('.req-done');var MAX=3,pin=f.querySelector('[data-photos]');f._jjPhotos=[];if(pin){var drop=pin.parentNode,list=f.querySelector('.ph-list'),note=f.querySelector('.ph-note');var shrink=function(file){return new Promise(function(ok){var u=URL.createObjectURL(file),im=new Image();im.onload=function(){var s=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(function(b){ok(b||file);},'image/jpeg',.8);};im.onerror=function(){URL.revokeObjectURL(u);ok(file);};im.src=u;});};var draw=function(){list.innerHTML='';var kb=0;f._jjPhotos.forEach(function(p,i){kb+=p.size/1024;var li=document.createElement('li'),im=document.createElement('img'),x=document.createElement('button');im.src=p.url;im.alt='Photo '+(i+1);x.type='button';x.textContent='×';x.setAttribute('aria-label','Remove photo '+(i+1));x.onclick=function(){URL.revokeObjectURL(p.url);f._jjPhotos.splice(i,1);draw();};li.appendChild(im);li.appendChild(x);list.appendChild(li);});var n=f._jjPhotos.length;drop.classList.toggle('full-up',n>=MAX);note.innerHTML=n?'<b>'+n+(n>1?' photos':' photo')+' added</b> ('+(kb>1024?(kb/1024).toFixed(1)+' MB':Math.round(kb)+' KB')+')'+(n<MAX?'. You can add '+(MAX-n)+' more.':'.'):note.dataset.empty;};pin.addEventListener('change',function(){var fs=[].slice.call(pin.files,0,MAX-f._jjPhotos.length);pin.value='';Promise.all(fs.map(shrink)).then(function(bs){bs.forEach(function(b){f._jjPhotos.push({blob:b,size:b.size,url:URL.createObjectURL(b)});});draw();});});['dragenter','dragover'].forEach(function(t){drop.addEventListener(t,function(){drop.classList.add('over');});});['dragleave','drop'].forEach(function(t){drop.addEventListener(t,function(){drop.classList.remove('over');});});f._jjPhotosClear=function(){f._jjPhotos.forEach(function(p){URL.revokeObjectURL(p.url);});f._jjPhotos=[];draw();};}f.querySelectorAll('[data-show-if]').forEach(function(box){var p=box.dataset.showIf.split('='),inp=box.querySelector('input,textarea');function sync(){var on=(f.elements[p[0]]||{}).value===p[1];box.hidden=!on;if(inp)inp.required=on;}f.addEventListener('change',sync);sync();});f.addEventListener('submit',function(e){e.preventDefault();f.classList.add('tried');if(!f.checkValidity()){f.reportValidity();return;}var btn=f.querySelector('[type=submit]');function show(){btn.disabled=false;body.hidden=true;done.hidden=false;done.scrollIntoView({block:'center',behavior:'smooth'});}if(!window.jjSend){var n=f._jjPhotos.length,sp=done.querySelectorAll('span')[1];sp.dataset.base=sp.dataset.base||sp.textContent;sp.textContent=sp.dataset.base+(n?' Your '+(n>1?n+' photos':'photo')+' would go with it.':'');show();return;}btn.disabled=true;window.jjSend(f,done).then(show,function(){btn.disabled=false;var p=f.querySelector('.req-foot p');p.textContent='Sorry, that did not send. Please call 705-333-7767 or email hello@jeffsjunk.ca.';p.style.color='#c0392b';});});done.querySelector('button').addEventListener('click',function(){f.reset();if(f._jjPhotosClear)f._jjPhotosClear();f.classList.remove('tried');done.hidden=true;body.hidden=false;f.dispatchEvent(new Event('change'));});})();</script></section><div class="fd">
+<section class="sec alt" id="take" aria-labelledby="takeTitle">
+  <div class="wrap take-grid">
+    <div>
+      <h2 class="sr" id="takeTitle">What we take, and what we can't</h2>
+      <div class="ask">
+        <label for="takeInput">Can you take my</label>
+        <span class="combo">
+          <input class="ask-input" id="takeInput" type="text" placeholder="old piano" autocomplete="off" spellcheck="false">
+          <span class="q" aria-hidden="true">?</span>
+        </span>
+      </div>
+      <div class="tries">Try:
+        <button type="button" class="chipbtn" data-take="hot tub">hot tub</button>
+        <button type="button" class="chipbtn" data-take="drywall">drywall</button>
+        <button type="button" class="chipbtn" data-take="couch">couch</button>
+        <button type="button" class="chipbtn" data-take="paint">paint</button>
+      </div>
+      <div class="ans" id="takeAns" aria-live="polite">
+        <span class="badge"><svg class="i" aria-hidden="true"><use href="#di-help"/></svg></span>
+        <div><p class="ans-t">Ask us anything.</p><p class="ans-d">Type an item, like "fridge" or "swing set", and get an answer instantly.</p></div>
+      </div>
+      <p class="honest">Want the full rundown? <a href="mix-junk-removal.html#take" style="font-weight:600">What counts as junk</a></p>
+    </div>
+    <div class="lists">
+      <h3>Yes, we take</h3>
+      <ul class="chips" id="yesList">
+        <li>appliances</li><li>BBQs</li><li>furniture</li><li>hot tubs</li><li>pianos</li><li>e-waste</li><li>electronics</li><li>construction materials</li><li>drywall</li><li>concrete</li><li>dirt</li><li>tile</li><li>carpets</li><li>exercise equipment</li><li>office furniture</li><li>filing cabinets</li><li>yard waste</li><li>swing sets</li><li>toilets</li><li>sinks</li><li>fridges</li><li>freezers</li><li>stoves</li><li>washers</li><li>dryers</li><li>toys</li><li>books</li><li>boxes</li>
+      </ul>
+      <h3>Sorry, we can't take</h3>
+      <ul class="chips no" id="noList">
+        <li>paint</li><li>oils</li><li>chemicals</li><li>solvents</li><li>asbestos</li><li>oil drums</li><li>propane tanks</li><li>tires</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</div><section class="howp jrhow-a" id="how" aria-labelledby="how-h">
   <div class="wrap"><div class="howp-panel">
     <div class="howp-grid">
       <svg class="howp-lines" aria-hidden="true"><path class="base"/><path class="base"/><path class="base"/><path class="lit" pathLength="1"/><path class="lit" pathLength="1"/><path class="lit" pathLength="1"/><circle r="5"/><circle r="5"/><circle r="5"/></svg>
@@ -2451,7 +2477,7 @@ body.nt-on .nt-pin{display:grid}
         <h2 id="how-h">How junk pickup <span class="accent">works.</span></h2>
         <p class="hash">#ShowUsYourJunk</p>
         <div class="howp-foot jr-cta" data-track="how_it_works">
-          <a class="btn btn-primary" href="tel:+17053337767"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call 705.333.7767</a>
+          <a class="btn btn-primary" href="tel:+17053337767"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call 705-333-7767</a>
           <a class="btn btn-line jr-tp-phone" href="sms:+17053337767"><svg aria-hidden="true"><use href="#i-msg"/></svg>Text us a photo</a><a class="btn btn-line jr-tp-desk" href="#request"><svg aria-hidden="true"><use href="#ci-camera"/></svg>Send photos</a>
         </div>
         <button class="iph-replay" type="button" hidden>Play the texts again</button>
@@ -2483,7 +2509,7 @@ body.nt-on .nt-pin{display:grid}
   var base = svg.querySelectorAll('.base'), lit = svg.querySelectorAll('.lit'), dots = svg.querySelectorAll('circle'), steps = sec.querySelectorAll('.howp-steps li');
   var thread = sec.querySelector('.iph-thread'), chips = sec.querySelector('.iph-chips'), form = sec.querySelector('.iph-form'), input = form.querySelector('input'), replay = sec.querySelector('.iph-replay');
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, run = 0, played = false;
-  var SMS = 'sms:+17053337767', NUM = '705.333.7767';
+  var SMS = 'sms:+17053337767', NUM = '705-333-7767';
 
   /* lines from the side of the phone to each step number, redrawn whenever the layout changes */
   function draw() {
@@ -2566,50 +2592,14 @@ body.nt-on .nt-pin{display:grid}
 })();
 </script>
 </section>
-<div class="fd">
-<section class="sec alt" id="take" aria-labelledby="takeTitle">
-  <div class="wrap take-grid">
-    <div>
-      <h2 class="sr" id="takeTitle">What we take, and what we can't</h2>
-      <div class="ask">
-        <label for="takeInput">Can you take my</label>
-        <span class="combo">
-          <input class="ask-input" id="takeInput" type="text" placeholder="old piano" autocomplete="off" spellcheck="false">
-          <span class="q" aria-hidden="true">?</span>
-        </span>
-      </div>
-      <div class="tries">Try:
-        <button type="button" class="chipbtn" data-take="hot tub">hot tub</button>
-        <button type="button" class="chipbtn" data-take="drywall">drywall</button>
-        <button type="button" class="chipbtn" data-take="couch">couch</button>
-        <button type="button" class="chipbtn" data-take="paint">paint</button>
-      </div>
-      <div class="ans" id="takeAns" aria-live="polite">
-        <span class="badge"><svg class="i" aria-hidden="true"><use href="#di-help"/></svg></span>
-        <div><p class="ans-t">Ask us anything.</p><p class="ans-d">Type an item, like "fridge" or "swing set", and get an answer instantly.</p></div>
-      </div>
-      <p class="honest">Want the full rundown? <a href="mix-junk-removal.html#take" style="font-weight:600">What counts as junk</a></p>
-    </div>
-    <div class="lists">
-      <h3>Yes, we take</h3>
-      <ul class="chips" id="yesList">
-        <li>appliances</li><li>BBQs</li><li>furniture</li><li>hot tubs</li><li>pianos</li><li>e-waste</li><li>electronics</li><li>construction materials</li><li>drywall</li><li>concrete</li><li>dirt</li><li>tile</li><li>carpets</li><li>exercise equipment</li><li>office furniture</li><li>filing cabinets</li><li>yard waste</li><li>swing sets</li><li>toilets</li><li>sinks</li><li>fridges</li><li>freezers</li><li>stoves</li><li>washers</li><li>dryers</li><li>toys</li><li>books</li><li>boxes</li>
-      </ul>
-      <h3>Sorry, we can't take</h3>
-      <ul class="chips no" id="noList">
-        <li>paint</li><li>oils</li><li>chemicals</li><li>solvents</li><li>asbestos</li><li>oil drums</li><li>propane tanks</li><li>tires</li>
-      </ul>
-    </div>
-  </div>
-</section>
-</div><section class="sec r9 jjnew-sec now r9-jobs wash" id="jobs"><div class="wrap"><div class="sec-head rv"><h2>Pick your job. <span class="accent">We&rsquo;ll take it from there</span>.<span class="jjnew" title="Added in the Oct 19 round">Just added</span></h2><p class="lede">Each one has its own page with what to expect and how it&rsquo;s priced. Tap a job to see it here.</p></div><div class="r9s  rv" data-r9tabs><div class="r9s-list" role="tablist" aria-label="Common junk removal jobs"><button type="button" role="tab" id="r9jobs-t-furniture" aria-controls="r9jobs-p-furniture" aria-selected="true" tabindex="0"><span class="r9s-i"><svg aria-hidden="true"><use href="#n-sofa"/></svg></span><span><b>Furniture removal</b><small>Couches, mattresses, dressers</small></span></button><button type="button" role="tab" id="r9jobs-t-appliance" aria-controls="r9jobs-p-appliance" aria-selected="false" tabindex="-1"><span class="r9s-i"><svg aria-hidden="true"><use href="#n-fridge"/></svg></span><span><b>Appliance removal</b><small>Fridges, washers, stoves</small></span></button><button type="button" role="tab" id="r9jobs-t-estate" aria-controls="r9jobs-p-estate" aria-selected="false" tabindex="-1"><span class="r9s-i"><svg aria-hidden="true"><use href="#n-house"/></svg></span><span><b>Estate clean outs</b><small>A whole house, cleared</small></span></button><button type="button" role="tab" id="r9jobs-t-hottub" aria-controls="r9jobs-p-hottub" aria-selected="false" tabindex="-1"><span class="r9s-i"><svg aria-hidden="true"><use href="#n-tub"/></svg></span><span><b>Hot tub removal</b><small>Taken apart, gone in one visit</small></span></button><button type="button" role="tab" id="r9jobs-t-shed" aria-controls="r9jobs-p-shed" aria-selected="false" tabindex="-1"><span class="r9s-i"><svg aria-hidden="true"><use href="#n-shed"/></svg></span><span><b>Shed removal</b><small>Wood or metal, down and gone</small></span></button><button type="button" role="tab" id="r9jobs-t-commercial" aria-controls="r9jobs-p-commercial" aria-selected="false" tabindex="-1"><span class="r9s-i"><svg aria-hidden="true"><use href="#n-building"/></svg></span><span><b>Commercial junk removal</b><small>Offices, shops, rentals</small></span></button></div><div class="r9s-panels"><div class="r9s-panel" role="tabpanel" id="r9jobs-p-furniture" aria-labelledby="r9jobs-t-furniture"><div class="r9j-fig"><img class="cimg" src="assets/wp-content/uploads/bin-loaded-branches.webp" width="800" height="533" alt="Furniture and junk loaded in a bin" loading="lazy"></div><div class="r9j-body"><h3>Furniture removal</h3><p>Couches, mattresses, dressers, tables and chairs, carried out for you.</p><ul class="checks"><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>We do the lifting, carrying and loading</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Priced by how much of our 20 yard bin it fills</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Good furniture can be donated instead</span></li></ul><div class="r9-btns"><a class="btn btn-primary" href="tel:+17053337767"><svg aria-hidden="true"><use href="#i-phone"/></svg>Get a free quote</a><a class="btn btn-outline" href="mix-furniture-removal.html">Furniture removal <svg class="arrow" width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div></div><div class="r9s-panel" role="tabpanel" id="r9jobs-p-appliance" aria-labelledby="r9jobs-t-appliance" hidden><div class="r9j-fig"><img class="cimg" src="assets/wp-content/uploads/job-old-fridge.webp" width="800" height="500" alt="An old fridge waiting to be hauled away" loading="lazy"></div><div class="r9j-body"><h3>Appliance removal</h3><p>Fridges, freezers, washers, dryers and stoves, recycled where possible.</p><ul class="checks"><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>We carry it out and load it</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Recycled where possible</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>The quote is free</span></li></ul><div class="r9-btns"><a class="btn btn-primary" href="tel:+17053337767"><svg aria-hidden="true"><use href="#i-phone"/></svg>Get a free quote</a><a class="btn btn-outline" href="mix-appliance-removal.html">Appliance removal <svg class="arrow" width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div></div><div class="r9s-panel" role="tabpanel" id="r9jobs-p-estate" aria-labelledby="r9jobs-t-estate" hidden><div class="r9j-fig"><img class="cimg" src="assets/wp-content/uploads/junk-image.jpg" width="300" height="300" alt="Household items waiting to be cleared" loading="lazy"></div><div class="r9j-body"><h3>Estate clean outs</h3><p>A whole house cleared, with good furniture donated where we can.</p><ul class="checks"><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Sorting, lifting and hauling</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Good furniture donated where we can</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Priced by space, and the quote is free</span></li></ul><div class="r9-btns"><a class="btn btn-primary" href="tel:+17053337767"><svg aria-hidden="true"><use href="#i-phone"/></svg>Get a free quote</a><a class="btn btn-outline" href="mix-estate-cleanouts.html">Estate clean outs <svg class="arrow" width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div></div><div class="r9s-panel" role="tabpanel" id="r9jobs-p-hottub" aria-labelledby="r9jobs-t-hottub" hidden><div class="r9j-fig"><img class="cimg" src="assets/wp-content/uploads/WhatWeDoHeader-w800.webp" width="800" height="395" alt="Two Jeff's Junk crew members standing by a bin" loading="lazy"></div><div class="r9j-body"><h3>Hot tub removal</h3><p>Taken apart, carried out and hauled away in one visit.</p><ul class="checks"><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Priced from a photo</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>The cover and steps can go too</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>One visit, start to finish</span></li></ul><div class="r9-btns"><a class="btn btn-primary" href="tel:+17053337767"><svg aria-hidden="true"><use href="#i-phone"/></svg>Get a free quote</a><a class="btn btn-outline" href="mix-hot-tub-removal.html">Hot tub removal <svg class="arrow" width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div></div><div class="r9s-panel" role="tabpanel" id="r9jobs-p-shed" aria-labelledby="r9jobs-t-shed" hidden><div class="r9j-fig"><img class="cimg" src="assets/wp-content/uploads/job-wood-shed-part-way-down.webp" width="800" height="500" alt="An old wood shed falling in on itself, ready to come down" loading="lazy"></div><div class="r9j-body"><h3>Shed removal</h3><p>Wood and metal sheds, down and gone in one visit.</p><ul class="checks"><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Concrete pad too</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Priced from photos, and the quote is free</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>The debris is hauled the same visit</span></li></ul><div class="r9-btns"><a class="btn btn-primary" href="tel:+17053337767"><svg aria-hidden="true"><use href="#i-phone"/></svg>Get a free quote</a><a class="btn btn-outline" href="mix-shed-removal.html">Shed removal <svg class="arrow" width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div></div><div class="r9s-panel" role="tabpanel" id="r9jobs-p-commercial" aria-labelledby="r9jobs-t-commercial" hidden><div class="r9j-fig"><img class="cimg" src="assets/wp-content/uploads/commercial-waste.jpg" width="300" height="300" alt="Commercial waste ready to be removed" loading="lazy"></div><div class="r9j-body"><h3>Commercial junk removal</h3><p>Offices, shops and rental units, with invoices and accounts for businesses.</p><ul class="checks"><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>After hours and weekends can be arranged</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Invoices and accounts</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>A free estimate</span></li></ul><div class="r9-btns"><a class="btn btn-primary" href="tel:+17053337767"><svg aria-hidden="true"><use href="#i-phone"/></svg>Get a free quote</a><a class="btn btn-outline" href="mix-commercial.html">Commercial junk removal <svg class="arrow" width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div></div></div></div></div></section><section class="lx lw-sec jjnew-sec now" id="more"><div class="wrap"><div class="lx-head"><h2 class="lx-h2">Can&rsquo;t lift it yourself? <span class="lx-nw"><span class="lx-scrib">We&rsquo;ve got you</span>.</span><span class="jjnew" title="Added in the Oct 19 round">Just added</span></h2><p class="lx-lede">Let our crew do the lifting, or load a bin yourself, donate it or knock it down. Same family business.</p></div><ul class="lw"><li><a class="lw-card" href="#estimate"><img src="assets/wp-content/uploads/JunkRemovalHeader-w800.webp" alt="Two crew members sitting in an empty bin" loading="lazy" decoding="async"><span class="lw-label lx-scrib">We haul it</span><span class="lw-body"><span>Our crew does the lifting, loading and hauling. Most jobs are priced by how much of the bin it fills.</span><b>See prices <svg aria-hidden="true"><use href="#i-arrow"/></svg></b></span></a></li><li><a class="lw-card" href="mix-bin-rental.html"><img src="assets/wp-content/uploads/bin-truck-drop.webp" alt="The truck dropping a bin on a driveway" loading="lazy" decoding="async"><span class="lw-label lx-scrib">You load it</span><span class="lw-body"><span>We drop a bin on your driveway, with wood underneath, and you fill it at your own pace.</span><b>Bin rentals <svg aria-hidden="true"><use href="#i-arrow"/></svg></b></span></a></li><li><a class="lw-card" href="mix-furniture-bank.html"><img src="assets/wp-content/uploads/give-your-furniture-w800.webp" alt="Furniture ready to be donated" loading="lazy" decoding="async"><span class="lw-label lx-scrib">Donate it</span><span class="lw-body"><span>Good furniture goes to families in need through Furniture Bank, with a charitable tax receipt.</span><b>Furniture donation <svg aria-hidden="true"><use href="#i-arrow"/></svg></b></span></a></li><li><a class="lw-card" href="mix-demolition.html"><img src="assets/wp-content/uploads/placeholder-the-crew-part-way-through-a-tear-down-with-the-b-top-w800.webp" alt="Placeholder: replace with the crew part-way through a tear-down, with the bin beside it" loading="lazy" decoding="async"><span class="lw-label lx-scrib">Knock it down</span><span class="lw-body"><span>Decks, fences, sheds, kitchens and basements, taken down and hauled away in the same visit.</span><b>Demolition <svg aria-hidden="true"><use href="#i-arrow"/></svg></b></span></a></li></ul><div class="lxr-cta"><p class="lw-ask">Not sure which one you need? Ask us, it’s free.</p><a class="btn btn-primary" href="tel:+17053337767"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call 705.333.7767</a></div></div></section><div class="fc">
+<section class="sec r9 jjnew-sec now r9-jobs wash" id="jobs"><div class="wrap"><div class="sec-head rv"><h2>Pick your job. <span class="accent">We&rsquo;ll take it from there</span>.<span class="jjnew" title="Added in the Oct 19 round">Just added</span></h2></div><div class="r9s  rv" data-r9tabs><div class="r9s-list" role="tablist" aria-label="Common junk removal jobs"><button type="button" role="tab" id="r9jobs-t-furniture" aria-controls="r9jobs-p-furniture" aria-selected="true" tabindex="0"><span class="r9s-i"><svg aria-hidden="true"><use href="#n-sofa"/></svg></span><span><b>Furniture removal</b><small>Couches, mattresses, dressers</small></span></button><button type="button" role="tab" id="r9jobs-t-appliance" aria-controls="r9jobs-p-appliance" aria-selected="false" tabindex="-1"><span class="r9s-i"><svg aria-hidden="true"><use href="#n-fridge"/></svg></span><span><b>Appliance removal</b><small>Fridges, washers, stoves</small></span></button><button type="button" role="tab" id="r9jobs-t-estate" aria-controls="r9jobs-p-estate" aria-selected="false" tabindex="-1"><span class="r9s-i"><svg aria-hidden="true"><use href="#n-house"/></svg></span><span><b>Estate clean outs</b><small>A whole house, cleared</small></span></button><button type="button" role="tab" id="r9jobs-t-hottub" aria-controls="r9jobs-p-hottub" aria-selected="false" tabindex="-1"><span class="r9s-i"><svg aria-hidden="true"><use href="#n-tub"/></svg></span><span><b>Hot tub removal</b><small>Taken apart, gone in one visit</small></span></button><button type="button" role="tab" id="r9jobs-t-shed" aria-controls="r9jobs-p-shed" aria-selected="false" tabindex="-1"><span class="r9s-i"><svg aria-hidden="true"><use href="#n-shed"/></svg></span><span><b>Shed removal</b><small>Wood or metal, down and gone</small></span></button><button type="button" role="tab" id="r9jobs-t-commercial" aria-controls="r9jobs-p-commercial" aria-selected="false" tabindex="-1"><span class="r9s-i"><svg aria-hidden="true"><use href="#n-building"/></svg></span><span><b>Commercial junk removal</b><small>Offices, shops, rentals</small></span></button></div><div class="r9s-panels"><div class="r9s-panel" role="tabpanel" id="r9jobs-p-furniture" aria-labelledby="r9jobs-t-furniture"><div class="r9j-fig"><img class="cimg" src="assets/wp-content/uploads/bin-loaded-branches.webp" width="800" height="533" alt="Furniture and junk loaded in a bin" loading="lazy"></div><div class="r9j-body"><h3>Furniture removal</h3><p>Couches, mattresses, dressers, tables and chairs, carried out for you.</p><ul class="checks"><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>We do the lifting, carrying and loading</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Priced by how much of our 20 yard bin it fills</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Good furniture can be donated instead</span></li></ul><div class="r9-btns"><a class="btn btn-primary" href="tel:+17053337767"><svg aria-hidden="true"><use href="#i-phone"/></svg>Get a free quote</a><a class="btn btn-outline" href="mix-furniture-removal.html">Find out more about furniture removal <svg class="arrow" width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div></div><div class="r9s-panel" role="tabpanel" id="r9jobs-p-appliance" aria-labelledby="r9jobs-t-appliance" hidden><div class="r9j-fig"><img class="cimg" src="assets/wp-content/uploads/job-old-fridge.webp" width="800" height="500" alt="An old fridge waiting to be hauled away" loading="lazy"></div><div class="r9j-body"><h3>Appliance removal</h3><p>Fridges, freezers, washers, dryers and stoves, recycled where possible.</p><ul class="checks"><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>We carry it out and load it</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Recycled where possible</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>The quote is free</span></li></ul><div class="r9-btns"><a class="btn btn-primary" href="tel:+17053337767"><svg aria-hidden="true"><use href="#i-phone"/></svg>Get a free quote</a><a class="btn btn-outline" href="mix-appliance-removal.html">Find out more about appliance removal <svg class="arrow" width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div></div><div class="r9s-panel" role="tabpanel" id="r9jobs-p-estate" aria-labelledby="r9jobs-t-estate" hidden><div class="r9j-fig"><img class="cimg" src="assets/wp-content/uploads/junk-image.jpg" width="300" height="300" alt="Household items waiting to be cleared" loading="lazy"></div><div class="r9j-body"><h3>Estate clean outs</h3><p>A whole house cleared, with good furniture donated where we can.</p><ul class="checks"><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Sorting, lifting and hauling</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Good furniture donated where we can</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Priced by space, and the quote is free</span></li></ul><div class="r9-btns"><a class="btn btn-primary" href="tel:+17053337767"><svg aria-hidden="true"><use href="#i-phone"/></svg>Get a free quote</a><a class="btn btn-outline" href="mix-estate-cleanouts.html">Find out more about estate clean outs <svg class="arrow" width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div></div><div class="r9s-panel" role="tabpanel" id="r9jobs-p-hottub" aria-labelledby="r9jobs-t-hottub" hidden><div class="r9j-fig"><img class="cimg" src="assets/wp-content/uploads/WhatWeDoHeader-w800.webp" width="800" height="395" alt="Two Jeff's Junk crew members standing by a bin" loading="lazy"></div><div class="r9j-body"><h3>Hot tub removal</h3><p>Taken apart, carried out and hauled away in one visit.</p><ul class="checks"><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Priced from a photo</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>The cover and steps can go too</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>One visit, start to finish</span></li></ul><div class="r9-btns"><a class="btn btn-primary" href="tel:+17053337767"><svg aria-hidden="true"><use href="#i-phone"/></svg>Get a free quote</a><a class="btn btn-outline" href="mix-hot-tub-removal.html">Find out more about hot tub removal <svg class="arrow" width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div></div><div class="r9s-panel" role="tabpanel" id="r9jobs-p-shed" aria-labelledby="r9jobs-t-shed" hidden><div class="r9j-fig"><img class="cimg" src="assets/wp-content/uploads/job-wood-shed-part-way-down.webp" width="800" height="500" alt="An old wood shed falling in on itself, ready to come down" loading="lazy"></div><div class="r9j-body"><h3>Shed removal</h3><p>Wood and metal sheds, down and gone in one visit.</p><ul class="checks"><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Concrete pad too</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Priced from photos, and the quote is free</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>The debris is hauled the same visit</span></li></ul><div class="r9-btns"><a class="btn btn-primary" href="tel:+17053337767"><svg aria-hidden="true"><use href="#i-phone"/></svg>Get a free quote</a><a class="btn btn-outline" href="mix-shed-removal.html">Find out more about shed removal <svg class="arrow" width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div></div><div class="r9s-panel" role="tabpanel" id="r9jobs-p-commercial" aria-labelledby="r9jobs-t-commercial" hidden><div class="r9j-fig"><img class="cimg" src="assets/wp-content/uploads/commercial-waste.jpg" width="300" height="300" alt="Commercial waste ready to be removed" loading="lazy"></div><div class="r9j-body"><h3>Commercial junk removal</h3><p>Offices, shops and rental units, with invoices and accounts for businesses.</p><ul class="checks"><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>After hours and weekends can be arranged</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Invoices and accounts</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>A free estimate</span></li></ul><div class="r9-btns"><a class="btn btn-primary" href="tel:+17053337767"><svg aria-hidden="true"><use href="#i-phone"/></svg>Get a free quote</a><a class="btn btn-outline" href="mix-commercial.html">Find out more about commercial junk removal <svg class="arrow" width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div></div></div></div></div></section><div class="fc">
 <section class="faq" id="faq" aria-labelledby="faq-h">
   <div class="wrap faq-grid">
     <div class="faq-side rv">
       <h2 class="h2" id="faq-h">Good questions, <em class="soft">straight answers.</em></h2>
       <div class="card">
         <p><strong style="color:var(--ink)">Still wondering?</strong> We'd rather you ask than guess. Call during business hours or text us anytime.</p>
-        <a class="btn btn-call" href="tel:+17053337767"><span class="bub"><svg class="i"><use href="#ci-phone"/></svg></span>705.333.7767</a>
+        <a class="btn btn-call" href="tel:+17053337767"><span class="bub"><svg class="i"><use href="#ci-phone"/></svg></span>705-333-7767</a>
       </div>
     </div>
     <div class="faq-list rv d1">
@@ -2631,7 +2621,7 @@ body.nt-on .nt-pin{display:grid}
 </main>
 
 <!-- ============ FOOTER ============ -->
-<footer class="fB"><div class="fB-call" id="contact"><div class="wrap"><div><p class="k">Free quotes in every location</p><h2>Ready when <span class="accent">you are</span>.</h2></div><div class="btns"><a class="fbtn green" href="tel:+17053337767"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call 705.333.7767</a><a class="fbtn line" href="mailto:hello@jeffsjunk.ca">hello@jeffsjunk.ca</a></div></div></div><div class="wrap"><div class="fB-cols"><div class="brand"><a href="#top" aria-label="Jeff's Junk home"><img src="assets/wp-content/uploads/jeffs-junk-logo-stacked.webp" width="900" height="557" loading="lazy" alt="Jeff's Junk. Bin rentals, junk removals. We haul it all."></a><span class="soc"><a href="https://www.instagram.com/jeffsjunkbarrie/" target="_blank" rel="noopener" aria-label="Jeff's Junk on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></a><a href="https://www.facebook.com/jeffsjunkbarrie" target="_blank" rel="noopener" aria-label="Jeff's Junk on Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5H16l.4-3h-2.9V8.600c0-.9.3-1.400 1.500-1.400h1.500V4.500c-.3 0-1.200-.1-2.200-.1-2.200 0-3.700 1.300-3.700 3.800v2.300H8.100v3h2.500V21z"/></svg></a><a href="https://www.youtube.com/channel/UCwiP1hzxeR97RsRcsH4xiOw" target="_blank" rel="noopener" aria-label="Jeff's Junk on YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.800a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.800-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.600.4-4.800.4-4.800s0-3.200-.4-4.800zM10 15V9l5.200 3z"/></svg></a></span><a class="hash" href="https://www.instagram.com/jeffsjunkbarrie/" target="_blank" rel="noopener">#ShowUsYourJunk</a></div><div><h3>Services</h3><ul><li><a href="mix-junk-removal.html">Junk removal</a></li><li><a href="mix-bin-rental.html">Bin rentals</a></li><li><a href="mix-dirt-concrete-bins.html">Dirt &amp; concrete bins</a></li><li><a href="mix-demolition.html">Demolition</a></li><li><a href="mix-furniture-bank.html">Furniture donation</a></li><li><a href="mix-commercial.html">Commercial</a></li><li><a href="mix-contractors.html">Contractors</a></li></ul></div><div><h3>Popular jobs</h3><ul><li><a href="mix-furniture-removal.html">Furniture removal</a></li><li><a href="mix-appliance-removal.html">Appliance removal</a></li><li><a href="mix-estate-cleanouts.html">Estate clean outs</a></li><li><a href="mix-hot-tub-removal.html">Hot tub removal</a></li><li><a href="mix-shed-removal.html">Shed removal</a></li></ul></div><div><h3>Company</h3><ul><li><a href="mix-about.html">About us</a></li><li><a href="mix-reviews.html">Reviews</a></li><li><a href="mix-guides.html">Tips &amp; guides</a></li><li><a href="mix-service-areas.html">Service areas</a></li><li><a href="mix-contact.html">Contact us</a></li></ul></div><div class="fhours"><h3>Hours</h3><dl class="hrs2"><dt>Mon to Fri</dt><dd>8am to 7pm</dd><dt>Saturday</dt><dd>8am to 12pm</dd><dt>Sun and holidays</dt><dd>Closed</dd></dl><img class="pay" src="assets/wp-content/uploads/visaMCamex.png" width="145" height="24" alt="We accept Visa, Mastercard and American Express" loading="lazy"><p class="pay-more">Visa Debit and e-Transfer too</p></div></div><div class="fB-bar"><span>© 2026 Jeff's Junk. Licensed by the Ministry of Environment, WSIB.</span><span>92 Davidson Street, Unit 2, Barrie, ON L4M 3R8</span><span>Proudly serving our community since 1992</span></div></div></footer>
+<footer class="fB"><div class="fB-call" id="contact"><div class="wrap"><div><p class="k">Free quotes in every location</p><h2>Ready when <span class="accent">you are</span>.</h2></div><div class="btns"><a class="fbtn green" href="tel:+17053337767"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call 705-333-7767</a><a class="fbtn line" href="mailto:hello@jeffsjunk.ca">hello@jeffsjunk.ca</a></div></div></div><div class="wrap"><div class="fB-cols"><div class="brand"><a href="#top" aria-label="Jeff's Junk home"><img src="assets/wp-content/uploads/jeffs-junk-logo-stacked.webp" width="900" height="557" loading="lazy" alt="Jeff's Junk. Bin rentals, junk removals. We haul it all."></a><span class="soc"><a href="https://www.instagram.com/jeffsjunkbarrie/" target="_blank" rel="noopener" aria-label="Jeff's Junk on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></a><a href="https://www.facebook.com/jeffsjunkbarrie" target="_blank" rel="noopener" aria-label="Jeff's Junk on Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5H16l.4-3h-2.9V8.600c0-.9.3-1.400 1.500-1.400h1.500V4.500c-.3 0-1.200-.1-2.200-.1-2.200 0-3.700 1.300-3.700 3.800v2.300H8.100v3h2.500V21z"/></svg></a><a href="https://www.youtube.com/channel/UCwiP1hzxeR97RsRcsH4xiOw" target="_blank" rel="noopener" aria-label="Jeff's Junk on YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.800a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.800-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.600.4-4.800.4-4.800s0-3.200-.4-4.800zM10 15V9l5.200 3z"/></svg></a></span><a class="hash" href="https://www.instagram.com/jeffsjunkbarrie/" target="_blank" rel="noopener">#ShowUsYourJunk</a></div><div><h3>Services</h3><ul><li><a href="mix-junk-removal.html">Junk removal</a></li><li><a href="mix-bin-rental.html">Bin rentals</a></li><li><a href="mix-dirt-concrete-bins.html">Dirt &amp; concrete bins</a></li><li><a href="mix-demolition.html">Demolition</a></li><li><a href="mix-furniture-bank.html">Furniture donation</a></li><li><a href="mix-commercial.html">Commercial</a></li><li><a href="mix-contractors.html">Contractors</a></li></ul></div><div><h3>Popular jobs</h3><ul><li><a href="mix-furniture-removal.html">Furniture removal</a></li><li><a href="mix-appliance-removal.html">Appliance removal</a></li><li><a href="mix-estate-cleanouts.html">Estate clean outs</a></li><li><a href="mix-hot-tub-removal.html">Hot tub removal</a></li><li><a href="mix-shed-removal.html">Shed removal</a></li></ul></div><div><h3>Company</h3><ul><li><a href="mix-about.html">About us</a></li><li><a href="mix-reviews.html">Reviews</a></li><li><a href="mix-guides.html">Tips &amp; guides</a></li><li><a href="mix-service-areas.html">Service areas</a></li><li><a href="mix-contact.html">Contact us</a></li></ul></div><div class="fhours"><h3>Hours</h3><dl class="hrs2"><dt>Mon to Fri</dt><dd>8am to 7pm</dd><dt>Saturday</dt><dd>8am to 12pm</dd><dt>Sun and holidays</dt><dd>Closed</dd></dl><img class="pay" src="assets/wp-content/uploads/visaMCamex.png" width="145" height="24" alt="We accept Visa, Mastercard and American Express" loading="lazy"><p class="pay-more">Visa Debit and e-Transfer too</p></div></div><div class="fB-bar"><span>© 2026 Jeff's Junk. Licensed by the Ministry of Environment, WSIB.</span><span>92 Davidson Street, Unit 2, Barrie, ON L4M 3R8</span><span>Proudly serving our community since 1992</span></div></div></footer>
 
 <!-- phones: sticky call bar (charcoal, never green) -->
 <style>
@@ -2662,11 +2652,11 @@ body.nt-on .nt-pin{display:grid}
 <div class="jj-call">
   <div class="jj-call-desktop">
     <a href="mailto:hello@jeffsjunk.ca?subject=Quote%20request&amp;body=Hi%20Jeff%27s%20Junk!%20I%27d%20like%20a%20quote%20for%3A%20" title="hello@jeffsjunk.ca"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#2fb255" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Email us</span></a>
-    <a href="tel:7053337767"><svg viewBox="0 0 512 512" aria-hidden="true" fill="#2fb255"><path d="M164.9 24.6c-7.7-18.6-28-28.5-47.4-23.2l-88 24C12.1 30.2 0 46 0 64C0 311.4 200.6 512 448 512c18 0 33.8-12.1 38.6-29.5l24-88c5.3-19.4-4.6-39.7-23.2-47.4l-96-40c-16.3-6.8-35.2-2.1-46.3 11.6L304.7 368C234.3 334.7 177.3 277.7 144 207.3L193.3 167c13.7-11.2 18.4-30 11.6-46.3l-40-96z"/></svg><span>Call 705.333.7767</span></a>
+    <a href="tel:7053337767"><svg viewBox="0 0 512 512" aria-hidden="true" fill="#2fb255"><path d="M164.9 24.6c-7.7-18.6-28-28.5-47.4-23.2l-88 24C12.1 30.2 0 46 0 64C0 311.4 200.6 512 448 512c18 0 33.8-12.1 38.6-29.5l24-88c5.3-19.4-4.6-39.7-23.2-47.4l-96-40c-16.3-6.8-35.2-2.1-46.3 11.6L304.7 368C234.3 334.7 177.3 277.7 144 207.3L193.3 167c13.7-11.2 18.4-30 11.6-46.3l-40-96z"/></svg><span>Call 705-333-7767</span></a>
   </div>
   <div class="jj-call-phone">
     <a class="jj-call-text" href="sms:+17053337767?&amp;body=Hi%20Jeff%27s%20Junk!%20I%27d%20like%20a%20quote%20for%3A%20"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#2fb255" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg><span>Text us</span></a>
-    <a class="jj-call-call" href="tel:7053337767"><svg viewBox="0 0 512 512" aria-hidden="true" fill="#2fb255"><path d="M164.9 24.6c-7.7-18.6-28-28.5-47.4-23.2l-88 24C12.1 30.2 0 46 0 64C0 311.4 200.6 512 448 512c18 0 33.8-12.1 38.6-29.5l24-88c5.3-19.4-4.6-39.7-23.2-47.4l-96-40c-16.3-6.8-35.2-2.1-46.3 11.6L304.7 368C234.3 334.7 177.3 277.7 144 207.3L193.3 167c13.7-11.2 18.4-30 11.6-46.3l-40-96z"/></svg><span>Call<span class="jj-call-num"> 705.333.7767</span></span></a>
+    <a class="jj-call-call" href="tel:7053337767"><svg viewBox="0 0 512 512" aria-hidden="true" fill="#2fb255"><path d="M164.9 24.6c-7.7-18.6-28-28.5-47.4-23.2l-88 24C12.1 30.2 0 46 0 64C0 311.4 200.6 512 448 512c18 0 33.8-12.1 38.6-29.5l24-88c5.3-19.4-4.6-39.7-23.2-47.4l-96-40c-16.3-6.8-35.2-2.1-46.3 11.6L304.7 368C234.3 334.7 177.3 277.7 144 207.3L193.3 167c13.7-11.2 18.4-30 11.6-46.3l-40-96z"/></svg><span>Call<span class="jj-call-num"> 705-333-7767</span></span></a>
   </div>
 </div>
 
@@ -2807,7 +2797,7 @@ body.nt-on .nt-pin{display:grid}
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var reEsc = function (s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); };
   var TEL = 'tel:+17053337767', SMS = 'sms:+17053337767';
-  var CALL_BTN = '<a class="btn btn-dark" href="' + TEL + '">' + ICON('i-phone') + 'Call 705.333.7767</a>';
+  var CALL_BTN = '<a class="btn btn-dark" href="' + TEL + '">' + ICON('i-phone') + 'Call 705-333-7767</a>';
   var ansHTML = function (icon, title, desc, btns) {
     return '<span class="badge">' + ICON(icon) + '</span><div><p class="ans-t">' + title + '</p><p class="ans-d">' + desc + '</p>' + (btns ? '<div class="btn-row">' + btns + '</div>' : '') + '</div>';
   };
@@ -3042,115 +3032,5 @@ body.nt-on .nt-pin{display:grid}
 if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove('fx-wait');e.target.classList.add('fx-go');io.unobserve(e.target)}})},{threshold:.9});
 u.forEach(function(x){var r=x.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)return;x.classList.add('fx-wait');io.observe(x)});})();</script>
-<script>
-(function () {
-  var KEY = 'jjNotes', WHO = 'jjNotesWho', PAGE = location.pathname.split('/').pop() || 'index.html';
-  var TITLE = /favourites|index/.test(PAGE) ? 'Home' : (document.title || PAGE).replace(/ · Jeff.*$/, '');
-  function load() { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return []; } }
-  function save(a) { try { localStorage.setItem(KEY, JSON.stringify(a)); } catch (e) {} }
-  function who() { try { return localStorage.getItem(WHO) || ''; } catch (e) { return ''; } }
-  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  var notes = load(), on = false, bar, pop;
-
-  var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'nt-btn';
-  document.body.appendChild(btn);
-  function badge() { btn.innerHTML = (on ? 'Notes on' : 'Add notes') + '<b>' + (notes.length || '') + '</b>'; }
-
-  /* where on the page a note sits: the section it is in, plus how far across and down that section */
-  function blocks() { return [].slice.call(document.querySelectorAll('main > section, main > div > section, header.site-head, footer')); }
-  function keyOf(el) { return el.id ? '#' + el.id : el.tagName.toLowerCase() + ':' + blocks().indexOf(el); }
-  function byKey(k) { if (k.charAt(0) === '#') return document.getElementById(k.slice(1)); var i = +k.split(':')[1]; return blocks()[i] || null; }
-  function label(el) { var h = el.querySelector('h1,h2,h3'); return h ? h.textContent.replace(/\s+/g, ' ').trim().slice(0, 70) : (el.tagName === 'FOOTER' ? 'Footer' : el.tagName === 'HEADER' ? 'Menu bar' : 'Top of page'); }
-
-  function pins() {
-    [].forEach.call(document.querySelectorAll('.nt-pin'), function (p) { p.remove(); });
-    notes.forEach(function (n, i) {
-      if (n.page !== PAGE) return;
-      var el = byKey(n.sec); if (!el) return;
-      var r = el.getBoundingClientRect(), p = document.createElement('button');
-      p.type = 'button'; p.className = 'nt-pin'; p.textContent = i + 1; p.title = n.text;
-      p.style.left = (r.left + window.scrollX + r.width * n.x) + 'px'; p.style.top = (r.top + window.scrollY + r.height * n.y) + 'px';
-      p.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); compose(n, e.pageX, e.pageY); });
-      document.body.appendChild(p);
-    });
-    badge();
-  }
-  function closePop() { if (pop) { pop.remove(); pop = null; } }
-  function compose(n, x, y) {
-    closePop();
-    var isNew = !n.id;
-    pop = document.createElement('div'); pop.className = 'nt-pop';
-    pop.innerHTML = '<small>' + esc(TITLE) + ' › ' + esc(n.where) + '</small><textarea placeholder="What should change here? Add, remove, reword…"></textarea>' +
-      '<div class="row"><button type="button" class="go">Save note</button><button type="button" class="no">Cancel</button>' + (isNew ? '' : '<button type="button" class="del">Delete</button>') + '</div>';
-    document.body.appendChild(pop);
-    var w = pop.offsetWidth; pop.style.left = Math.max(12, Math.min(x - 20, window.scrollX + document.documentElement.clientWidth - w - 12)) + 'px'; pop.style.top = (y + 18) + 'px';
-    var ta = pop.querySelector('textarea'); ta.value = n.text || ''; ta.focus();
-    pop.addEventListener('click', function (e) { e.stopPropagation(); });
-    pop.querySelector('.no').addEventListener('click', closePop);
-    pop.querySelector('.go').addEventListener('click', function () {
-      var t = ta.value.trim(); if (!t) { ta.focus(); return; }
-      n.text = t; n.who = who(); n.at = new Date().toISOString();
-      if (isNew) { n.id = Date.now() + '-' + Math.round(Math.random() * 1e6); notes.push(n); }
-      save(notes); closePop(); pins();
-    });
-    if (!isNew) pop.querySelector('.del').addEventListener('click', function () { notes = notes.filter(function (m) { return m.id !== n.id; }); save(notes); closePop(); pins(); });
-  }
-  function onClick(e) {
-    if (!on || e.target.closest('.nt-bar,.nt-pop,.nt-list,.nt-btn,.nt-pin,.mv-btn,.mv')) return;
-    e.preventDefault(); e.stopPropagation();
-    var el = e.target.closest('main > section, main > div > section, header.site-head, footer') || blocks()[0]; if (!el) return;
-    var r = el.getBoundingClientRect();
-    compose({ page: PAGE, title: TITLE, sec: keyOf(el), where: label(el), x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height, view: window.innerWidth < 700 ? 'phone' : 'desktop' }, e.pageX, e.pageY);
-  }
-  function text() {
-    var out = 'Website notes' + (who() ? ' from ' + who() : '') + '\n', last = '';
-    notes.forEach(function (n, i) { if (n.title !== last) { out += '\n' + n.title.toUpperCase() + '\n'; last = n.title; } out += (i + 1) + '. [' + n.where + (n.view === 'phone' ? ', phone view' : '') + '] ' + n.text + '\n'; });
-    return out;
-  }
-  function list() {
-    var ov = document.createElement('div'); ov.className = 'nt-list';
-    var html = '<div class="nt-card"><h2>All notes (' + notes.length + ')</h2><p class="sub">Saved in this browser. Send them when you are done.</p>', last = '';
-    if (!notes.length) html += '<p class="sub">No notes yet. Close this, then click anything on a page to leave one.</p>';
-    notes.forEach(function (n, i) {
-      if (n.title !== last) { html += (last ? '</ol>' : '') + '<h3>' + esc(n.title) + '</h3><ol>'; last = n.title; }
-      html += '<li><i>' + (i + 1) + '</i><span><em>' + esc(n.where) + (n.view === 'phone' ? ' · phone view' : '') + '</em>' + esc(n.text) + '</span><a href="' + esc(n.page) + '#nt=' + n.id + '">Go to it</a></li>';
-    });
-    html += (last ? '</ol>' : '') + '<div class="row"><button type="button" class="go" data-a="mail">Email my notes</button><button type="button" data-a="copy">Copy all</button><button type="button" data-a="file">Download</button>' +
-      '<button type="button" data-a="close">Close</button>' + (notes.length ? '<button type="button" class="del" data-a="clear">Delete all</button>' : '') + '</div></div>';
-    ov.innerHTML = html; document.body.appendChild(ov);
-    ov.addEventListener('click', function (e) {
-      e.stopPropagation();
-      var a = e.target.getAttribute && e.target.getAttribute('data-a');
-      if (e.target === ov || a === 'close') { ov.remove(); return; }
-      if (a === 'copy') { (navigator.clipboard ? navigator.clipboard.writeText(text()) : Promise.reject()).then(function () { e.target.textContent = 'Copied'; }, function () { window.prompt('Copy the notes:', text()); }); }
-      if (a === 'mail') { location.href = 'mailto:?subject=' + encodeURIComponent("Jeff's Junk website notes" + (who() ? ' from ' + who() : '')) + '&body=' + encodeURIComponent(text()); }
-      if (a === 'file') { var l = document.createElement('a'); l.href = URL.createObjectURL(new Blob([text()], { type: 'text/plain' })); l.download = 'website-notes.txt'; l.click(); }
-      if (a === 'clear' && window.confirm('Delete every note? This cannot be undone.')) { notes = []; save(notes); ov.remove(); pins(); }
-    });
-  }
-  function set(v) {
-    on = v; document.body.classList.toggle('nt-on', on); closePop();
-    if (on && !bar) {
-      bar = document.createElement('div'); bar.className = 'nt-bar';
-      bar.innerHTML = '<span><b>Notes on.</b> Click anything to leave a note.</span><input type="text" placeholder="Your name" aria-label="Your name" maxlength="40"><button type="button" data-a="list">All notes</button><button type="button" class="go" data-a="done">Done</button>';
-      document.body.appendChild(bar);
-      var inp = bar.querySelector('input'); inp.value = who();
-      inp.addEventListener('input', function () { try { localStorage.setItem(WHO, inp.value.trim()); } catch (e) {} });
-      bar.addEventListener('click', function (e) { e.stopPropagation(); var a = e.target.getAttribute('data-a'); if (a === 'list') list(); if (a === 'done') set(false); });
-    }
-    if (bar) bar.style.display = on ? '' : 'none';
-    try { sessionStorage.setItem('jjNotesOn', on ? '1' : ''); } catch (e) {}
-    pins();
-  }
-  btn.addEventListener('click', function (e) { e.stopPropagation(); set(!on); });
-  document.addEventListener('click', onClick, true);
-  window.addEventListener('resize', pins); window.addEventListener('load', pins);
-  var keep = ''; try { keep = sessionStorage.getItem('jjNotesOn'); } catch (e) {}
-  set(keep === '1' || /#nt=/.test(location.hash));
-  var m = /#nt=([\w-]+)/.exec(location.hash);
-  if (m) setTimeout(function () { var n = notes.filter(function (x) { return x.id === m[1]; })[0], el = n && byKey(n.sec); if (el) { var r = el.getBoundingClientRect(); window.scrollTo(0, r.top + window.scrollY + r.height * n.y - window.innerHeight / 2); } }, 400);
-})();
-</script>
-<!--v2site--><style>.v2s{position:fixed;left:10px;bottom:84px;z-index:9000;display:flex;align-items:center;gap:2px;padding:4px;border-radius:99px;background:#23282d;font:700 12px/1 system-ui,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.25)}.v2s a{color:#fff;text-decoration:none;padding:8px 10px;border-radius:99px;white-space:nowrap}.v2s a[aria-current]{background:#fff;color:#23282d}.v2s a:hover{background:#000}.v2s a[aria-current]:hover{background:#fff}.v2s .lb{display:none}.v2s a.pk{background:#f2b705;color:#23282d;margin-left:4px}.v2s a.pk:hover{background:#ffd23f}@media (min-width:900px){.v2s{bottom:20px;left:20px}.v2s .lb{display:inline}}@media print{.v2s{display:none}}</style><nav class="v2s" aria-label="Switch mockup"><a href="mix-junk-removal.html" title="The current mockup" aria-current="page">Current</a><a href="v2/board/mix-junk-removal.html" title="Version 2: The board">1<span class="lb"> The board</span></a><a href="v2/truck/mix-junk-removal.html" title="Version 2: Fill the truck">2<span class="lb"> Fill the truck</span></a><a href="v2/tiles/mix-junk-removal.html" title="Version 2: Big type and tiles">3<span class="lb"> Big type and tiles</span></a><a class="pk" href="pick/index.html#junk-removal" title="Pick your favourite version of each section">&#9733;<span class="lb"> Pick favourites</span></a></nav><!--/v2site-->
 </body>
 </html>

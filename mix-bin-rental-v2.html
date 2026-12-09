@@ -20,10 +20,29 @@ html body.bf main section.bf-w + .bf-w,html body.bf main section.bf-g + .bf-g{pa
 html body .sec-head{margin-bottom:var(--lf-head)!important}
 /* Home: a white section that follows a white section shares the gap above it */
 html body:not(.bf) #estimate:has(+ #pricing){padding-bottom:var(--lf-sec)!important}
-html body:not(.bf) #estimate + #pricing,html body:not(.bf) section#take.sec,html body:not(.bf) section#faq.faq{padding-top:0!important}
+html body:not(.bf) #estimate + #pricing,html body:not(.bf) section#take.sec,html body:not(.bf) #reviews + .fc > section#faq.faq{padding-top:0!important}
 html body:not(.bf) section#request.sec.reqs,html body:not(.bf) #request + #how.howp,html body:not(.bf) section#more.lw-sec{padding-top:0!important}
 html body.bf main section#take.bf-w.sec{padding-top:var(--lf-sec)!important;padding-bottom:var(--lf-sec)!important}
 html body.bf main #ready + section#take.bf-w.sec{padding-top:0!important}
+/* every page, measured 2026-12-09 (Jake: "fix the white spacing like we did the home page on every page"). Same colour
+   in a row shares one gap: Junk removal's "How junk pickup works" under "Can you take my ___?" (white on white; the FAQ
+   there follows the green jobs band, so it keeps its own 72px: the FAQ rule above is now for Home's reviews only), a
+   guide's FAQ under the guide (white on white), and Bin rental v2's "Yes, we take" under its "Before you book". */
+html body:not(.bf) .fd + section#how.howp{padding-top:0!important}
+html body.bf main > section.sec:has(> .wrap > .prose) + .fc > section#faq.faq{padding-top:0!important}
+html body .v2-page:has(> section#ready:last-child) + .fd > section#take{padding-top:0!important}
+/* margins left at a section's edge, added on top of the 72px */
+html body #take .lists > :last-child{margin-bottom:0!important}               /* "Yes, we take": the last chip list (28px) */
+html body .prose > :last-child{margin-bottom:0!important}                     /* a guide's last line (16 to 33px) */
+html body section .town-line:last-child{margin-bottom:0!important}            /* Hot tub: the town line closing the FAQ (17px) */
+html body section.sec > .wrap > .k-strip:first-child{margin-top:0!important}  /* Commercial: the bins strip opening its section (44px) */
+html body #story .story > img.cimg{margin-top:0!important}                    /* About: the first photo was pulled 32px up into the space */
+html body .v2-sec-h > :first-child{margin-top:0!important}                    /* Bin rental v2: a label's margin pushed its section's top down 10 to 16px */
+/* phones: a guide table's last column holds sentences (and Jeff's question boxes), not a short price, so it may wrap. It was
+   kept on one line, and three guides (dump, can't go in a bin, junk or bin) scrolled sideways on phones (found 2026-12-09) */
+html body .prose .ptable td:last-child,html body .prose .ptable .ph{white-space:normal!important}
+/* phones: Furniture donation's slip ("to you, or anyone you name" on one line) was 17px wider than the page column */
+@media (max-width:600px){html body .k-slip li b{white-space:normal!important;text-align:right!important}}
 
 /* 2. price cards, four across (Home): tighter inside, shorter bin photo, so the row fits under the header on a laptop */
 @media (min-width:1120px){
@@ -34,8 +53,8 @@ html body.bf main #ready + section#take.bf-w.sec{padding-top:0!important}
 }
 /* Home estimator: the two halves fit under the header */
 @media (min-width:960px){
-  #estimate .est>.est-l,#estimate .est>.est-r{padding:32px!important}
-  #estimate .est>.est-r{gap:20px!important}
+  #estimate:not(.jr-one) .est>.est-l,#estimate:not(.jr-one) .est>.est-r{padding:32px!important}
+  #estimate:not(.jr-one) .est>.est-r{gap:20px!important}
 }
 
 /* 3. bin size cards (Bin rental, Barrie, Dirt and concrete): tighter inside on every computer screen */
@@ -68,11 +87,11 @@ html body.bf main #ready + section#take.bf-w.sec{padding-top:0!important}
 }
 /* 5. more blocks that were taller than a laptop screen */
 @media (min-width:1120px) and (max-height:900px){
-  #estimate .est>.est-l,#estimate .est>.est-r{padding:28px!important}
+  #estimate:not(.jr-one) .est>.est-l,#estimate:not(.jr-one) .est>.est-r{padding:28px!important}
   /* Bin rental, "bins to scale": shorter photo */
   .fxs .fxs-photo img{height:270px!important;width:100%!important;object-fit:contain!important}
   .fxs .fxs-photo{height:270px!important;aspect-ratio:auto!important;min-height:0!important}
-  #estimate .est>.est-r{gap:14px!important}
+  #estimate:not(.jr-one) .est>.est-r{gap:14px!important}
   .v2-board .v2-row>summary>img{height:50px!important;width:auto!important}
   .fxs .fxs-info{padding-bottom:20px!important}
   .fxs .fxs-l{padding-top:28px!important;padding-bottom:28px!important}
@@ -87,8 +106,8 @@ html body.bf main #ready + section#take.bf-w.sec{padding-top:0!important}
 /* Home estimator, Bin rental tab, on any short screen where it is two halves (laptops, an iPad on its side): smaller
    pictures, so the 2 by 2 bin buttons and the price side fit too (the buttons still fill the half) */
 @media (min-width:920px) and (max-height:900px){
-  #estimate .est>.est-l,#estimate .est>.est-r{padding:28px!important}
-  #estimate .est>.est-r{gap:14px!important}
+  #estimate:not(.jr-one) .est>.est-l,#estimate:not(.jr-one) .est>.est-r{padding:28px!important}
+  #estimate:not(.jr-one) .est>.est-r{gap:14px!important}
   #estimate .est-bin-img{max-height:150px!important}
   #estimate #paneBin .bins img{max-height:76px!important}
 }
@@ -99,7 +118,7 @@ html body.bf main #ready + section#take.bf-w.sec{padding-top:0!important}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bin Rentals in Barrie: Sizes &amp; Prices | Jeff's Junk</title>
-<meta name="description" content="Bin, dumpster and garbage bin rental in Barrie and Simcoe County: 4 to 20 yard bins, prices online, wood under every bin. Call 705.333.7767.">
+<meta name="description" content="Bin, dumpster and garbage bin rental in Barrie and Simcoe County: 4 to 20 yard bins, prices online, wood under every bin. Call 705-333-7767.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -768,8 +787,18 @@ body{padding-bottom:84px}
 .hero .media .chip,.hero .media .chips{display:none}
 .hero .media .vid-toggle{pointer-events:auto;bottom:calc(var(--s2) + 64px)}
 .bin-ph{width:100%;max-width:120px;aspect-ratio:700/401;display:grid;place-items:center;border:1.5px dashed #b9c1bc;border-radius:8px;font-size:.625rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.bins{grid-template-columns:repeat(2,1fr)}
-@media (min-width:560px){.bins{grid-template-columns:repeat(4,1fr)}}
+/* Bin rental tab: the four bin buttons 2 by 2 at every width, with bigger pictures and text; on a computer they fill the
+   left half, so it is as tall as the price side (Jake, 2026-12-09: "the cards on the left are small ... stacked 2 2") */
+.bins{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:12px}
+.bins button{padding:14px 12px 16px;gap:6px;align-content:center}
+.bins img{max-width:220px;max-height:118px}
+.bins b{font-size:1.125rem}
+.bins small{font-size:.8125rem}
+@media (min-width:920px){
+  .est-l:has(> #paneBin:not([hidden])){grid-template-rows:auto minmax(0,1fr);align-content:stretch}
+  #paneBin:not([hidden]){display:flex;flex-direction:column}
+  #paneBin .bins{flex:1 1 auto;grid-auto-rows:1fr}
+}
 .load{margin:0;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:0;width:100%;padding-top:30px}
 .load-truck{position:relative;width:min(100%,340px)}
 .piles{width:min(100%,300px)}
@@ -1137,27 +1166,21 @@ a.hash:hover{text-decoration:underline}
 header.site-head>.wrap.head-in{max-width:1400px!important}
 .site-head .logo img{height:40px}
 @media (max-width:400px){.site-head .logo img{height:32px}.head-in{gap:10px!important}.site-head .head-cta{gap:8px}.site-head .head-get{padding:0 14px}}
-.head-contact{display:grid;grid-template-columns:auto auto;grid-template-areas:"ico num" "ico mail";column-gap:10px;row-gap:2px;align-items:center}
-.head-contact .head-phone{display:contents}
-.head-contact .ico{grid-area:ico}
-.head-contact .num{grid-area:num;align-self:end}
-.head-mail{grid-area:mail;align-self:start;display:none;font-size:.8125rem;font-weight:500;line-height:1.1;color:var(--muted);text-decoration:none;white-space:nowrap}
-.head-mail:hover{color:var(--green-ink);text-decoration:underline}
-@media (min-width:560px){.head-mail{display:block}}
-@media (max-width:559px){.head-contact{display:block}}
-/* the phone number beside "Get a price" is a green pill (from tablet width up; on phones it stays a round call icon) */
+/* the call button beside "Get a price": just the phone icon, no text (Jake, 2026-12-09). The whole circle is the link. */
+.head-contact{display:block}
+.head-contact .head-phone{display:grid;place-items:center;gap:0}
+/* from tablet width up: the white circle with the green phone sits in a green circle, and the white ring pulses out of it
+   (on phones it stays the solid green circle) */
 @media (min-width:560px){
-  .head-contact{position:relative;min-height:52px;column-gap:12px;row-gap:1px;padding:6px 22px 6px 6px;border-radius:999px;
+  .head-contact .head-phone{position:relative;width:52px;height:52px;border-radius:50%;
     background:linear-gradient(180deg,#3bc867 0%,#2fb255 55%,#27a04b 100%);
     box-shadow:inset 0 1px 0 rgba(255,255,255,.42),inset 0 -1px 0 rgba(0,60,28,.18),0 10px 20px -12px rgba(0,91,42,.75);
     transition:transform .25s var(--ease),box-shadow .25s var(--ease),filter .25s var(--ease)}
-  .head-contact:hover{transform:translateY(-2px);filter:brightness(1.04);box-shadow:inset 0 1px 0 rgba(255,255,255,.42),inset 0 -1px 0 rgba(0,60,28,.18),0 16px 26px -12px rgba(0,91,42,.8)}
+  .head-contact .head-phone:hover{transform:translateY(-2px);filter:brightness(1.04);box-shadow:inset 0 1px 0 rgba(255,255,255,.42),inset 0 -1px 0 rgba(0,60,28,.18),0 16px 26px -12px rgba(0,91,42,.8)}
+  .head-contact .head-phone:focus-visible{outline:3px solid #15191c;outline-offset:3px}
   .head-contact .ico{position:relative;width:40px;height:40px;background:#fff!important;color:#17803a!important;box-shadow:0 2px 6px rgba(0,60,28,.28)}
   .head-contact .ico svg{width:18px;height:18px}
   .head-contact .ico::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 0 rgba(255,255,255,.75);animation:pillPulse 2.6s ease-out infinite}
-  .head-contact .num{color:#0f1512;font-size:1.0938rem;font-weight:800;letter-spacing:-.015em;line-height:1.05}
-  .head-contact .head-mail{color:rgba(15,21,18,.8);font-size:.75rem;font-weight:600;letter-spacing:0}
-  .head-contact .head-mail:hover{color:#0f1512}
 }
 /* "Get a price" is the second action: same height and shape as the call pill, but an outline so the two do not compete */
 .site-head .head-cta .head-get{min-height:52px;padding:0 22px;background:#fff!important;color:var(--ink-2)!important;box-shadow:inset 0 0 0 1.5px var(--ink)!important;transform:none}
@@ -1588,6 +1611,9 @@ html.jj-hide-new .jjnew-sec,html.jj-hide-new .jjnew-card{outline:0}
 
 /* ===== round Oct 19: shared bits ===== */
 .r9 .r9-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+/* Junk removal jobs: "Find out more about ..." is white on a white panel, so give it a dark edge to read as a button (2026-12-09) */
+.r9-jobs .r9s-panel .btn-outline{box-shadow:inset 0 0 0 1.5px var(--ink-2);white-space:normal;text-wrap:balance;text-align:center;line-height:1.3;height:auto;min-height:52px;padding-top:12px;padding-bottom:12px}   /* wraps on phones instead of running off the panel */
+.r9-jobs .r9s-panel .btn-outline:hover{box-shadow:inset 0 0 0 1.5px var(--green-ink);color:var(--green-ink)}
 .r9 .r9-btns.center{justify-content:center}
 .r9 .r9-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px;margin:36px 0 0;text-align:center;font-weight:600}
 .r9 h3{letter-spacing:-.02em}
@@ -2284,52 +2310,6 @@ body.bf section.r9-plan>.wrap,body.bf section.r9-road>.wrap{background:#23282d;c
 @keyframes fxdraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @media (prefers-reduced-motion:reduce){.fx-ul.fx-wait path{stroke-dashoffset:0}.fx-ul.fx-go path{animation:none}}
 }</style>
-<style id="notes">@layer shell{
-/* ---------- review notes (mock-up tool) ---------- */
-.nt-btn{position:fixed;left:0;top:calc(50% + 78px);z-index:140;display:none;align-items:center;gap:8px;padding:12px 14px 12px 12px;border:0;border-radius:0 14px 14px 0;
-  background:#f2b705;color:#15191c;font:700 .8125rem/1 var(--sans);cursor:pointer;box-shadow:0 0 0 2px #fff,0 10px 26px -10px rgba(0,0,0,.5);writing-mode:vertical-rl}
-.nt-btn b{writing-mode:horizontal-tb;display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#15191c;color:#fff;font-size:.6875rem}
-.nt-btn b:empty{display:none}
-@media (min-width:900px){.nt-btn{display:inline-flex}.mv-btn{top:calc(50% - 60px)}}
-body.nt-on{cursor:crosshair}
-body.nt-on a,body.nt-on button,body.nt-on input{cursor:crosshair}
-.nt-bar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:100000;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;max-width:calc(100vw - 20px);padding:8px 10px 8px 16px;border-radius:999px;
-  background:#15191c;color:#fff;font:500 .875rem/1.2 var(--sans);box-shadow:0 14px 34px -12px rgba(0,0,0,.6);cursor:default}
-.nt-bar b{color:#f2b705}
-.nt-bar input{width:120px;height:34px;border:0;border-radius:999px;padding:0 12px;font:500 .875rem/1 var(--sans);background:#2b3138;color:#fff;cursor:text!important}
-.nt-bar input::placeholder{color:#9aa3aa}
-.nt-bar button{border:0;border-radius:999px;height:34px;padding:0 14px;font:600 .8125rem/1 var(--sans);cursor:pointer!important;background:#2b3138;color:#fff}
-.nt-bar button.go{background:#f2b705;color:#15191c}
-.nt-pin{position:absolute;z-index:99990;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50% 50% 50% 4px;background:#f2b705;color:#15191c;border:2px solid #15191c;display:none;place-items:center;
-  font:800 .8125rem/1 var(--sans);cursor:pointer!important;box-shadow:0 6px 14px -4px rgba(0,0,0,.55)}
-body.nt-on .nt-pin{display:grid}
-.nt-pop{position:absolute;z-index:100001;width:min(320px,calc(100vw - 24px));padding:14px;border-radius:16px;background:#fff;color:#15191c;box-shadow:0 24px 50px -16px rgba(0,0,0,.55),0 0 0 1px rgba(21,25,28,.12);cursor:default;font-family:var(--sans)}
-.nt-pop small{display:block;margin-bottom:8px;color:#59616a;font-size:.75rem;line-height:1.35}
-.nt-pop textarea{display:block;width:100%;min-height:92px;box-sizing:border-box;border:1.5px solid #d2d8d4;border-radius:10px;padding:10px;font:400 .9375rem/1.4 var(--sans);resize:vertical;cursor:text!important}
-.nt-pop textarea:focus{outline:0;border-color:#15191c}
-.nt-pop .row{display:flex;gap:8px;margin-top:10px}
-.nt-pop button{border:0;border-radius:999px;height:36px;padding:0 16px;font:600 .8125rem/1 var(--sans);cursor:pointer!important;background:#eef1ef;color:#15191c}
-.nt-pop button.go{background:#15191c;color:#fff}
-.nt-pop button.del{margin-left:auto;color:#b42318;background:#fdeceb}
-.nt-list{position:fixed;inset:0;z-index:100002;display:grid;place-items:center;padding:16px;background:rgba(21,25,28,.6);cursor:default}
-.nt-card{width:min(680px,100%);max-height:calc(100vh - 32px);overflow:auto;border-radius:20px;background:#fff;color:#15191c;padding:22px;font-family:var(--sans)}
-.nt-card h2{font-size:1.375rem;margin:0 0 4px}
-.nt-card p.sub{margin:0 0 14px;color:#59616a;font-size:.875rem}
-.nt-card h3{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:#59616a;margin:18px 0 6px}
-.nt-card ol{margin:0;padding:0;list-style:none;display:grid;gap:8px}
-.nt-card li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start;padding:10px 12px;border:1px solid #e3e7e4;border-radius:12px}
-.nt-card li i{font-style:normal;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#f2b705;font-weight:800;font-size:.75rem}
-.nt-card li span{font-size:.9375rem;line-height:1.4;white-space:pre-wrap}
-.nt-card li span em{display:block;font-style:normal;font-size:.75rem;color:#59616a;margin-bottom:2px;font-family:var(--sans)!important;color:#59616a!important;font-size:.75rem!important}
-.nt-card li a{font-size:.8125rem;color:#17803a;white-space:nowrap}
-.nt-card .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.nt-card .row button{border:0;border-radius:999px;height:40px;padding:0 18px;font:600 .875rem/1 var(--sans);cursor:pointer;background:#eef1ef;color:#15191c}
-.nt-card .row button.go{background:#15191c;color:#fff}
-.nt-card .row button.del{margin-left:auto;background:#fdeceb;color:#b42318}
-
-.nt-btn{display:inline-flex!important;top:calc(50% - 170px)!important}
-@media (max-width:899px){.nt-btn{padding:10px 9px;font-size:.75rem}.nt-bar{top:auto;bottom:84px}}
-}</style>
 <meta name="robots" content="noindex">
 <script>if(/[?&]notour/.test(location.search))try{localStorage.setItem("jjTourSeen","2026-11-09-binv2-board")}catch(e){}</script>
 <link rel="preload" as="image" href="assets/wp-content/uploads/bins-2026/bin-14-yard-w360.webp" type="image/webp">
@@ -2745,7 +2725,7 @@ fieldset.v2-f{border:0;margin:0;padding:0;min-width:0}
       </ul>
     </nav>
     <div class="head-cta">
-      <div class="head-contact"><a class="head-phone" href="tel:+17053337767" aria-label="Call 705.333.7767"><span class="ico"><svg aria-hidden="true"><use href="#i-phone"/></svg></span><span class="num">705.333.7767</span></a><a class="head-mail" href="mailto:hello@jeffsjunk.ca">hello@jeffsjunk.ca</a></div>
+      <div class="head-contact"><a class="head-phone" href="tel:+17053337767" aria-label="Call 705-333-7767" title="Call 705-333-7767"><span class="ico"><svg aria-hidden="true"><use href="#i-phone"/></svg></span></a></div>
       <a class="btn btn-dark btn-sm head-get" href="#request" style="background:#23282d!important;border-color:#23282d!important;color:#fff!important">Book a bin</a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
     </div>
@@ -2891,8 +2871,8 @@ fieldset.v2-f{border:0;margin:0;padding:0;min-width:0}
 
     <div class="v2-hero-more">
       <div class="v2-hero-cta">
-        <a class="v2-btn v2-btn-dark" href="tel:+17053337767"><svg class="v2-ic"><use href="#v2i-phone"/></svg>Call 705.333.7767</a>
-        <span class="v2-or">Not sure which size? Text a photo to <a href="sms:+17053337767">705.333.7767</a> and we'll pick the bin with you.</span>
+        <a class="v2-btn v2-btn-dark" href="tel:+17053337767"><svg class="v2-ic"><use href="#v2i-phone"/></svg>Call 705-333-7767</a>
+        <span class="v2-or">Not sure which size? Text a photo to <a href="sms:+17053337767">705-333-7767</a> and we'll pick the bin with you.</span>
       </div>
       <p class="v2-open" id="openNow"><i></i><span>Monday to Friday 8 to 7, Saturday 8 to 12.</span></p>
       <p class="v2-proof">Usually dropped off the same day you call, even in spring and summer. <a href="https://www.google.com/search?q=Jeff%27s+Junk+Barrie#lrd=0x882abd31c9ba9d3b:0x908dc8a66b17b1c2,1,,,," target="_blank" rel="noopener"><span class="v2-stars" aria-hidden="true">★★★★★</span> <b><span data-jj="rating">5.0</span></b> from <span data-jj="reviews">260</span> Google reviews<span class="v2-sr"> (opens in a new tab)</span></a>, hauling since 1992.</p>
@@ -2945,7 +2925,7 @@ fieldset.v2-f{border:0;margin:0;padding:0;min-width:0}
       <img src="assets/wp-content/uploads/grog/mascot-junk.webp" width="420" height="426" loading="lazy" alt="">
       <div>
         <h3>Still not sure? Send us a photo.</h3>
-        <p>Text a photo of what's going in to <a href="sms:+17053337767">705.333.7767</a> and we'll tell you which bin. Our <a href="mix-guide-bin-size.html">bin size guide</a> has the details.</p>
+        <p>Text a photo of what's going in to <a href="sms:+17053337767">705-333-7767</a> and we'll tell you which bin. Our <a href="mix-guide-bin-size.html">bin size guide</a> has the details.</p>
       </div>
     </div>
   </div>
@@ -3056,7 +3036,7 @@ fieldset.v2-f{border:0;margin:0;padding:0;min-width:0}
         <li><span><b>We get back to you</b> the way you pick: a call, a text or an email. <span class="v2-jeff">Jeff: how fast do we get back to people during office hours?</span></span></li>
         <li><span><b>We drop the bin on your day.</b></span></li>
       </ol>
-      <p class="v2-rather">Rather not fill anything in? <a href="tel:+17053337767">Call</a> or <a href="sms:+17053337767">text 705.333.7767</a>.</p>
+      <p class="v2-rather">Rather not fill anything in? <a href="tel:+17053337767">Call</a> or <a href="sms:+17053337767">text 705-333-7767</a>.</p>
     </div>
 
     <form class="v2-form" id="form" novalidate>
@@ -3102,7 +3082,7 @@ fieldset.v2-f{border:0;margin:0;padding:0;min-width:0}
 </main>
 
 <!-- ============ FOOTER ============ -->
-<footer class="fB"><div class="fB-call" id="contact"><div class="wrap"><div><p class="k">Free quotes in every location</p><h2>Ready when <span class="accent">you are</span>.</h2></div><div class="btns"><a class="fbtn green" href="tel:+17053337767"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call 705.333.7767</a><a class="fbtn line" href="mailto:hello@jeffsjunk.ca">hello@jeffsjunk.ca</a></div></div></div><div class="wrap"><div class="fB-cols"><div class="brand"><a href="#top" aria-label="Jeff's Junk home"><img src="assets/wp-content/uploads/jeffs-junk-logo-stacked.webp" width="900" height="557" loading="lazy" alt="Jeff's Junk. Bin rentals, junk removals. We haul it all."></a><span class="soc"><a href="https://www.instagram.com/jeffsjunkbarrie/" target="_blank" rel="noopener" aria-label="Jeff's Junk on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></a><a href="https://www.facebook.com/jeffsjunkbarrie" target="_blank" rel="noopener" aria-label="Jeff's Junk on Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5H16l.4-3h-2.9V8.600c0-.9.3-1.400 1.500-1.400h1.500V4.500c-.3 0-1.200-.1-2.200-.1-2.200 0-3.700 1.300-3.700 3.800v2.300H8.100v3h2.500V21z"/></svg></a><a href="https://www.youtube.com/channel/UCwiP1hzxeR97RsRcsH4xiOw" target="_blank" rel="noopener" aria-label="Jeff's Junk on YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.800a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.800-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.600.4-4.800.4-4.800s0-3.200-.4-4.800zM10 15V9l5.200 3z"/></svg></a></span><a class="hash" href="https://www.instagram.com/jeffsjunkbarrie/" target="_blank" rel="noopener">#ShowUsYourJunk</a></div><div><h3>Services</h3><ul><li><a href="mix-junk-removal.html">Junk removal</a></li><li><a href="mix-bin-rental.html">Bin rentals</a></li><li><a href="mix-dirt-concrete-bins.html">Dirt &amp; concrete bins</a></li><li><a href="mix-demolition.html">Demolition</a></li><li><a href="mix-furniture-bank.html">Furniture donation</a></li><li><a href="mix-commercial.html">Commercial</a></li><li><a href="mix-contractors.html">Contractors</a></li></ul></div><div><h3>Popular jobs</h3><ul><li><a href="mix-furniture-removal.html">Furniture removal</a></li><li><a href="mix-appliance-removal.html">Appliance removal</a></li><li><a href="mix-estate-cleanouts.html">Estate clean outs</a></li><li><a href="mix-hot-tub-removal.html">Hot tub removal</a></li><li><a href="mix-shed-removal.html">Shed removal</a></li></ul></div><div><h3>Company</h3><ul><li><a href="mix-about.html">About us</a></li><li><a href="mix-reviews.html">Reviews</a></li><li><a href="mix-guides.html">Tips &amp; guides</a></li><li><a href="mix-service-areas.html">Service areas</a></li><li><a href="mix-contact.html">Contact us</a></li></ul></div><div class="fhours"><h3>Hours</h3><dl class="hrs2"><dt>Mon to Fri</dt><dd>8am to 7pm</dd><dt>Saturday</dt><dd>8am to 12pm</dd><dt>Sun and holidays</dt><dd>Closed</dd></dl><img class="pay" src="assets/wp-content/uploads/visaMCamex.png" width="145" height="24" alt="We accept Visa, Mastercard and American Express" loading="lazy"><p class="pay-more">Visa Debit and e-Transfer too</p></div></div><div class="fB-bar"><span>© 2026 Jeff's Junk. Licensed by the Ministry of Environment, WSIB.</span><span>92 Davidson Street, Unit 2, Barrie, ON L4M 3R8</span><span>Proudly serving our community since 1992</span></div></div></footer>
+<footer class="fB"><div class="fB-call" id="contact"><div class="wrap"><div><p class="k">Free quotes in every location</p><h2>Ready when <span class="accent">you are</span>.</h2></div><div class="btns"><a class="fbtn green" href="tel:+17053337767"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call 705-333-7767</a><a class="fbtn line" href="mailto:hello@jeffsjunk.ca">hello@jeffsjunk.ca</a></div></div></div><div class="wrap"><div class="fB-cols"><div class="brand"><a href="#top" aria-label="Jeff's Junk home"><img src="assets/wp-content/uploads/jeffs-junk-logo-stacked.webp" width="900" height="557" loading="lazy" alt="Jeff's Junk. Bin rentals, junk removals. We haul it all."></a><span class="soc"><a href="https://www.instagram.com/jeffsjunkbarrie/" target="_blank" rel="noopener" aria-label="Jeff's Junk on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></a><a href="https://www.facebook.com/jeffsjunkbarrie" target="_blank" rel="noopener" aria-label="Jeff's Junk on Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5H16l.4-3h-2.9V8.600c0-.9.3-1.400 1.500-1.400h1.500V4.500c-.3 0-1.200-.1-2.200-.1-2.200 0-3.700 1.300-3.700 3.800v2.300H8.100v3h2.500V21z"/></svg></a><a href="https://www.youtube.com/channel/UCwiP1hzxeR97RsRcsH4xiOw" target="_blank" rel="noopener" aria-label="Jeff's Junk on YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.800a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.800-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.600.4-4.800.4-4.800s0-3.200-.4-4.800zM10 15V9l5.200 3z"/></svg></a></span><a class="hash" href="https://www.instagram.com/jeffsjunkbarrie/" target="_blank" rel="noopener">#ShowUsYourJunk</a></div><div><h3>Services</h3><ul><li><a href="mix-junk-removal.html">Junk removal</a></li><li><a href="mix-bin-rental.html">Bin rentals</a></li><li><a href="mix-dirt-concrete-bins.html">Dirt &amp; concrete bins</a></li><li><a href="mix-demolition.html">Demolition</a></li><li><a href="mix-furniture-bank.html">Furniture donation</a></li><li><a href="mix-commercial.html">Commercial</a></li><li><a href="mix-contractors.html">Contractors</a></li></ul></div><div><h3>Popular jobs</h3><ul><li><a href="mix-furniture-removal.html">Furniture removal</a></li><li><a href="mix-appliance-removal.html">Appliance removal</a></li><li><a href="mix-estate-cleanouts.html">Estate clean outs</a></li><li><a href="mix-hot-tub-removal.html">Hot tub removal</a></li><li><a href="mix-shed-removal.html">Shed removal</a></li></ul></div><div><h3>Company</h3><ul><li><a href="mix-about.html">About us</a></li><li><a href="mix-reviews.html">Reviews</a></li><li><a href="mix-guides.html">Tips &amp; guides</a></li><li><a href="mix-service-areas.html">Service areas</a></li><li><a href="mix-contact.html">Contact us</a></li></ul></div><div class="fhours"><h3>Hours</h3><dl class="hrs2"><dt>Mon to Fri</dt><dd>8am to 7pm</dd><dt>Saturday</dt><dd>8am to 12pm</dd><dt>Sun and holidays</dt><dd>Closed</dd></dl><img class="pay" src="assets/wp-content/uploads/visaMCamex.png" width="145" height="24" alt="We accept Visa, Mastercard and American Express" loading="lazy"><p class="pay-more">Visa Debit and e-Transfer too</p></div></div><div class="fB-bar"><span>© 2026 Jeff's Junk. Licensed by the Ministry of Environment, WSIB.</span><span>92 Davidson Street, Unit 2, Barrie, ON L4M 3R8</span><span>Proudly serving our community since 1992</span></div></div></footer>
 
 <!-- phones: sticky call bar (charcoal, never green) -->
 <style>@layer shell{
@@ -3133,11 +3113,11 @@ fieldset.v2-f{border:0;margin:0;padding:0;min-width:0}
 <div class="jj-call">
   <div class="jj-call-desktop">
     <a href="mailto:hello@jeffsjunk.ca?subject=Quote%20request&amp;body=Hi%20Jeff%27s%20Junk!%20I%27d%20like%20a%20quote%20for%3A%20" title="hello@jeffsjunk.ca"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#2fb255" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Email us</span></a>
-    <a href="tel:7053337767"><svg viewBox="0 0 512 512" aria-hidden="true" fill="#2fb255"><path d="M164.9 24.6c-7.7-18.6-28-28.5-47.4-23.2l-88 24C12.1 30.2 0 46 0 64C0 311.4 200.6 512 448 512c18 0 33.8-12.1 38.6-29.5l24-88c5.3-19.4-4.6-39.7-23.2-47.4l-96-40c-16.3-6.8-35.2-2.1-46.3 11.6L304.7 368C234.3 334.7 177.3 277.7 144 207.3L193.3 167c13.7-11.2 18.4-30 11.6-46.3l-40-96z"/></svg><span>Call 705.333.7767</span></a>
+    <a href="tel:7053337767"><svg viewBox="0 0 512 512" aria-hidden="true" fill="#2fb255"><path d="M164.9 24.6c-7.7-18.6-28-28.5-47.4-23.2l-88 24C12.1 30.2 0 46 0 64C0 311.4 200.6 512 448 512c18 0 33.8-12.1 38.6-29.5l24-88c5.3-19.4-4.6-39.7-23.2-47.4l-96-40c-16.3-6.8-35.2-2.1-46.3 11.6L304.7 368C234.3 334.7 177.3 277.7 144 207.3L193.3 167c13.7-11.2 18.4-30 11.6-46.3l-40-96z"/></svg><span>Call 705-333-7767</span></a>
   </div>
   <div class="jj-call-phone">
     <a class="jj-call-text" href="sms:+17053337767?&amp;body=Hi%20Jeff%27s%20Junk!%20I%27d%20like%20a%20quote%20for%3A%20"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#2fb255" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg><span>Text us</span></a>
-    <a class="jj-call-call" href="tel:7053337767"><svg viewBox="0 0 512 512" aria-hidden="true" fill="#2fb255"><path d="M164.9 24.6c-7.7-18.6-28-28.5-47.4-23.2l-88 24C12.1 30.2 0 46 0 64C0 311.4 200.6 512 448 512c18 0 33.8-12.1 38.6-29.5l24-88c5.3-19.4-4.6-39.7-23.2-47.4l-96-40c-16.3-6.8-35.2-2.1-46.3 11.6L304.7 368C234.3 334.7 177.3 277.7 144 207.3L193.3 167c13.7-11.2 18.4-30 11.6-46.3l-40-96z"/></svg><span>Call<span class="jj-call-num"> 705.333.7767</span></span></a>
+    <a class="jj-call-call" href="tel:7053337767"><svg viewBox="0 0 512 512" aria-hidden="true" fill="#2fb255"><path d="M164.9 24.6c-7.7-18.6-28-28.5-47.4-23.2l-88 24C12.1 30.2 0 46 0 64C0 311.4 200.6 512 448 512c18 0 33.8-12.1 38.6-29.5l24-88c5.3-19.4-4.6-39.7-23.2-47.4l-96-40c-16.3-6.8-35.2-2.1-46.3 11.6L304.7 368C234.3 334.7 177.3 277.7 144 207.3L193.3 167c13.7-11.2 18.4-30 11.6-46.3l-40-96z"/></svg><span>Call<span class="jj-call-num"> 705-333-7767</span></span></a>
   </div>
 </div>
 
@@ -3311,7 +3291,7 @@ fieldset.v2-f{border:0;margin:0;padding:0;min-width:0}
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var reEsc = function (s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); };
   var TEL = 'tel:+17053337767', SMS = 'sms:+17053337767';
-  var CALL_BTN = '<a class="btn btn-dark" href="' + TEL + '">' + ICON('i-phone') + 'Call 705.333.7767</a>';
+  var CALL_BTN = '<a class="btn btn-dark" href="' + TEL + '">' + ICON('i-phone') + 'Call 705-333-7767</a>';
   var ansHTML = function (icon, title, desc, btns) {
     return '<span class="badge">' + ICON(icon) + '</span><div><p class="ans-t">' + title + '</p><p class="ans-d">' + desc + '</p>' + (btns ? '<div class="btn-row">' + btns + '</div>' : '') + '</div>';
   };
@@ -3402,115 +3382,6 @@ if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)ret
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove('fx-wait');e.target.classList.add('fx-go');io.unobserve(e.target)}})},{threshold:.9});
 u.forEach(function(x){var r=x.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)return;x.classList.add('fx-wait');io.observe(x)});})();</script>
 <script>
-(function () {
-  var KEY = 'jjNotes', WHO = 'jjNotesWho', PAGE = location.pathname.split('/').pop() || 'index.html';
-  var TITLE = /favourites|index/.test(PAGE) ? 'Home' : (document.title || PAGE).replace(/ · Jeff.*$/, '');
-  function load() { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return []; } }
-  function save(a) { try { localStorage.setItem(KEY, JSON.stringify(a)); } catch (e) {} }
-  function who() { try { return localStorage.getItem(WHO) || ''; } catch (e) { return ''; } }
-  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  var notes = load(), on = false, bar, pop;
-
-  var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'nt-btn';
-  document.body.appendChild(btn);
-  function badge() { btn.innerHTML = (on ? 'Notes on' : 'Add notes') + '<b>' + (notes.length || '') + '</b>'; }
-
-  /* where on the page a note sits: the section it is in, plus how far across and down that section */
-  function blocks() { return [].slice.call(document.querySelectorAll('main > section, main > div > section, header.site-head, footer')); }
-  function keyOf(el) { return el.id ? '#' + el.id : el.tagName.toLowerCase() + ':' + blocks().indexOf(el); }
-  function byKey(k) { if (k.charAt(0) === '#') return document.getElementById(k.slice(1)); var i = +k.split(':')[1]; return blocks()[i] || null; }
-  function label(el) { var h = el.querySelector('h1,h2,h3'); return h ? h.textContent.replace(/\s+/g, ' ').trim().slice(0, 70) : (el.tagName === 'FOOTER' ? 'Footer' : el.tagName === 'HEADER' ? 'Menu bar' : 'Top of page'); }
-
-  function pins() {
-    [].forEach.call(document.querySelectorAll('.nt-pin'), function (p) { p.remove(); });
-    notes.forEach(function (n, i) {
-      if (n.page !== PAGE) return;
-      var el = byKey(n.sec); if (!el) return;
-      var r = el.getBoundingClientRect(), p = document.createElement('button');
-      p.type = 'button'; p.className = 'nt-pin'; p.textContent = i + 1; p.title = n.text;
-      p.style.left = (r.left + window.scrollX + r.width * n.x) + 'px'; p.style.top = (r.top + window.scrollY + r.height * n.y) + 'px';
-      p.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); compose(n, e.pageX, e.pageY); });
-      document.body.appendChild(p);
-    });
-    badge();
-  }
-  function closePop() { if (pop) { pop.remove(); pop = null; } }
-  function compose(n, x, y) {
-    closePop();
-    var isNew = !n.id;
-    pop = document.createElement('div'); pop.className = 'nt-pop';
-    pop.innerHTML = '<small>' + esc(TITLE) + ' › ' + esc(n.where) + '</small><textarea placeholder="What should change here? Add, remove, reword…"></textarea>' +
-      '<div class="row"><button type="button" class="go">Save note</button><button type="button" class="no">Cancel</button>' + (isNew ? '' : '<button type="button" class="del">Delete</button>') + '</div>';
-    document.body.appendChild(pop);
-    var w = pop.offsetWidth; pop.style.left = Math.max(12, Math.min(x - 20, window.scrollX + document.documentElement.clientWidth - w - 12)) + 'px'; pop.style.top = (y + 18) + 'px';
-    var ta = pop.querySelector('textarea'); ta.value = n.text || ''; ta.focus();
-    pop.addEventListener('click', function (e) { e.stopPropagation(); });
-    pop.querySelector('.no').addEventListener('click', closePop);
-    pop.querySelector('.go').addEventListener('click', function () {
-      var t = ta.value.trim(); if (!t) { ta.focus(); return; }
-      n.text = t; n.who = who(); n.at = new Date().toISOString();
-      if (isNew) { n.id = Date.now() + '-' + Math.round(Math.random() * 1e6); notes.push(n); }
-      save(notes); closePop(); pins();
-    });
-    if (!isNew) pop.querySelector('.del').addEventListener('click', function () { notes = notes.filter(function (m) { return m.id !== n.id; }); save(notes); closePop(); pins(); });
-  }
-  function onClick(e) {
-    if (!on || e.target.closest('.nt-bar,.nt-pop,.nt-list,.nt-btn,.nt-pin,.mv-btn,.mv')) return;
-    e.preventDefault(); e.stopPropagation();
-    var el = e.target.closest('main > section, main > div > section, header.site-head, footer') || blocks()[0]; if (!el) return;
-    var r = el.getBoundingClientRect();
-    compose({ page: PAGE, title: TITLE, sec: keyOf(el), where: label(el), x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height, view: window.innerWidth < 700 ? 'phone' : 'desktop' }, e.pageX, e.pageY);
-  }
-  function text() {
-    var out = 'Website notes' + (who() ? ' from ' + who() : '') + '\n', last = '';
-    notes.forEach(function (n, i) { if (n.title !== last) { out += '\n' + n.title.toUpperCase() + '\n'; last = n.title; } out += (i + 1) + '. [' + n.where + (n.view === 'phone' ? ', phone view' : '') + '] ' + n.text + '\n'; });
-    return out;
-  }
-  function list() {
-    var ov = document.createElement('div'); ov.className = 'nt-list';
-    var html = '<div class="nt-card"><h2>All notes (' + notes.length + ')</h2><p class="sub">Saved in this browser. Send them when you are done.</p>', last = '';
-    if (!notes.length) html += '<p class="sub">No notes yet. Close this, then click anything on a page to leave one.</p>';
-    notes.forEach(function (n, i) {
-      if (n.title !== last) { html += (last ? '</ol>' : '') + '<h3>' + esc(n.title) + '</h3><ol>'; last = n.title; }
-      html += '<li><i>' + (i + 1) + '</i><span><em>' + esc(n.where) + (n.view === 'phone' ? ' · phone view' : '') + '</em>' + esc(n.text) + '</span><a href="' + esc(n.page) + '#nt=' + n.id + '">Go to it</a></li>';
-    });
-    html += (last ? '</ol>' : '') + '<div class="row"><button type="button" class="go" data-a="mail">Email my notes</button><button type="button" data-a="copy">Copy all</button><button type="button" data-a="file">Download</button>' +
-      '<button type="button" data-a="close">Close</button>' + (notes.length ? '<button type="button" class="del" data-a="clear">Delete all</button>' : '') + '</div></div>';
-    ov.innerHTML = html; document.body.appendChild(ov);
-    ov.addEventListener('click', function (e) {
-      e.stopPropagation();
-      var a = e.target.getAttribute && e.target.getAttribute('data-a');
-      if (e.target === ov || a === 'close') { ov.remove(); return; }
-      if (a === 'copy') { (navigator.clipboard ? navigator.clipboard.writeText(text()) : Promise.reject()).then(function () { e.target.textContent = 'Copied'; }, function () { window.prompt('Copy the notes:', text()); }); }
-      if (a === 'mail') { location.href = 'mailto:?subject=' + encodeURIComponent("Jeff's Junk website notes" + (who() ? ' from ' + who() : '')) + '&body=' + encodeURIComponent(text()); }
-      if (a === 'file') { var l = document.createElement('a'); l.href = URL.createObjectURL(new Blob([text()], { type: 'text/plain' })); l.download = 'website-notes.txt'; l.click(); }
-      if (a === 'clear' && window.confirm('Delete every note? This cannot be undone.')) { notes = []; save(notes); ov.remove(); pins(); }
-    });
-  }
-  function set(v) {
-    on = v; document.body.classList.toggle('nt-on', on); closePop();
-    if (on && !bar) {
-      bar = document.createElement('div'); bar.className = 'nt-bar';
-      bar.innerHTML = '<span><b>Notes on.</b> Click anything to leave a note.</span><input type="text" placeholder="Your name" aria-label="Your name" maxlength="40"><button type="button" data-a="list">All notes</button><button type="button" class="go" data-a="done">Done</button>';
-      document.body.appendChild(bar);
-      var inp = bar.querySelector('input'); inp.value = who();
-      inp.addEventListener('input', function () { try { localStorage.setItem(WHO, inp.value.trim()); } catch (e) {} });
-      bar.addEventListener('click', function (e) { e.stopPropagation(); var a = e.target.getAttribute('data-a'); if (a === 'list') list(); if (a === 'done') set(false); });
-    }
-    if (bar) bar.style.display = on ? '' : 'none';
-    try { sessionStorage.setItem('jjNotesOn', on ? '1' : ''); } catch (e) {}
-    pins();
-  }
-  btn.addEventListener('click', function (e) { e.stopPropagation(); set(!on); });
-  document.addEventListener('click', onClick, true);
-  window.addEventListener('resize', pins); window.addEventListener('load', pins);
-  var keep = ''; try { keep = sessionStorage.getItem('jjNotesOn'); } catch (e) {}
-  set(keep === '1' || /#nt=/.test(location.hash));
-  var m = /#nt=([\w-]+)/.exec(location.hash);
-  if (m) setTimeout(function () { var n = notes.filter(function (x) { return x.id === m[1]; })[0], el = n && byKey(n.sec); if (el) { var r = el.getBoundingClientRect(); window.scrollTo(0, r.top + window.scrollY + r.height * n.y - window.innerHeight / 2); } }, 400);
-})();
-</script>
-<script>
 
 (function(){
   var UP='assets/wp-content/uploads/bins-2026/bin-';
@@ -3524,7 +3395,7 @@ u.forEach(function(x){var r=x.getBoundingClientRect();if(r.top<innerHeight&&r.bo
   if(jp)jp.insertAdjacentHTML('beforeend','<a class="v2-jb" href="#request" data-book><span data-b="barP"></span></a>');
   document.body.insertAdjacentHTML('beforeend','<div class="v2-dock" aria-label="Your bin"><img id="dockImg" src="'+UP+'14-yard-w360.webp" width="360" height="204" alt="">'+
     '<div class="v2-dock-t"><b data-b="name"></b><span data-b="line"></span></div>'+
-    '<a class="v2-dock-call" href="tel:+17053337767"><svg class="v2-ic"><use href="#v2i-phone"/></svg>Call 705.333.7767</a>'+
+    '<a class="v2-dock-call" href="tel:+17053337767"><svg class="v2-ic"><use href="#v2i-phone"/></svg>Call 705-333-7767</a>'+
     '<a class="v2-dock-book" href="#request" data-book>Book it</a></div>');
 
   // the bin that is open on the board is "your bin": the bar, the desktop dock and the form follow it
@@ -3559,6 +3430,5 @@ u.forEach(function(x){var r=x.getBoundingClientRect();if(r.top<innerHeight&&r.bo
     this.innerHTML='<div class="v2-done"><span class="v2-ok"><svg class="v2-ic"><use href="#v2i-check"/></svg></span><h3>That’s the form filled in.</h3><p>This is the mockup, so nothing was sent. On the real site your request goes to hello@jeffsjunk.ca, the same as the form does today.</p><a class="v2-btn v2-btn-line" href="mix-bin-rental-v2.html#request" onclick="location.reload()">Fill it in again</a></div>'});
 })();
 </script>
-<!--v2site--><style>.v2s{position:fixed;left:10px;bottom:84px;z-index:9000;display:flex;align-items:center;gap:2px;padding:4px;border-radius:99px;background:#23282d;font:700 12px/1 system-ui,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.25)}.v2s a{color:#fff;text-decoration:none;padding:8px 10px;border-radius:99px;white-space:nowrap}.v2s a[aria-current]{background:#fff;color:#23282d}.v2s a:hover{background:#000}.v2s a[aria-current]:hover{background:#fff}.v2s .lb{display:none}.v2s a.pk{background:#f2b705;color:#23282d;margin-left:4px}.v2s a.pk:hover{background:#ffd23f}@media (min-width:900px){.v2s{bottom:20px;left:20px}.v2s .lb{display:inline}}@media print{.v2s{display:none}}</style><nav class="v2s" aria-label="Switch mockup"><a href="mix-bin-rental.html" title="The current mockup">Current</a><a href="v2/board/mix-bin-rental.html" title="Version 2: The board">1<span class="lb"> The board</span></a><a href="v2/truck/mix-bin-rental.html" title="Version 2: Fill the truck">2<span class="lb"> Fill the truck</span></a><a href="v2/tiles/mix-bin-rental.html" title="Version 2: Big type and tiles">3<span class="lb"> Big type and tiles</span></a><a href="mix-bin-rental-v2.html" title="The earlier Bin rental test page" aria-current="page">B<span class="lb"> Bin test</span></a><a class="pk" href="pick/index.html#bin-rental" title="Pick your favourite version of each section">&#9733;<span class="lb"> Pick favourites</span></a></nav><!--/v2site-->
 </body>
 </html>
