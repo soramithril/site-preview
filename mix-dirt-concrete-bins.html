@@ -2075,7 +2075,7 @@ html.jj-hide-new .jjnew-sec,html.jj-hide-new .jjnew-card{outline:0}
 .lq-back svg{width:16px;height:16px;transform:rotate(180deg)}
 .lq-job{font-weight:600;color:var(--muted)}
 .lq-big{font-size:clamp(3rem,7vw,4.6rem);line-height:.9;color:var(--green-d)}
-.lq-size{display:inline-block;justify-self:start;font:700 13px/1 var(--sans);padding:8px 12px;border-radius:999px;background:#f1efe8}
+.lq-size{display:inline-block;justify-self:start;font:700 13px/1 var(--sans);padding:8px 12px;border-radius:999px;background:#e3f3e7;color:#005b2a}
 .lq-note{line-height:1.5}.lq-note a,.lq-crew a,.lq-help a{color:var(--green-d);font-weight:700}
 .lq-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
 .lq-crew{padding:12px 14px;border-radius:12px;background:var(--green-wash);line-height:1.45}
@@ -2339,10 +2339,10 @@ section#pricing.sec>.wrap{max-width:var(--wrap)!important}
 .dc-in input:focus{outline:none}
 .dc-in i{font-style:normal;color:var(--muted);padding-right:12px;font-weight:700}
 .dc-pres{display:flex;flex-wrap:wrap;gap:8px}
-.dc-pre{display:grid;gap:2px;text-align:left;padding:10px 14px;border-radius:14px;border:1px solid #dde3de;background:#f6f4ee;font:700 .95rem/1.2 var(--sans);color:inherit;cursor:pointer}
+.dc-pre{display:grid;gap:2px;text-align:left;padding:10px 14px;border-radius:14px;border:1px solid #dde3de;background:#fff;font:700 .95rem/1.2 var(--sans);color:inherit;cursor:pointer}
 .dc-pre small{font-weight:500;color:var(--muted);font-size:.82rem}
 .dc-pre:hover{border-color:var(--green-d)}
-.dc-r{padding:26px;border-radius:22px;background:#f6f4ee;box-shadow:0 1px 2px rgba(21,25,28,.06),0 14px 36px rgba(21,25,28,.08)}
+.dc-r{padding:26px;border-radius:22px;background:#f1f8f3;border:1px solid #dcebdf}   /* the mint of the site's cards, not the old cream (Jake, 2026-12-09) */
 .dc-big{font:900 clamp(3rem,7vw,4.6rem)/.95 var(--sans);letter-spacing:-.04em;margin:0}
 .dc-big small{display:block;font:700 1rem/1.3 var(--sans);letter-spacing:0;color:var(--muted);margin-top:6px}
 .dc-sub{margin:10px 0 18px;color:#3d454c;line-height:1.45}
@@ -2357,7 +2357,7 @@ section#pricing.sec>.wrap{max-width:var(--wrap)!important}
 .dc-note{min-height:1.4em;margin:12px 0 18px;line-height:1.45}
 .dc-btns{display:flex;flex-wrap:wrap;gap:10px}
 .dc-jeff{margin:16px 0 0;font-size:.92rem}
-.dc-tip{margin:-6px 0 18px;padding:10px 12px;border-left:4px solid #f2b705;background:#fff8e1;border-radius:8px;font-size:.95rem;line-height:1.45}
+.dc-tip{margin:-6px 0 18px;padding:10px 12px;border-left:4px solid #005b2a;background:#fff;border-radius:8px;font-size:.95rem;line-height:1.45}
 @media (max-width:560px){.dc-nums{gap:8px}.dc-in input{padding:12px 8px;font-size:1.15rem}.dc-in i{padding-right:8px}.dc-r{padding:20px}}
 
 /* the filling bin */
@@ -2375,16 +2375,40 @@ section#pricing.sec>.wrap{max-width:var(--wrap)!important}
 .dc-viz[data-mat=dirt] .dc-drops i{background:#5a3f28 url(assets/wp-content/uploads/tex-dirt.webp) 0 0/500%}
 .dc-viz[data-mat=concrete] .dc-drops i{background:#8f918c url(assets/wp-content/uploads/tex-concrete.webp) 0 0/400%}
 .dc-viz[data-mat=shingles] .dc-drops i{background:#3a3f45 url(assets/wp-content/uploads/tex-shingles.webp) 0 0/500%}
-.dc-tag{position:absolute;z-index:4;left:10px;top:66px;padding:6px 10px;border-radius:999px;background:var(--lx-ink,#15191c);color:#fff;font:800 13px/1 var(--sans)}
-.dc-x{position:absolute;z-index:4;right:10px;top:66px;padding:6px 10px;border-radius:999px;background:#b8322f;color:#fff;font:800 13px/1 var(--sans);display:none}
+.dc-tag{position:absolute;z-index:4;left:10px;top:66px;padding:8px 13px;border-radius:999px;background:var(--lx-ink,#15191c);color:#fff;font:800 15px/1 var(--sans)}
+.dc-x{position:absolute;z-index:4;right:10px;top:66px;padding:8px 13px;border-radius:999px;background:#b8322f;color:#fff;font:800 15px/1 var(--sans);display:none}
 .dc-viz.over .dc-x{display:block}
 .dc-3dbox{position:relative;z-index:2}
 .dc-3d .dc-drops{z-index:3}
 .dc-3dbox img{display:block;width:100%;height:auto}
 .dc-3dbox img+img{position:absolute;inset:0;opacity:0;transition:opacity .6s ease}
 .dc-3d .dc-stage{max-width:460px}
-.dc-3d .dc-tag,.dc-3d .dc-x{top:60px}
+.dc-3d .dc-tag,.dc-3d .dc-x{top:8px}   /* over the picture, in the room above the bin, never on it */
 .dc-vlabel{margin:8px 0 0;text-align:center;font-size:.85rem;color:var(--muted)}
+/* falling dust (2026-12-09, Jake: "make the dirt not balls animation make it like a dusting"): a canvas over the picture, drawn only while it moves */
+.dc-dust{position:absolute;inset:0;z-index:3;width:100%;height:100%;pointer-events:none}
+/* the big 4 yard / 7 yard switch */
+.dc-size{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:10px 0 0}
+.dc-sz{position:relative;display:grid;gap:8px;justify-items:start;align-content:start;text-align:left;padding:15px 16px 13px;border:2px solid #cfd8d1;border-radius:16px;
+  background:#fff;color:#15191c;font:inherit;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.dc-sz:hover{border-color:#005b2a}
+.dc-sz:focus-visible{outline:3px solid #005b2a;outline-offset:3px}
+.dc-sz.on{background:#005b2a;border-color:#005b2a;color:#fff}
+.dc-sz-top{display:flex;align-items:flex-end;gap:10px;width:100%}
+.dc-sz-top b{font:800 clamp(1.5rem,2.3vw,1.875rem)/1 "Inter Tight",var(--sans);letter-spacing:-.03em;white-space:nowrap}
+.dc-sz-ic{flex:none;width:40px;height:18px;margin:0 0 3px auto;fill:#02a650}
+.dc-sz.on .dc-sz-ic{fill:#5fd383}
+.dc-sz-sub{font:600 .8125rem/1.3 var(--sans);color:var(--muted)}
+.dc-sz.on .dc-sz-sub{color:rgba(255,255,255,.82)}
+.dc-sz [data-pc]{font-weight:800;color:#15191c}
+.dc-sz.on [data-pc]{color:#fff}
+.dc-sz.over [data-pc]{color:#b8322f}
+.dc-sz.on.over [data-pc]{color:#ffb3ad}
+.dc-sz-best{position:absolute;top:-11px;right:12px;display:none;padding:5px 9px;border-radius:999px;background:#e3f3e7;border:1px solid #bfe0c9;color:#005b2a;font:800 10.5px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase}
+.dc-sz.best .dc-sz-best{display:block}
+.dc-size+.dc-stage{margin-top:4px}
+@media (max-width:560px){.dc-size{gap:10px}.dc-sz{padding:13px 12px 11px;border-radius:14px}.dc-sz-ic{width:32px;height:15px}.dc-tag,.dc-x{font-size:13px;padding:7px 11px}
+  .dc-sz-sub{display:grid;gap:3px}.dc-sz-sub>[aria-hidden]{display:none}}   /* phones: the height and how full on two lines */
 
 /* shingle calculator: same look as the dig calculator */
 .dc-two{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -2684,7 +2708,7 @@ main h1 .accent.ph-place{font-size:.62em!important}
 #sizes .plan-amt2 p:first-child{padding-left:0;border-left:0}
 #sizes .plan-amt2 span{font:700 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#5fd383}
 #sizes .plan-amt2 b{font-family:"Inter Tight",var(--sans);font-weight:600;font-size:3.25rem;line-height:1;letter-spacing:-.05em;color:#fff}
-</style><section class="pagehead" data-page="Dirt &amp; concrete bins"><div class="wrap"><div class="ph-grid has-pic"><div><h1>Dirt Removal &amp; Concrete Bins<br><span class="accent ph-place">Barrie &amp; Simcoe County</span>.</h1><p class="lede">Our 4 and 7 yard Bins take dirt or broken concrete, one or the other, never both: $325 to $475 at a flat rate for 1 to 7 days, with no dump fee and no weight limit on a clean load. We drop the Bin on your driveway with wood underneath, you fill it, and we haul it away.</p><div class="hero-btns"><a class="btn btn-primary" href="tel:+17053337767"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call 705-333-7767</a><a class="btn btn-outline btn-textpic tp-phone" href="sms:+17053337767"><svg aria-hidden="true"><use href="#i-msg"/></svg>Text a photo for a price</a><a class="btn btn-outline btn-textpic tp-desk" href="mailto:hello@jeffsjunk.ca?subject=Photo%20for%20a%20price&amp;body=What%20needs%20to%20go%3A%20%0D%0ATown%3A%20%0D%0APhone%20number%3A%20%0D%0A%0D%0A(Attach%20your%20photos%20to%20this%20email.)%0D%0A"><svg aria-hidden="true"><use href="#i-mail"/></svg>Email a photo for a price</a><a class="btn btn-outline" href="mix-bin-rental.html#request">Book a Bin <svg class="arrow" width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></a><span class="jjnew" title="Added in the Oct 19 round">Just added</span></div><ul class="ph-trust" aria-label="Why Jeff&#39;s Junk"><li><a href="https://www.google.com/search?q=Jeff%27s+Junk+Barrie#lrd=0x882abd31c9ba9d3b:0x908dc8a66b17b1c2,1,,,," target="_blank" rel="noopener"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span><b><span data-jj="rating">5.0</span></b> from <span data-jj="reviews">260</span> Google reviews</span><span class="sr-only"> (opens in a new tab)</span></a></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Flat rate, no dump fee</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>No weight limit on a clean load</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Family run since 1992</span></li></ul><p class="tp-note tp-desk-note">Or email <a href="mailto:hello@jeffsjunk.ca">hello@jeffsjunk.ca</a>. Photo on your phone? Text it to <a href="sms:+17053337767">705-333-7767</a>.</p></div><img class="phimg" src="assets/wp-content/uploads/bins-2026/bin-7-yard.webp" srcset="assets/wp-content/uploads/bins-2026/bin-7-yard-w800.webp 800w, assets/wp-content/uploads/bins-2026/bin-7-yard.webp 1600w" sizes="(max-width: 979px) 92vw, 560px" width="1600" height="900" alt="A green 7 yard Bin, 12 ft long, 4.5 ft wide, 3.5 ft high" fetchpriority="high"></div></div></section><section class="bf-w sec wash" id="sizes"><div class="wrap"><div class="sec-head rv"><h2>Dirt Bin and concrete Bin <span class="accent">prices</span>.</h2><p class="lede"><mark class="z1">Zone 1 prices</mark>: Each price covers 1 to 7 days at a flat rate, with no dump fee.</p></div><div class="plans two bincards"><article class="plan feat rv"><div class="plan-k"><h3>4 yard Bin</h3><span class="pill-k soft">Dirt &amp; concrete</span></div><img src="assets/wp-content/uploads/bins-2026/bin-4-yard.webp" width="700" height="401" loading="lazy" alt="A green 4 yard Jeff's Junk Bin"><div><div class="plan-amt2"><p><span>Dirt</span><b>$325</b></p><p><span>Concrete</span><b>$375</b></p></div><p class="plan-sub">For 1&ndash;7 days. Flat rate, no dump fee.</p><p class="fits"><b>What fits:</b> A garden dig or a small patio: about 4 cubic yards of material.</p></div><ul class="checks"><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>12 ft long, 4.5 ft wide, 2 ft high</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Dirt or concrete only</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>No mixing: one material per Bin</span></li></ul><a class="btn btn-primary" href="tel:+17053337767" aria-label="Book a 4 yard Bin: call 705-333-7767"><svg aria-hidden="true"><use href="#i-phone"/></svg>Book a 4 yard</a><a class="plan-more" href="#calc">Measure your dig &rarr;</a></article><article class="plan feat rv"><div class="plan-k"><h3>7 yard Bin</h3><span class="pill-k soft">Dirt &amp; concrete</span></div><img src="assets/wp-content/uploads/bins-2026/bin-7-yard.webp" width="700" height="401" loading="lazy" alt="A green 7 yard Jeff's Junk Bin"><div><div class="plan-amt2"><p><span>Dirt</span><b>$425</b></p><p><span>Concrete</span><b>$475</b></p></div><p class="plan-sub">For 1&ndash;7 days. Flat rate, no dump fee.</p><p class="fits"><b>What fits:</b> A bigger dig or a large patio. A driveway depends on its size: call and we&rsquo;ll tell you.</p></div><ul class="checks"><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>12 ft long, 4.5 ft wide, 3.5 ft high</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Dirt or concrete only</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>No mixing: one material per Bin</span></li></ul><a class="btn btn-primary" href="tel:+17053337767" aria-label="Book a 7 yard Bin: call 705-333-7767"><svg aria-hidden="true"><use href="#i-phone"/></svg>Book a 7 yard</a><a class="plan-more" href="#calc">Measure your dig &rarr;</a></article></div><p class="social"><mark class="z1">Zone 1</mark> is Barrie, Midhurst, Shanty Bay, Minesing, Thornton, Anten Mills, Hillsdale, Oro-Medonte, Angus, Elmvale and Innisfil. Anywhere else, call for the price. We deliver across Simcoe County, including <a href="mix-area-orillia.html">Orillia</a>. <a href="mix-service-areas.html">See every town we serve</a>.</p></div></section><section class="bf-g sec dc-sec" id="calc"><div class="wrap"><div class="sec-head"><h2>Measure it, <span class="accent">pick your Bin</span>.</h2><p class="lede">A dirt removal calculator for your dig: Measure the hole you&rsquo;re digging or the slab you&rsquo;re breaking up. We&rsquo;ll work out the cubic yards and which Bin fits.</p></div><form class="dc" data-calc onsubmit="return false"><div class="dc-l"><fieldset class="dc-mat"><legend>What is it?</legend><label><input type="radio" name="m" value="dirt" checked><span>Dirt from digging</span></label><label><input type="radio" name="m" value="concrete"><span>A concrete slab or patio</span></label></fieldset><div class="dc-nums"><label class="dc-f"><span>Length</span><span class="dc-in"><input type="number" name="l" value="12" min="0" step="0.5" inputmode="decimal"><i>ft</i></span></label><label class="dc-f"><span>Width</span><span class="dc-in"><input type="number" name="w" value="4" min="0" step="0.5" inputmode="decimal"><i>ft</i></span></label><label class="dc-f"><span>Depth</span><span class="dc-in"><input type="number" name="d" value="12" min="0" step="0.5" inputmode="decimal"><i>in</i></span></label></div><p class="dc-k">Or start from a typical job:</p><div class="dc-pres"><button type="button" class="dc-pre" data-m="dirt" data-l="12" data-w="4" data-d="12">Garden bed <small>12 &times; 4 ft, 12 in</small></button><button type="button" class="dc-pre" data-m="dirt" data-l="30" data-w="2" data-d="24">Footing trench <small>30 &times; 2 ft, 24 in</small></button><button type="button" class="dc-pre" data-m="concrete" data-l="12" data-w="12" data-d="4">Patio <small>12 &times; 12 ft, 4 in</small></button><button type="button" class="dc-pre" data-m="concrete" data-l="20" data-w="3" data-d="4">Walkway <small>20 &times; 3 ft, 4 in</small></button></div></div><div class="dc-r" aria-live="polite"><div class="dc-viz dc-3d" data-viz data-mat="dirt" aria-hidden="true"><div class="dc-stage"><div class="dc-drops"></div><div class="dc-3dbox" data-base="assets/wp-content/uploads/calc3d-bin7-" data-mat="dirt" data-l0="0.4" data-l1="0.2"><img class="dc-3d-empty" src="assets/wp-content/uploads/calc3d-bin7-empty.webp" width="680" height="415" alt="" loading="lazy" decoding="async"><img class="dc-3d-half" src="assets/wp-content/uploads/calc3d-bin7-dirt-half.webp" width="680" height="415" alt="" loading="lazy" decoding="async"><img class="dc-3d-full" src="assets/wp-content/uploads/calc3d-bin7-dirt-full.webp" width="680" height="415" alt="" loading="lazy" decoding="async"></div><span class="dc-tag"></span><span class="dc-x"></span></div><p class="dc-vlabel">Filled by space</p></div><p class="dc-k">Your load</p><p class="dc-big"><span data-out="loose">0</span> <small>cubic yards in the Bin</small></p><p class="dc-sub"><span data-out="solid">0</span> cubic yards <span data-out="where">in the ground</span>, plus about <span data-out="pct">25%</span> once it&rsquo;s <span data-out="verb">dug up</span>.</p><p class="dc-pick">Your Bin: <b data-out="bin">4 yard</b></p><div class="dc-bar" data-cap="4"><b>4 yard</b><span class="dc-track"><span class="dc-fill"></span></span><span class="dc-pc"></span></div><div class="dc-bar" data-cap="7"><b>7 yard</b><span class="dc-track"><span class="dc-fill"></span></span><span class="dc-pc"></span></div><p class="dc-note" data-out="note"></p><p class="dc-tip" data-out="tip" hidden></p><div class="dc-btns"><a class="btn btn-primary" href="tel:+17053337767"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call 705-333-7767</a><a class="btn btn-outline" href="mix-bin-rental.html#request">Book a Bin</a></div><p class="dc-jeff"><span class="ph">[Jeff: is "about a quarter more" right for dug dirt, and "about half again" for broken concrete?]</span></p></div></form></div></section><section class="bf-w lx lx-p lxh-sec k-nomix" id="nomix"><div class="lxh-tape" aria-hidden="true"><div><span>No mixing</span><span>No mixing</span><span>No mixing</span><span>No mixing</span><span>No mixing</span><span>No mixing</span><span>No mixing</span><span>No mixing</span><span>No mixing</span><span>No mixing</span><span>No mixing</span><span>No mixing</span><span>No mixing</span><span>No mixing</span></div></div><div class="wrap"><div class="lx-head" style="margin-top:clamp(40px,6vw,72px)"><h2 class="lx-h2"><span class="fx-ul">No mixing.<svg class="fx-ul-s" viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 13C40 7 90 5 130 7s52 3 66 1"/></svg></span> <span class="lx-out">One material per Bin.</span></h2><p class="lx-lede">Dirt, concrete, red brick and asphalt each need a Bin of their own, with nothing else in it. This is the one rule that changes your price.</p></div><div class="lxh"><div><p class="lxh-k yes">Clean.</p><ul class="lxh-yes"><li>One material only</li><li>Loaded loose</li><li>No weight limit</li><li>The flat price, no dump fee</li></ul></div><div><p class="lxh-k">Mixed.</p><ul class="lxh-no"><li>Anything else in it</li><li>Weighed at the dump</li><li>A very high bill</li></ul><p>Even one bag of junk makes it a mixed load: the whole Bin goes to the dump and you pay for its full weight. Got other junk too? It goes in its own <a href="mix-bin-rental.html#sizes">14 or 20 yard Bin</a>. Not sure? Call and ask before it goes in.</p></div></div></div></section><section class="bf-g sec k-sec k-tint" id="bigger"><div class="wrap"><div class="k-split tint"><div class="k-copy rv"><div class="sec-head rv"><h2>Bigger dig, or <span class="accent">doing it for work</span>?</h2><p class="lede">More than 7 yards, a landscaping crew, or a slab that still needs breaking up? Call and we&rsquo;ll work it out with you.</p></div><p class="k-note">Contractors and landscapers can set up an account and we invoice you. <a href="mix-contractors.html">Bin rentals for contractors</a></p><p class="k-note">We do concrete removal too, and we can dig it out for you: call for a price. When a Bin is full, we can swap it for an empty one, and each swap is a new Bin rental.</p><div class="lb-btns k-btns"><a class="btn btn-primary" href="tel:+17053337767"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call 705-333-7767</a><a class="btn btn-outline lb-tp-phone" href="sms:+17053337767"><svg aria-hidden="true"><use href="#i-msg"/></svg>Text a photo</a><a class="btn btn-outline lb-tp-desk" href="mailto:hello@jeffsjunk.ca?subject=Photo%20of%20my%20dig&amp;body=What%20needs%20to%20go%3A%20%0D%0ATown%3A%20%0D%0APhone%20number%3A%20%0D%0A%0D%0A%28Attach%20photos%20to%20this%20email.%29%0D%0A"><svg aria-hidden="true"><use href="#i-mail"/></svg>Email a photo</a></div></div><div class="k-media rv"><img class="cimg placeholder" src="assets/wp-content/uploads/placeholder-a-landscaping-crew-filling-one-of-our-dirt-bins.webp" width="800" height="500" alt="Placeholder: replace with a landscaping crew filling one of our dirt Bins" loading="lazy"></div></div></div></section><section class="bf-w sec" id="reviews" aria-labelledby="rev-h">
+</style><section class="pagehead" data-page="Dirt &amp; concrete bins"><div class="wrap"><div class="ph-grid has-pic"><div><h1>Dirt Removal &amp; Concrete Bins<br><span class="accent ph-place">Barrie &amp; Simcoe County</span>.</h1><p class="lede">Our 4 and 7 yard Bins take dirt or broken concrete, one or the other, never both: $325 to $475 at a flat rate for 1 to 7 days, with no dump fee and no weight limit on a clean load. We drop the Bin on your driveway with wood underneath, you fill it, and we haul it away.</p><div class="hero-btns"><a class="btn btn-primary" href="tel:+17053337767"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call 705-333-7767</a><a class="btn btn-outline btn-textpic tp-phone" href="sms:+17053337767"><svg aria-hidden="true"><use href="#i-msg"/></svg>Text a photo for a price</a><a class="btn btn-outline btn-textpic tp-desk" href="mailto:hello@jeffsjunk.ca?subject=Photo%20for%20a%20price&amp;body=What%20needs%20to%20go%3A%20%0D%0ATown%3A%20%0D%0APhone%20number%3A%20%0D%0A%0D%0A(Attach%20your%20photos%20to%20this%20email.)%0D%0A"><svg aria-hidden="true"><use href="#i-mail"/></svg>Email a photo for a price</a><a class="btn btn-outline" href="mix-bin-rental.html#request">Book a Bin <svg class="arrow" width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></a><span class="jjnew" title="Added in the Oct 19 round">Just added</span></div><ul class="ph-trust" aria-label="Why Jeff&#39;s Junk"><li><a href="https://www.google.com/search?q=Jeff%27s+Junk+Barrie#lrd=0x882abd31c9ba9d3b:0x908dc8a66b17b1c2,1,,,," target="_blank" rel="noopener"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span><b><span data-jj="rating">5.0</span></b> from <span data-jj="reviews">260</span> Google reviews</span><span class="sr-only"> (opens in a new tab)</span></a></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Flat rate, no dump fee</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>No weight limit on a clean load</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Family run since 1992</span></li></ul><p class="tp-note tp-desk-note">Or email <a href="mailto:hello@jeffsjunk.ca">hello@jeffsjunk.ca</a>. Photo on your phone? Text it to <a href="sms:+17053337767">705-333-7767</a>.</p></div><img class="phimg" src="assets/wp-content/uploads/bins-2026/bin-7-yard.webp" srcset="assets/wp-content/uploads/bins-2026/bin-7-yard-w800.webp 800w, assets/wp-content/uploads/bins-2026/bin-7-yard.webp 1600w" sizes="(max-width: 979px) 92vw, 560px" width="1600" height="900" alt="A green 7 yard Bin, 12 ft long, 4.5 ft wide, 3.5 ft high" fetchpriority="high"></div></div></section><section class="bf-w sec wash" id="sizes"><div class="wrap"><div class="sec-head rv"><h2>Dirt Bin and concrete Bin <span class="accent">prices</span>.</h2><p class="lede"><mark class="z1">Zone 1 prices</mark>: Each price covers 1 to 7 days at a flat rate, with no dump fee.</p></div><div class="plans two bincards"><article class="plan feat rv"><div class="plan-k"><h3>4 yard Bin</h3><span class="pill-k soft">Dirt &amp; concrete</span></div><img src="assets/wp-content/uploads/bins-2026/bin-4-yard.webp" width="700" height="401" loading="lazy" alt="A green 4 yard Jeff's Junk Bin"><div><div class="plan-amt2"><p><span>Dirt</span><b>$325</b></p><p><span>Concrete</span><b>$375</b></p></div><p class="plan-sub">For 1&ndash;7 days. Flat rate, no dump fee.</p><p class="fits"><b>What fits:</b> A garden dig or a small patio: about 4 cubic yards of material.</p></div><ul class="checks"><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>12 ft long, 4.5 ft wide, 2 ft high</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Dirt or concrete only</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>No mixing: one material per Bin</span></li></ul><a class="btn btn-primary" href="tel:+17053337767" aria-label="Book a 4 yard Bin: call 705-333-7767"><svg aria-hidden="true"><use href="#i-phone"/></svg>Book a 4 yard</a><a class="plan-more" href="#calc">Measure your dig &rarr;</a></article><article class="plan feat rv"><div class="plan-k"><h3>7 yard Bin</h3><span class="pill-k soft">Dirt &amp; concrete</span></div><img src="assets/wp-content/uploads/bins-2026/bin-7-yard.webp" width="700" height="401" loading="lazy" alt="A green 7 yard Jeff's Junk Bin"><div><div class="plan-amt2"><p><span>Dirt</span><b>$425</b></p><p><span>Concrete</span><b>$475</b></p></div><p class="plan-sub">For 1&ndash;7 days. Flat rate, no dump fee.</p><p class="fits"><b>What fits:</b> A bigger dig or a large patio. A driveway depends on its size: call and we&rsquo;ll tell you.</p></div><ul class="checks"><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>12 ft long, 4.5 ft wide, 3.5 ft high</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Dirt or concrete only</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>No mixing: one material per Bin</span></li></ul><a class="btn btn-primary" href="tel:+17053337767" aria-label="Book a 7 yard Bin: call 705-333-7767"><svg aria-hidden="true"><use href="#i-phone"/></svg>Book a 7 yard</a><a class="plan-more" href="#calc">Measure your dig &rarr;</a></article></div><p class="social"><mark class="z1">Zone 1</mark> is Barrie, Midhurst, Shanty Bay, Minesing, Thornton, Anten Mills, Hillsdale, Oro-Medonte, Angus, Elmvale and Innisfil. Anywhere else, call for the price. We deliver across Simcoe County, including <a href="mix-area-orillia.html">Orillia</a>. <a href="mix-service-areas.html">See every town we serve</a>.</p></div></section><section class="bf-g sec dc-sec" id="calc"><div class="wrap"><div class="sec-head"><h2>Measure it, <span class="accent">pick your Bin</span>.</h2><p class="lede">A dirt removal calculator for your dig: Measure the hole you&rsquo;re digging or the slab you&rsquo;re breaking up. We&rsquo;ll work out the cubic yards and which Bin fits.</p></div><form class="dc" data-calc onsubmit="return false"><div class="dc-l"><fieldset class="dc-mat"><legend>What is it?</legend><label><input type="radio" name="m" value="dirt" checked><span>Dirt from digging</span></label><label><input type="radio" name="m" value="concrete"><span>A concrete slab or patio</span></label></fieldset><div class="dc-nums"><label class="dc-f"><span>Length</span><span class="dc-in"><input type="number" name="l" value="12" min="0" step="0.5" inputmode="decimal"><i>ft</i></span></label><label class="dc-f"><span>Width</span><span class="dc-in"><input type="number" name="w" value="4" min="0" step="0.5" inputmode="decimal"><i>ft</i></span></label><label class="dc-f"><span>Depth</span><span class="dc-in"><input type="number" name="d" value="12" min="0" step="0.5" inputmode="decimal"><i>in</i></span></label></div><p class="dc-k">Or start from a typical job:</p><div class="dc-pres"><button type="button" class="dc-pre" data-m="dirt" data-l="12" data-w="4" data-d="12">Garden bed <small>12 &times; 4 ft, 12 in</small></button><button type="button" class="dc-pre" data-m="dirt" data-l="30" data-w="2" data-d="24">Footing trench <small>30 &times; 2 ft, 24 in</small></button><button type="button" class="dc-pre" data-m="concrete" data-l="12" data-w="12" data-d="4">Patio <small>12 &times; 12 ft, 4 in</small></button><button type="button" class="dc-pre" data-m="concrete" data-l="20" data-w="3" data-d="4">Walkway <small>20 &times; 3 ft, 4 in</small></button></div></div><div class="dc-r" aria-live="polite"><div class="dc-viz dc-3d" data-viz data-mat="dirt"><div class="dc-size" role="group" aria-label="Bin size"><button type="button" class="dc-sz" data-size="4" aria-pressed="true"><span class="dc-sz-best">Best fit</span><span class="dc-sz-top"><b>4 yard</b><svg class="dc-sz-ic" viewBox="0 0 44 20" aria-hidden="true"><rect x="1" y="10" width="42" height="9" rx="2"/></svg></span><span class="dc-sz-sub">2 ft high <span aria-hidden="true">&middot;</span> <span data-pc>0% full</span></span></button><button type="button" class="dc-sz" data-size="7" aria-pressed="false"><span class="dc-sz-best">Best fit</span><span class="dc-sz-top"><b>7 yard</b><svg class="dc-sz-ic" viewBox="0 0 44 20" aria-hidden="true"><rect x="1" y="3" width="42" height="16" rx="2"/></svg></span><span class="dc-sz-sub">3.5 ft high <span aria-hidden="true">&middot;</span> <span data-pc>0% full</span></span></button></div><div class="dc-stage" aria-hidden="true"><div class="dc-drops"></div><div class="dc-3dbox" data-base="assets/wp-content/uploads/calc3d-bin7-" data-mat="dirt" data-l0="0.4" data-l1="0.2"><img class="dc-3d-empty" src="assets/wp-content/uploads/calc3d-bin7-empty.webp" width="680" height="415" alt="" loading="lazy" decoding="async"><img class="dc-3d-half" src="assets/wp-content/uploads/calc3d-bin7-dirt-half.webp" width="680" height="415" alt="" loading="lazy" decoding="async"><img class="dc-3d-full" src="assets/wp-content/uploads/calc3d-bin7-dirt-full.webp" width="680" height="415" alt="" loading="lazy" decoding="async"></div><span class="dc-tag"></span><span class="dc-x"></span></div><p class="dc-vlabel">Filled by space</p></div><p class="dc-k">Your load</p><p class="dc-big"><span data-out="loose">0</span> <small>cubic yards in the Bin</small></p><p class="dc-sub"><span data-out="solid">0</span> cubic yards <span data-out="where">in the ground</span>, plus about <span data-out="pct">25%</span> once it&rsquo;s <span data-out="verb">dug up</span>.</p><p class="dc-pick">Best fit: <b data-out="bin">4 yard</b></p><p class="dc-note" data-out="note"></p><p class="dc-tip" data-out="tip" hidden></p><div class="dc-btns"><a class="btn btn-primary" href="tel:+17053337767"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call 705-333-7767</a><a class="btn btn-outline" href="mix-bin-rental.html#request">Book a Bin</a></div><p class="dc-jeff"><span class="ph">[Jeff: is "about a quarter more" right for dug dirt, and "about half again" for broken concrete?]</span></p></div></form></div></section><section class="bf-w lx lx-p lxh-sec k-nomix" id="nomix"><div class="lxh-tape" aria-hidden="true"><div><span>No mixing</span><span>No mixing</span><span>No mixing</span><span>No mixing</span><span>No mixing</span><span>No mixing</span><span>No mixing</span><span>No mixing</span><span>No mixing</span><span>No mixing</span><span>No mixing</span><span>No mixing</span><span>No mixing</span><span>No mixing</span></div></div><div class="wrap"><div class="lx-head" style="margin-top:clamp(40px,6vw,72px)"><h2 class="lx-h2"><span class="fx-ul">No mixing.<svg class="fx-ul-s" viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 13C40 7 90 5 130 7s52 3 66 1"/></svg></span> <span class="lx-out">One material per Bin.</span></h2><p class="lx-lede">Dirt, concrete, red brick and asphalt each need a Bin of their own, with nothing else in it. This is the one rule that changes your price.</p></div><div class="lxh"><div><p class="lxh-k yes">Clean.</p><ul class="lxh-yes"><li>One material only</li><li>Loaded loose</li><li>No weight limit</li><li>The flat price, no dump fee</li></ul></div><div><p class="lxh-k">Mixed.</p><ul class="lxh-no"><li>Anything else in it</li><li>Weighed at the dump</li><li>A very high bill</li></ul><p>Even one bag of junk makes it a mixed load: the whole Bin goes to the dump and you pay for its full weight. Got other junk too? It goes in its own <a href="mix-bin-rental.html#sizes">14 or 20 yard Bin</a>. Not sure? Call and ask before it goes in.</p></div></div></div></section><section class="bf-g sec k-sec k-tint" id="bigger"><div class="wrap"><div class="k-split tint"><div class="k-copy rv"><div class="sec-head rv"><h2>Bigger dig, or <span class="accent">doing it for work</span>?</h2><p class="lede">More than 7 yards, a landscaping crew, or a slab that still needs breaking up? Call and we&rsquo;ll work it out with you.</p></div><p class="k-note">Contractors and landscapers can set up an account and we invoice you. <a href="mix-contractors.html">Bin rentals for contractors</a></p><p class="k-note">We do concrete removal too, and we can dig it out for you: call for a price. When a Bin is full, we can swap it for an empty one, and each swap is a new Bin rental.</p><div class="lb-btns k-btns"><a class="btn btn-primary" href="tel:+17053337767"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call 705-333-7767</a><a class="btn btn-outline lb-tp-phone" href="sms:+17053337767"><svg aria-hidden="true"><use href="#i-msg"/></svg>Text a photo</a><a class="btn btn-outline lb-tp-desk" href="mailto:hello@jeffsjunk.ca?subject=Photo%20of%20my%20dig&amp;body=What%20needs%20to%20go%3A%20%0D%0ATown%3A%20%0D%0APhone%20number%3A%20%0D%0A%0D%0A%28Attach%20photos%20to%20this%20email.%29%0D%0A"><svg aria-hidden="true"><use href="#i-mail"/></svg>Email a photo</a></div></div><div class="k-media rv"><img class="cimg placeholder" src="assets/wp-content/uploads/placeholder-a-landscaping-crew-filling-one-of-our-dirt-bins.webp" width="800" height="500" alt="Placeholder: replace with a landscaping crew filling one of our dirt Bins" loading="lazy"></div></div></div></section><section class="bf-w sec" id="reviews" aria-labelledby="rev-h">
   <div class="wrap">
     <div class="sec-head rv">
       <h2 id="rev-h">Don't take our <span class="accent">word</span> for it.</h2>
@@ -2892,7 +2916,77 @@ main h1 .accent.ph-place{font-size:.62em!important}
 /* the filling bin: set(fraction full, bin key, how many bins if more than one) */
 window.dcViz = function(el){
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches, drops = el.querySelector('.dc-drops'), last = 0, lastBin = null;
-  var fill = 0;
+  var fill = 0, state = 0;
+  // dust for dirt and concrete (Jake, 2026-12-09: "make the dirt not balls animation make it like a dusting"): fine grains sprinkled into the
+  // open top, a soft puff where some land. A canvas over the picture, drawn only while grains are in the air and only once the picture is
+  // on screen. The shingle calculator keeps its falling pieces.
+  var stage = el.querySelector('.dc-stage'), box3 = el.querySelector('.dc-3dbox'), cv = null, cx = null, grains = [], puffs = [], raf = 0,
+      seen = false, owed = 0, W = 0, H = 0, tPrev = 0,
+      dusty = !!box3 && el.dataset.mat !== 'shingles' && !!window.requestAnimationFrame && !!document.createElement('canvas').getContext;
+  var PAL = {dirt: ['#3a281b', '#4a3322', '#5a3f28', '#6b4a2f', '#7d5c3b', '#8e6d4b'], concrete: ['#6a6c67', '#7c7e79', '#8f918c', '#a3a5a0', '#b7b8b3', '#c9cac5']},
+      PUFF = {dirt: '146,116,86', concrete: '196,197,192'};
+  // the top of the load in the 3d picture, in fractions of the picture: its far edge and the near rim (measured from the pictures).
+  // Half a load sits about .09 lower and the floor about .18 lower than a full load.
+  var FAR = [[.03, .29], [.68, .11], [.97, .2]], NEAR = [[.03, .29], [.36, .47], [.97, .2]];
+  function at(pts, x){ for (var i = 1; i < pts.length; i++) if (x <= pts[i][0]) { var a = pts[i - 1], b = pts[i]; return a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]); } return pts[pts.length - 1][1]; }
+  function size(){
+    var r = stage.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1);
+    W = r.width; H = r.height; cv.width = Math.round(W * d); cv.height = Math.round(H * d); cx.setTransform(d, 0, 0, d, 0, 0);
+  }
+  if (dusty) {
+    cv = document.createElement('canvas'); cv.className = 'dc-dust'; stage.appendChild(cv); cx = cv.getContext('2d'); size();
+    if (window.ResizeObserver) new ResizeObserver(size).observe(stage); else window.addEventListener('resize', size);
+    if (window.IntersectionObserver) new IntersectionObserver(function(es){ es.forEach(function(e){ seen = e.isIntersecting; if (seen && owed) { var o = owed; owed = 0; pour(o); } }); }, {threshold: .4}).observe(stage);
+    else seen = true;
+  }
+  function pour(amount){
+    if (still || !dusty) return;
+    if (!seen) { owed = Math.max(owed, amount); return; }
+    var sb = stage.getBoundingClientRect(), ib = box3.getBoundingClientRect(), ox = ib.left - sb.left, oy = ib.top - sb.top, iw = ib.width, ih = ib.height;
+    if (!iw || !ih) return;
+    var mat = el.dataset.mat === 'concrete' ? 'concrete' : 'dirt', pal = PAL[mat], lower = [.18, .09, 0][state], now = performance.now(),
+        n = Math.round(110 + 300 * amount), spread = 450 + 650 * amount;
+    for (var i = 0; i < n; i++) {
+      var fx = .15 + (Math.random() + Math.random()) / 2 * .72, top = at(FAR, fx) + lower, bot = at(NEAR, fx),
+          land = oy + ih * (top < bot - .015 ? top + Math.random() * (bot - top) * .8 : bot), haze = Math.random() < .22;
+      // most are fine grains; about one in five is a soft, light speck of dust that drifts down slowly and fades
+      grains.push({x: ox + iw * fx + (Math.random() - .5) * 10, y: -4 - Math.random() * 24, vx: (Math.random() - .5) * (haze ? .5 : .35), vy: Math.random() * .8,
+                   g: haze ? .03 + Math.random() * .03 : .15 + Math.random() * .1, r: haze ? 2.4 + Math.random() * 3 : .55 + Math.random() * 1.25,
+                   a: haze ? .26 + Math.random() * .2 : .75 + Math.random() * .25, c: haze ? 'rgb(' + PUFF[mat] + ')' : pal[(Math.random() * pal.length) | 0], rgb: PUFF[mat],
+                   t0: now + Math.random() * spread, land: land, haze: haze});
+    }
+    if (!raf) { tPrev = now; raf = requestAnimationFrame(tick); }
+  }
+  function tick(now){
+    raf = 0; var k = Math.min(2.5, Math.max(.5, (now - tPrev) / 16.7)); tPrev = now;
+    cx.clearRect(0, 0, W, H);
+    for (var i = grains.length - 1; i >= 0; i--) {
+      var p = grains[i];
+      if (now < p.t0) continue;
+      p.vy += p.g * k; p.x += p.vx * k; p.y += p.vy * k;
+      if (p.y >= p.land) {
+        if (!p.haze && Math.random() < .2) puffs.push({x: p.x, y: p.land, r: 1.5 + Math.random() * 2.5, a: .24 + Math.random() * .1, rgb: p.rgb});
+        grains.splice(i, 1); continue;
+      }
+      if (p.haze) {   // a soft speck of dust: no hard edge
+        if ((p.a -= .0025 * k) <= 0) { grains.splice(i, 1); continue; }
+        var hg = cx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
+        hg.addColorStop(0, 'rgba(' + p.rgb + ',' + p.a.toFixed(3) + ')'); hg.addColorStop(1, 'rgba(' + p.rgb + ',0)');
+        cx.globalAlpha = 1; cx.fillStyle = hg; cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 6.2832); cx.fill(); continue;
+      }
+      cx.globalAlpha = p.a; cx.fillStyle = p.c;
+      if (p.r < 1.1) cx.fillRect(p.x - p.r, p.y - p.r, p.r * 2, p.r * 2); else { cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 6.2832); cx.fill(); }
+    }
+    cx.globalAlpha = 1;
+    for (var j = puffs.length - 1; j >= 0; j--) {
+      var q = puffs[j]; q.r += .32 * k; q.y -= .06 * k; q.a -= .006 * k;
+      if (q.a <= 0) { puffs.splice(j, 1); continue; }
+      var gr = cx.createRadialGradient(q.x, q.y, 0, q.x, q.y, q.r);
+      gr.addColorStop(0, 'rgba(' + q.rgb + ',' + q.a.toFixed(3) + ')'); gr.addColorStop(1, 'rgba(' + q.rgb + ',0)');
+      cx.fillStyle = gr; cx.beginPath(); cx.arc(q.x, q.y, q.r, 0, 6.2832); cx.fill();
+    }
+    if (grains.length || puffs.length) raf = requestAnimationFrame(tick);
+  }
   function drop(n, bin){
     if (still) return;
     var box = el.querySelector('.dc-3dbox'), img = box || el.querySelector('.dc-bin[data-bin="' + bin + '"]'),
@@ -2920,7 +3014,7 @@ window.dcViz = function(el){
   return {set: function(frac, bin, many){
     bin = String(bin);
     el.querySelectorAll('[data-bin]').forEach(function(x){ x.classList.toggle('off', x.dataset.bin !== bin); });
-    var f = Math.max(0, Math.min(frac, 1)), box = el.querySelector('.dc-3dbox'); fill = f;
+    var f = Math.max(0, Math.min(frac, 1)), box = el.querySelector('.dc-3dbox'); fill = f; state = f >= .75 ? 2 : f > .02 ? 1 : 0;
     if (box) {
       if (box.dataset.mat !== el.dataset.mat) {   // dirt <-> concrete: load the other material's pictures
         box.dataset.mat = el.dataset.mat;
@@ -2936,15 +3030,18 @@ window.dcViz = function(el){
       lvl.style.height = (f * span * 100) + '%';
     }
     el.classList.toggle('over', frac > 1);
-    el.querySelector('.dc-tag').textContent = bin + ' yard' + (frac > 0 ? ' \u00b7 ' + Math.round(Math.min(frac, 1) * 100) + '% full' : '');
+    el.querySelector('.dc-tag').textContent = bin + ' yard Bin' + (frac > 0 ? ' \u00b7 ' + Math.round(Math.min(frac, 1) * 100) + '% full' : '');
     el.querySelector('.dc-x').textContent = many > 1 ? '\u00d7 ' + many : 'over';
-    if (frac > last || bin !== lastBin) drop(Math.min(14, 4 + Math.round((Math.min(frac, 1.2) - Math.min(last, 1.2)) * 30)), bin);
+    if (frac > last || bin !== lastBin) {
+      if (dusty) pour(Math.min(1, .3 + Math.max(0, Math.min(frac, 1.2) - Math.min(last, 1.2)) * 1.4));
+      else drop(Math.min(14, 4 + Math.round((Math.min(frac, 1.2) - Math.min(last, 1.2)) * 30)), bin);
+    }
     last = frac; lastBin = bin;
   }};
 };
 (function(){
   document.querySelectorAll('[data-calc]').forEach(function(f){
-    var BULK = {dirt: 1.25, concrete: 1.5};   // rules of thumb, shown on the page; Jeff to confirm
+    var BULK = {dirt: 1.25, concrete: 1.5}, manual = 0;   // rules of thumb, shown on the page; Jeff to confirm. manual: the size you tapped
     function o(k){ return f.querySelector('[data-out="' + k + '"]'); }
     function v(n){ var x = parseFloat(f.elements[n].value); return isFinite(x) && x > 0 ? x : 0; }
     function r1(x){ return (Math.round(x * 10) / 10).toFixed(1).replace(/\.0$/, ''); }
@@ -2955,14 +3052,16 @@ window.dcViz = function(el){
       o('where').textContent = m === 'dirt' ? 'in the ground' : 'as a slab';
       o('verb').textContent = m === 'dirt' ? 'dug up' : 'broken up';
       o('pct').textContent = Math.round((BULK[m] - 1) * 100) + '%';
-      var pick = !loose ? -1 : loose <= 4 ? 4 : loose <= 7 ? 7 : 0, mat = m === 'dirt' ? 'dirt' : 'concrete';
-      if (viz) { f.querySelector('[data-viz]').dataset.mat = mat; viz.set(pick > 0 ? loose / pick : pick === 0 ? loose / 7 : 0, pick === 4 || pick < 0 ? 4 : 7, pick === 0 ? Math.ceil(loose / 7) : 0); }
-      f.querySelectorAll('.dc-bar').forEach(function(b){
-        var cap = +b.dataset.cap, pc = loose / cap * 100;
-        b.querySelector('.dc-fill').style.width = Math.min(pc, 100) + '%';
-        b.querySelector('.dc-pc').textContent = pc > 100 ? 'too much' : Math.round(pc) + '% full';
-        b.classList.toggle('over', pc > 100); b.classList.toggle('pick', cap === pick);
+      var pick = !loose ? -1 : loose <= 4 ? 4 : loose <= 7 ? 7 : 0, mat = m === 'dirt' ? 'dirt' : 'concrete',
+          sel = manual || (pick === 4 || pick < 0 ? 4 : 7);
+      // the big 4 yard / 7 yard switch: it follows the best fit until you tap one, then it stays on yours
+      f.querySelectorAll('.dc-sz').forEach(function(b){
+        var cap = +b.dataset.size, pc = loose / cap * 100, on = cap === sel;
+        b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('best', pick > 0 && cap === pick); b.classList.toggle('over', pc > 100);
+        b.querySelector('[data-pc]').textContent = !loose ? 'empty' : pc > 100 ? 'too much' : Math.round(pc) + '% full';
       });
+      if (viz) { f.querySelector('[data-viz]').dataset.mat = mat; viz.set(loose / sel, sel, loose > sel ? Math.ceil(loose / sel) : 0); }
       // Jake, 2026-10-26: broken concrete can go right to the top as long as it goes in loose, with gaps. Bricks, pavers or interlock
       // stacked tight make the bin too heavy for the truck to lift (it has happened).
       var tip = o('tip'); if (tip) { tip.hidden = m !== 'concrete';
@@ -2979,6 +3078,7 @@ window.dcViz = function(el){
       }
     }
     f.addEventListener('input', upd); f.addEventListener('change', upd);
+    f.querySelectorAll('.dc-sz').forEach(function(b){ b.addEventListener('click', function(){ manual = +b.dataset.size; upd(); }); });
     f.querySelectorAll('.dc-pre').forEach(function(b){ b.addEventListener('click', function(){
       f.querySelector('input[name=m][value="' + b.dataset.m + '"]').checked = true;
       f.elements.l.value = b.dataset.l; f.elements.w.value = b.dataset.w; f.elements.d.value = b.dataset.d; upd(); }); });
