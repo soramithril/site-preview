@@ -1528,6 +1528,15 @@ h1,h2,h3{text-wrap:balance}p,li{text-wrap:pretty}
 a,button,summary,label{touch-action:manipulation}
 .bincards .plan .btn{margin-top:auto}
 @media (prefers-reduced-motion:reduce){.bincards .deal-line span{animation:none}}
+/* the shared 4 and 7 yard cards: Dirt and Concrete prices side by side, same size (Jake, 2026-12-10) */
+.bincards .plan-amt2{display:flex;flex-wrap:wrap;row-gap:10px;margin:0;container-type:inline-size}
+.bincards .plan-amt2 p{display:flex;flex-direction:column;gap:8px;margin:0;padding:0 18px;border-left:1px solid rgba(255,255,255,.16)}
+.bincards .plan-amt2 p:first-child{padding-left:0;border-left:0}
+.bincards .plan-amt2 p:last-child{padding-right:0}
+.bincards .plan-amt2 span{font:700 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#2fb255}
+/* each p is a .plan-amt, so it has the size every card's price has at that width (1em); the price only gets smaller when the card is too
+   narrow for both on one line (a laptop about 1120 to 1250 px wide, a small phone) */
+.bincards .plan-amt2 b{font-weight:inherit;font-size:min(1em,calc((100cqi - 40px) / 4.8))}
 /* icons in the job table and on the getting-ready cards */
 .jobs-t tbody th{display:flex;align-items:center;gap:12px}
 .jt-i,.card-i{display:inline-grid;place-items:center;flex:none;border-radius:12px;background:var(--green-wash);color:var(--green-ink)}
@@ -1877,6 +1886,16 @@ html.jj-hide-new .jjnew-sec,html.jj-hide-new .jjnew-card{outline:0}
 .r9c th{font-weight:700}
 .r9c th small{display:block;margin-top:3px;font-weight:400;color:var(--muted);font-size:.86rem}
 .r9c td{text-align:right;font:800 1.25rem/1.2 var(--sans);white-space:nowrap}
+.r9c td small{font:600 .8125rem/1 var(--sans);letter-spacing:.04em;color:var(--muted);margin-right:4px}
+/* phones: a price that doesn't fit beside its item goes under it, on the right (2026-12-10: on Innisfil the "$250 / $475 / $725 / $950"
+   row made the table wider than the card, and every price was cut off) */
+@media (max-width:560px){
+  .r9c table,.r9c tbody{display:block}
+  .r9c tr{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px 14px;padding:14px 18px;border-bottom:1px dashed var(--line-2)}
+  .r9c th,.r9c td{display:block;padding:0;border:0}
+  .r9c th{flex:1 1 170px}
+  .r9c td{margin-left:auto}
+}
 .r9c-foot{padding:18px 24px 22px}
 .r9c-foot p{margin:0 0 12px;color:var(--muted);font-size:.92rem}
 /* trusted by (slot) */
